@@ -131,6 +131,7 @@ body.ingame #app{padding-top:calc(env(safe-area-inset-top) + 62px)}
 </head>
 <body>
 <button id="exit" hidden aria-label="Exit this game">✕ Exit</button>
+<label id="hap" aria-hidden="true" style="position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
 <div id="app"><p style="padding:20px">Loading games…</p></div>
 <script>
 {
@@ -379,7 +380,7 @@ function gamePage(id){
     s+=`<div class="sec"><p class="lab">Prompt types</p><div class="chips">${Object.keys(T).map(k=>`<button class="chip ${c.types.includes(k)?'on':''}" data-a="type" data-v="${k}">${T[k]}</button>`).join('')}</div></div>`}
   if(id==='charades'||id==='potato'){s+=catPicker(c.cats,id==='charades'?CHCATS:WORDCATS);
     s+=`<div class="card"><p class="lab">Teams</p>${teamCard(ensureTeams())}<button class="ghost small" data-a="mix">Shuffle teams</button></div>`;
-    s+=id==='charades'?`<div class="card"><p class="lab">Seconds per turn</p>${opts('time',[45,60,90],c.time)}</div>`:`<div class="card"><p class="lab">Play to</p>${stepper('target',c.target,3,15)}</div>`}
+    s+=id==='charades'?`<div class="card"><p class="lab">Seconds per turn</p>${opts('time',[45,60,90],c.time)}</div>`:`<div class="card"><p class="lab">Points to win</p>${stepper('target',c.target,3,15)}<p class="note">Each buzz, the team NOT holding the phone gets a point. First team to ${c.target} wins.</p></div>`}
   if(id==='gibberish'){s+=catPicker(c.cats,Object.keys(GIBCATS))+`<div class="card"><p class="lab">Teams</p>${teamCard(ensureTeams())}<button class="ghost small" data-a="mix">Shuffle teams</button></div><div class="card"><p class="lab">Seconds per turn</p>${opts('time',[45,60,90],c.time)}</div>`}
   if(id==='forehead'){s+=catPicker(c.cats,WORDCATS.concat('Actions'))+`<div class="card"><p class="lab">Seconds</p>${opts('time',[45,60,90],c.time)}</div>`}
   if(id==='mafia'){
@@ -705,6 +706,9 @@ function mafEnd(w){
 }
 
 /* ---------- Heads Up ---------- */
+function haptic(strong){try{if(navigator.vibrate){navigator.vibrate(strong?[45,30,45]:12);return}const l=$('#hap');l.click();if(strong)setTimeout(()=>l.click(),90)}catch(e){}}
+function ding(){tone(1319,.12,.2);setTimeout(()=>tone(1760,.28,.2),110)}
+function sad(){tone(392,.18,.18,'triangle');setTimeout(()=>tone(262,.35,.18,'triangle'),160)}
 let tiltAsked=false;
 function askTilt(){if(tiltAsked)return;tiltAsked=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{tiltAsked=false})}catch(e){}}
 function fhRun(){
@@ -716,12 +720,13 @@ function fhRun(){
     w=draw('fh',deck);
     show(`<div class="zones" id="z"><button data-a="no" aria-label="Pass"></button><button data-a="ok" aria-label="Got it"></button><div class="mid"><div class="timer" id="t"></div><p class="word" id="w">${esc(w)}</p><p class="note" id="tl"></p></div><div class="hint"><span>‹ Pass</span><span>Got it ›</span></div></div>`,id);
     const z=$('#z'),flash=k=>{z.classList.add(k);setTimeout(()=>z.classList.remove(k),250)},nx=()=>{w=draw('fh',deck);$('#w').textContent=w};
-    acts={ok:()=>{got.push(w);flash('ok');tone(1200,.15);nx()},no:()=>{pass.push(w);flash('no');tone(300,.12);nx()}};
-    let armed=false,last=0,seen=false;
+    acts={ok:()=>{got.push(w);flash('ok');haptic(true);ding();nx()},no:()=>{pass.push(w);flash('no');haptic(true);sad();nx()}};
+    let armed=false,last=0,seen=false,warned=0;
     const on=e=>{if(!document.body.contains(z)){window.removeEventListener('deviceorientation',on);return}
       if(e.beta==null||e.gamma==null)return;seen=true;const r=Math.PI/180,v=Math.cos(e.beta*r)*Math.cos(e.gamma*r);
-      if(Math.abs(v)<.4){armed=true;return}
+      if(Math.abs(v)<.3){armed=true;warned=0;return}
       if(!armed||Date.now()-last<600)return;
+      const sg=v<0?-1:1;if(Math.abs(v)<.6){if(warned!==sg){warned=sg;haptic(false)}return}
       if(v<-.6){armed=false;last=Date.now();acts.ok()}else if(v>.6){armed=false;last=Date.now();acts.no()}};
     window.addEventListener('deviceorientation',on);
     setTimeout(()=>{const t=$('#tl');if(t)t.textContent=seen?'Tilt down = got it · Tilt up = pass':'Tap right = got it · Tap left = pass'},1500);
