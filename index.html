@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797305334">
+<meta name="ptp-version" content="1797306078">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#0e0c12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Permanent+Marker&family=Righteous&family=Space+Mono:wght@700&family=Playfair+Display:wght@900&family=Special+Elite&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Permanent+Marker&family=Righteous&family=Space+Mono:wght@700&family=Playfair+Display:wght@900&family=Special+Elite&family=Figtree:wght@400;500;700&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0e0c12;--card:#1c1923;--ink:#f6f1e9;--mute:#b5adbd;--acc:#ffd23f;--on:#15121a;--disp:"Bowlby One";--deco:none;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{margin:0;min-height:100svh;background:var(--deco),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;transition:background-color .3s}
+body{margin:0;min-height:100svh;background:var(--deco),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;transition:background-color .3s}
 #app{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);display:flex;flex-direction:column;gap:16px;min-height:100svh}
 h1,h2,.disp{font-family:var(--disp),Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0}
 :root[data-g=mafia] h1,:root[data-g=mafia] h2,:root[data-g=mafia] .disp{font-weight:900}
@@ -217,6 +217,49 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 .gfil::-webkit-scrollbar{display:none}
 .gfil .chip{flex:none;min-height:40px}
 .go:disabled{opacity:1;background:var(--card);color:var(--mute);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+
+/* ===== home redesign (taste pass) ===== */
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hbar .mark{font-family:Gabarito,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.hbar .mark i{width:22px;height:22px;border-radius:7px;background:conic-gradient(from 200deg,#ff5d8f,#ffd23f,#3dd6d0,#6c4cf5,#ff5d8f);display:inline-block}
+.hbar .pp{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--card);font-weight:500;font-size:14px;min-height:24px;color:var(--ink)}
+.hbar .pp b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--acc);color:var(--on);font-size:12px;padding:0 6px}
+.hero2{padding:22px 0 4px}
+.hero2 h1{font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(44px,14vw,76px);line-height:.92;letter-spacing:-.045em;color:var(--ink);animation:none}
+.hero2 h1 em{font-style:normal;color:var(--acc)}
+.hero2 h1 .w{display:inline-block}
+.hero2 p{margin:14px 0 0;font-size:18px;line-height:1.4;color:var(--mute);max-width:30ch}
+.lt{display:inline-block}
+.entering .lt{animation:drop .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*35ms)}
+@keyframes drop{from{opacity:0;transform:translateY(.45em) rotate(var(--r))}to{opacity:1;transform:none}}
+.pick{position:relative;border-radius:28px;overflow:hidden;background:var(--tb);color:var(--ti);display:grid;grid-template-columns:1fr;isolation:isolate;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.pick svg{display:block;width:100%;height:auto;aspect-ratio:200/112}
+.pick .pb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.pick .k{font-size:13px;font-weight:500;letter-spacing:.02em;opacity:.8;text-transform:none}
+.pick b{font-family:var(--tf),sans-serif;font-weight:400;font-size:clamp(30px,9vw,42px);line-height:1}
+.pick.maf b,.pick.mys b{font-weight:900}
+.pick .pa{display:flex;gap:10px;margin-top:8px}
+.pick .pa button{min-height:52px;font-size:17px;border-radius:16px}
+.pick .pa .go2{flex:1;background:var(--ti);color:var(--tb)}
+.pick .pa .dice{width:56px;flex:none;background:rgba(255,255,255,.16);color:var(--ti);font-size:22px;padding:0}
+.entering .pick{animation:enter .8s .25s cubic-bezier(.22,1,.36,1) both}
+.sech{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px}
+.sech h2{font-family:Gabarito,sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--ink)}
+.sech span{font-size:13px;color:var(--mute)}
+.tile{position:relative}
+.tile div{padding:12px 14px 16px}
+.tile b{letter-spacing:-.01em}
+.tile .num{position:absolute;top:10px;left:12px;font:500 11px/1 Figtree,sans-serif;letter-spacing:.08em;padding:5px 7px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(4px)}
+.tile .sec{position:absolute;top:10px;right:12px;font:500 11px/1 Figtree,sans-serif;padding:5px 7px;border-radius:999px;background:rgba(0,0,0,.35);color:#fff}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding:8px 0 0}
+/* game pages: full-bleed poster with the title set on it */
+.poster{margin:0 -16px;border-radius:0 0 30px 30px;overflow:hidden}
+.poster svg{border-radius:0;max-height:46svh;width:100%}
+.poster .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff}
+.poster .cap h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.poster .cap p{color:#fff;opacity:.92}
+.top{position:relative;z-index:2}
+.top+.poster{margin-top:-62px}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .entering .brand h1{animation:enter .7s cubic-bezier(.22,1,.36,1) both}
 .entering .brand p{animation:enter .7s .12s cubic-bezier(.22,1,.36,1) both}
@@ -335,7 +378,7 @@ forehead:`<svg viewBox="0 0 200 130" role="img" aria-label="A person holding a p
 };
 ART.gibberish=`<svg viewBox="0 0 200 130" role="img" aria-label="A big comic speech bubble full of scrambled words"><rect width="200" height="130" fill="#2ab7f0"/>${[[20,20,6],[176,26,9],[30,108,8],[182,104,5],[150,8,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe14d"/>`).join('')}<path d="M38 22 h124 a18 18 0 0 1 18 18 v38 a18 18 0 0 1 -18 18 h-74 l-26 22 l6 -22 h-30 a18 18 0 0 1 -18 -18 v-38 a18 18 0 0 1 18 -18z" fill="#fff" stroke="#08243a" stroke-width="4"/><text x="100" y="56" text-anchor="middle" font-family="Bowlby One,Impact" font-size="17" fill="#08243a">lawn tie</text><text x="100" y="80" text-anchor="middle" font-family="Bowlby One,Impact" font-size="17" fill="#ff4f9a">mono sea?!</text></svg>`;
 const THEMES={
-home:{bg:'#0e0c12',card:'#1c1923',ink:'#f6f1e9',mute:'#b5adbd',acc:'#ffd23f',on:'#15121a',disp:'Bowlby One',deco:'radial-gradient(120% 60% at 50% -10%,#2a1f3a 0,transparent 60%)'},
+home:{bg:'#161c1a',card:'#1f2725',ink:'#e3e2da',mute:'#a3aba6',acc:'#9fc7b8',on:'#0f1513',disp:'Gabarito',deco:'radial-gradient(90% 50% at 80% -10%,rgba(159,199,184,.16) 0,transparent 60%),radial-gradient(70% 40% at 0% 30%,rgba(255,210,63,.06) 0,transparent 70%)'},
 imposter:{bg:'#0a0e13',card:'#141b23',ink:'#e8eef4',mute:'#8d9aa8',acc:'#ff2e4d',on:'#fff',disp:'Anton',deco:'radial-gradient(80% 40% at 85% 0,rgba(255,46,77,.16),transparent 70%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px)'},
 faker:{bg:'#f6c445',card:'#ffe28f',ink:'#1d1a14',mute:'#5b4d22',acc:'#1d1a14',on:'#f6c445',disp:'Bowlby One',deco:'radial-gradient(60% 30% at 100% 0,#f9d56e,transparent 70%)'},
 charades:{bg:'#2a0509',card:'#43101a',ink:'#fff4e6',mute:'#e0b9b0',acc:'#ffd166',on:'#2a0509',disp:'Bowlby One',deco:'radial-gradient(50% 45% at 50% 0,rgba(255,209,102,.18),transparent 75%)'},
@@ -1051,14 +1094,22 @@ const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',und
 const GFIL={all:'All',secret:'Secret roles',words:'Words',talk:'Talk'};
 function home(){
   const ps=players,list=GAMES.filter(g=>homeFil==='all'||(GKIND[g.id]||'talk')===homeFil);
+  if(!home.pick||!G(home.pick))home.pick=rnd(GAMES).id;const pk=G(home.pick),pt=THEMES[pk.id];
+  const svg=id=>ART[id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const letters=(t,o)=>[...t].map((ch,i)=>ch===' '?' ':`<span class="lt" style="--i:${i+o};--r:${((i*37)%17-8)}deg">${esc(ch)}</span>`).join('');
   menu=true;show(`
-  <div class="brand"><h1>Party Games</h1><p>${GAMES.length} games for one phone and a room full of friends.</p></div>
+  <div class="hbar"><span class="mark"><i aria-hidden="true"></i>Party Games</span><button class="pp" data-a="nav" data-v="players">${ps.length?`<b>${ps.length}</b>${ps.length===1?'player':'players'}`:'+ Add players'}</button></div>
+  <div class="hero2 brand"><h1><span class="w">${letters('Pick',0)}</span> <span class="w">${letters('a',4)}</span> <em class="w">${letters('game.',5)}</em></h1><p>${GAMES.length} games for one phone and a room full of friends.</p></div>
+  <div class="pick ${pk.id==='mafia'?'maf':pk.id==='mystery'?'mys':''}" style="--tb:${pt.bg};--ti:${pt.ink};--tf:'${pt.disp}'">
+    <svg viewBox="0 0 200 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg(pk.id)}</svg>
+    <div class="pb"><span class="k">Tonight's pick</span><b>${esc(pk.name)}</b><span>${esc(pk.tag)}</span>
+    <div class="pa"><button class="go2" data-a="nav" data-v="${pk.id}">Play ${esc(pk.name)}</button><button class="dice" data-a="dice" aria-label="Pick another game">🎲</button></div></div></div>
+  <div class="sech"><h2>All games</h2><span>${list.length} ${homeFil==='all'?'games':GFIL[homeFil].toLowerCase()}</span></div>
   <div class="gfil" role="tablist">${Object.keys(GFIL).map(k=>`<button class="chip ${homeFil===k?'on':''}" role="tab" aria-selected="${homeFil===k}" data-a="fil" data-v="${k}">${GFIL[k]}</button>`).join('')}</div>
-  <div class="tiles">${list.map((g,i)=>{const t=THEMES[g.id];return `<button class="tile ${g.id==='mafia'?'maf':g.id==='mystery'?'mys':''} ${list.length%2&&i===list.length-1?'wide':''}" style="--tb:${t.bg};--ti:${t.ink};--tf:'${t.disp}'" data-a="nav" data-v="${g.id}"><svg viewBox="0 0 200 130" aria-hidden="true">${ART[g.id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg><div><b>${g.name}</b><span>${esc(g.tag)}</span></div></button>`}).join('')}</div>
-  <div class="who"><p>${ps.length?`<b>${ps.length} saved players</b><br><span class="mute">${ps.map(p=>esc(p.name)).join(', ')}</span>`:'<b>No players yet</b><br><span class="mute">Save your friends once, with phone numbers if you want to text roles.</span>'}</p><button class="small" data-a="nav" data-v="players">${ps.length?'Edit':'Add'}</button></div>
-  <p class="note">On iPhone: tap Share, then Add to Home Screen to keep it like an app. To move your players to another copy, use Back up on the Players page.</p>`,'home');
-  if(homeFirst){homeFirst=false;app.classList.add('entering');setTimeout(()=>app.classList.remove('entering'),1300)}
-  acts={...navActs,fil:v=>{homeFil=v;home()}};
+  <div class="tiles">${list.map((g,i)=>{const t=THEMES[g.id];return `<button class="tile ${g.id==='mafia'?'maf':g.id==='mystery'?'mys':''} ${list.length%2&&i===list.length-1?'wide':''}" style="--tb:${t.bg};--ti:${t.ink};--tf:'${t.disp}'" data-a="nav" data-v="${g.id}"><svg viewBox="0 0 200 130" aria-hidden="true">${svg(g.id)}</svg>${g.secret?'<span class="sec">Secret roles</span>':''}<div><b>${g.name}</b><span>${esc(g.tag)}</span></div></button>`}).join('')}</div>
+  <p class="foot">Tip: on iPhone, tap Share, then Add to Home Screen. To move players between copies, use Back up on the Players page.</p>`,'home');
+  if(homeFirst){homeFirst=false;app.classList.add('entering');setTimeout(()=>app.classList.remove('entering'),1500)}
+  acts={...navActs,fil:v=>{homeFil=v;home()},dice:()=>{let n;do{n=rnd(GAMES).id}while(n===home.pick&&GAMES.length>1);home.pick=n;home();const e=$('.pick');if(e){e.style.animation='enter .5s cubic-bezier(.22,1,.36,1) both'}}};
 }
 
 /* sign-up link: friends add their own name and number, AES-encrypted through the live relay */
@@ -1356,6 +1407,7 @@ marlow:{
  title:'Last Toast at Lake Marlow',
  blurb:'A 30th birthday at a brand-new lakehouse. Champagne, fireworks, and a host who never comes back from the boathouse.',
  min:5,max:8,mins:'45 to 75 min',
+ victim:'Theo',ask1:'where you were at 11:30',ask2:'Who had the drink? Who had the EpiPen?',ask3:'Walk through 11:15 to 11:40 together.',end:'Sunrise is coming',
  prologue:[
   'Lake Marlow, Saturday night. Theo Vance just sold his app, Splitly, for forty million dollars, and he is celebrating his 30th birthday at his brand-new lakehouse with the people closest to him.',
   'There was dinner on the deck, a birthday cake, a champagne toast at 11:00 and fireworks over the water at 11:15.',
@@ -1454,6 +1506,214 @@ marlow:{
   ['The lie','Jordan claimed to be in the downstairs bathroom from 11:25 to 11:35. Quinn was locked in that bathroom the whole time, and Remy heard her crying there at 11:28.'],
   ['The cover-up','Jordan hurried back up the muddy trail in white sneakers (seen from the dock by Maya), wiped them with cocktail napkins in the kitchen (seen by Remy), and slipped the EpiPen into Sienna\'s open handbag to frame her.']]
 }};
+MYST.wedding={
+ title:'Something Borrowed',
+ blurb:'The night before a vineyard wedding. A best man with a secret, a locked wine cellar, and two wedding rings that have vanished.',
+ min:5,max:8,mins:'45 to 75 min',
+ victim:'Cole',ask1:'where you were at 10:30',ask2:'Who could lock that cellar door? Who had the rings?',ask3:'Walk through 10:20 to 10:50 together.',end:'The wedding is at noon',
+ prologue:[
+  'Rosewood Vineyard, the night before the wedding. Lily Hart and Sam Okafor get married tomorrow under the old oak, and tonight is the rehearsal dinner in the stone barn.',
+  'At 9:00, Cole Bennett, the best man, gave a toast nobody will forget. It was funny, then strange: "Some secrets come out at weddings. Stick around."',
+  'At 10:50, Lily found the wine cellar door locked. She got the spare key from the vineyard office, opened it, and found Cole at the bottom of the stone stairs. He had been hit over the head with a magnum of wine. Glass and red wine everywhere.',
+  'The ring box Cole carried all night is gone from his jacket. So are the wedding rings.',
+  'A storm has closed the roads. The police will come in the morning. One of you killed Cole. Find out who before the wedding.'],
+ timeline:[['7:00','Rehearsal dinner in the barn'],['9:00','Toasts. Cole\'s gets weird'],['9:45','Lights down for the slideshow'],['10:00','Dancing'],['10:25','Cole is last seen heading toward the main house'],['10:50','Cole is found in the wine cellar']],
+ ev:{
+  2:[{t:'The cellar door',d:'The cellar locks from outside with a key. The vineyard gave out only two keys this weekend: the spare that stays in the vineyard office, and one lent to the wedding planner, Dana. Cole\'s pockets held a phone, a wallet and a lighter. No key.'},
+     {t:'Cole\'s phone',d:'A text from Cole\'s dad, who runs the family jewelry store, at 6:12 PM: "Got the appraisal back. The stone in Sam\'s grandmother\'s ring is fake. Lab glass. Someone swapped it. Who\'s had that ring?"'},
+     {t:'The ring box',d:'The empty ring box turns up in the pocket of Marcus\'s jacket, on the coat rack in the hallway outside the cellar.'}],
+  3:[{t:'The blazer',d:'Stuffed at the bottom of a bin of spare table linens: a cream blazer splattered with red wine.'},
+     {t:'The card box',d:'The wedding card box in the hallway outside the cellar door is missing $1,400 in cash from gift envelopes.'},
+     {t:'The planner contract',d:'Page 3 of Dana\'s contract: "Planner collects the rings three weeks before the wedding for cleaning and engraving."'}]},
+ cast:[
+ {id:'dana',name:'Dana Whitlock',killer:true,who:'The wedding planner. Calm, organized, never without a clipboard',
+  intro:'I\'m Dana, your planner. I\'ve done 140 weddings and none of them ended like this. If you need anything, tissues, water, a plan, come to me. I\'ll hold this night together.',
+  secret:'You killed Cole. For years you\'ve quietly swapped the real diamonds in clients\' rings for lab-grown fakes and sold the real ones to pay your debts. You did it to Sam\'s grandmother\'s ring three weeks ago. At 10:20 tonight Cole pulled you aside: "My dad appraised the ring. Cellar, ten minutes. Explain it, or I tell everyone at breakfast."',
+  night:['10:15 · You\'re wearing a cream blazer.',
+   '10:28 · You unlocked the wine cellar with your planner key and went down with Cole. He showed you his dad\'s text.',
+   '10:33 · You grabbed a magnum off the rack and swung. Cole fell down the stairs. You took the ring box from his jacket so nobody could check the fake stone.',
+   '10:37 · You locked the cellar behind you. In the hallway you dropped the empty ring box into a jacket on the coat rack (Marcus\'s) and pocketed the rings.',
+   '10:40 · You stuffed your wine-splattered cream blazer into a bin of spare linens and put on the black blazer from your emergency kit.',
+   '10:45 · Back in the barn, running the dance floor.'],
+  cover:'Say you were in the catering tent from 10:25 to 10:45, checking on tomorrow\'s cake. Say you lent Cole the cellar key at 10:20 and never got it back. Point at Lily (Cole\'s toast was about her), Sam (money trouble) and Marcus (wait until the ring box turns up in his jacket).',
+  knows:['Lily and Cole dated in college. Lily went white during Cole\'s toast.','Sam owes the vineyard and the caterers money, and he\'s been dodging you about it.','Marcus has been hovering around the card box all night.'],
+  goal:'Don\'t get caught. You win if the group accuses anyone but you. You may lie as much as you like.',
+  a2:['The ring box just turned up in Marcus\'s jacket. Look surprised, then suspicious.','If anyone points out there was no key on Cole, say the killer must have taken it.'],
+  a3:['If anyone mentions your blazer, say a server spilled red wine on you at 10:40 and you changed.','About the contract: lots of jewelers and engravers handled those rings. Anyone could have swapped the stone.']},
+ {id:'lily',name:'Lily Hart',who:'Getting married tomorrow. Event designer',
+  intro:'I\'m Lily, and tomorrow I\'m supposed to get married. Cole was Sam\'s best friend, and mine too, once. I\'m the one who found him. I keep waiting to wake up.',
+  secret:'You and Cole dated for two years in college, and you kissed him at a party six months ago, after you were engaged. Sam doesn\'t know. When Cole said "some secrets come out at weddings," you were sure he was about to tell.',
+  night:['9:00 · During Cole\'s toast, you nearly dropped your glass.','10:00 · Danced with Sam.','10:25 to 10:45 · Alone upstairs in the bridal suite, trying to stop crying and fix your makeup.','10:47 · Went to find Cole to beg him to stay quiet. Someone said he\'d gone to the cellar. The door was locked, so you got the spare key from the vineyard office and found him.'],
+  cover:'Nobody can know about the kiss. Say you and Cole were just old friends.',
+  knows:['At dinner Cole muttered to you, "Your wedding planner is not who you think she is." You assumed he was being dramatic.','Sam has been stressed about money for weeks.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The spare key was hanging in the vineyard office when you grabbed it at 10:48. So whoever locked that door used the other key.'],
+  a3:['You remember Dana in a cream blazer during the slideshow. When you ran into the barn screaming at 10:51, Dana was in a black one.']},
+ {id:'sam',name:'Sam Okafor',who:'Getting married tomorrow. Cole\'s best friend since fifth grade',
+  intro:'I\'m Sam. Cole has been my best friend since fifth grade. Tomorrow he was going to hand me the rings. I don\'t know who would do this to him.',
+  secret:'You\'re broke. The wedding cost twice what you planned. Cole lent you $30,000, and at dinner he asked for it back. You still owe the caterers too, and tonight you hid in the catering tent to beg them for more time.',
+  night:['9:00 · Laughed through Cole\'s toast, though it felt off.','10:00 · Danced with Lily.','10:25 to 10:45 · In the catering tent with the head caterer, pleading for more time to pay. Nobody else came in.','10:46 · Back to the barn.'],
+  cover:'You don\'t want anyone knowing you\'re broke, least of all Lily\'s family. Say you were "getting some air" from 10:25 to 10:45.',
+  knows:['Three weeks ago Dana took your grandmother\'s ring and Lily\'s band "for cleaning and engraving." They came back looking perfect.','Cole went quiet after a phone call before dinner.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Your grandmother\'s ring was a real diamond. Your family had it appraised when she passed. If it\'s fake now, someone swapped it recently.','If anyone says they were in the catering tent between 10:25 and 10:45, they\'re lying. You were in there the whole time.'],
+  a3:['While you pleaded at 10:30, the caterer grumbled: "Your planner hasn\'t checked on the cake once tonight."']},
+ {id:'priya',name:'Priya Shah',who:'Maid of honor, Lily\'s best friend since age six',
+  intro:'I\'m Priya, maid of honor, and Lily\'s best friend since we were six. I planned the bachelorette, I wrote a speech, and I filmed basically this entire night.',
+  secret:'You and Cole have been secretly hooking up for months. Tonight he told you he was "done hiding," right after he "dealt with something." And you once read Lily\'s texts, so you know about her kiss with Cole. You\'ve told no one.',
+  night:['9:00 · Gave your toast right after Cole\'s.','9:45 to 10:50 · On the dance floor, filming everything for Lily. Your videos are timestamped.'],
+  cover:'Keep the thing with Cole secret. You can say you danced all night: your videos prove it.',
+  knows:['At 10:20 you saw Cole pull Dana aside near the bar. Cole looked angry. Dana looked calm.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['You check your 10:20 video: in the background, Cole holds his phone up to Dana and says something like "Cellar. Ten minutes."'],
+  a3:['Your videos again: at 10:15 Dana is wearing a cream blazer. At 10:55 Dana is wearing a black one.']},
+ {id:'marcus',name:'Marcus Hart',who:'Lily\'s older brother',
+  intro:'I\'m Marcus, Lily\'s big brother. This weekend I\'m supposed to keep everyone in line. It hasn\'t gone great.',
+  secret:'You lost your job two months ago and haven\'t told anyone. At 10:35 tonight you slipped $1,400 in cash out of the wedding card box in the hallway. You feel sick about it.',
+  night:['10:00 · Dancing, then the bar.','10:35 · Alone in the hallway outside the cellar door, taking cash from the card box.','10:37 · Heard someone coming up the cellar stairs and ducked into the coat room until they left.','10:39 · Back to the barn.'],
+  cover:'Say you were at the bar the whole time. Nobody can know about the money.',
+  knows:['At dinner Cole kept asking people who had "handled the rings."'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The ring box was in your jacket. You did not put it there. Your jacket hung on the hallway coat rack all night.','You may have to admit you were in the hallway at 10:35. If you do, you\'ll have to explain why.'],
+  a3:['Now it comes back to you: from the coat room you saw an arm in a cream-colored sleeve lock the cellar door, then drop something into your jacket on the rack.']},
+ {id:'victor',name:'Victor Alvarez',extra:true,who:'Manager of Rosewood Vineyard',
+  intro:'I\'m Victor. I run Rosewood. Forty years of weddings in that barn, and nobody ever died in my cellar.',
+  secret:'The vineyard is nearly bankrupt. Cole knew, because his family almost bought the place, and he joked about it in front of your staff tonight. You hated him for it.',
+  night:['10:00 to 10:50 · Pouring wine at the barn bar, in front of everyone.','10:48 · Lily ran in for the spare cellar key from the office. You handed it to her.'],
+  cover:'Keep the money trouble quiet.',
+  knows:['There are two cellar keys: the spare in your office, and the one you lent Dana for the weekend.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['At about 10:44, Dana came back into the barn from the main house side, not from the catering tent side.'],
+  a3:['At 10:55 you asked Dana for the cellar key back. Dana said, "I lent it to Cole." But Cole never asked you about the cellar, and he always asked you first.']},
+ {id:'jules',name:'Jules Moreau',extra:true,who:'The wedding photographer',
+  intro:'I\'m Jules, the photographer. I shoot weddings so you can remember the best night of your life. Tonight I\'ll remember for other reasons.',
+  secret:'You\'ve been posting clients\' most embarrassing moments to an anonymous "wedding fails" account with half a million followers. Cole found it tonight and said he\'d expose you.',
+  night:['9:45 · Ran the camera during the slideshow.','10:00 to 10:50 · Shooting the dance floor and the bar.','10:29 · Took a shot of the main house porch, string lights and all.'],
+  cover:'Keep the account secret.',
+  knows:['At dinner Cole asked if you\'d photographed the rings when Dana brought them back.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['You zoom in on your 10:29 shot: Cole and Dana walking into the main house together, toward the cellar hallway.'],
+  a3:['Your photo timestamps: Dana in cream at 10:12. Dana in black at 10:46.']},
+ {id:'nina',name:'Nina Ross',extra:true,who:'Cole\'s date for the weekend',
+  intro:'I\'m Nina. I came as Cole\'s date. We\'ve been on four dates. I didn\'t know anyone here before tonight.',
+  secret:'You aren\'t really Cole\'s date. Cole\'s dad hired you, a private investigator, to come as Cole\'s date and quietly watch one person this weekend. Cole was going to tell you who after dinner.',
+  night:['9:00 · Sat at Cole\'s table for the toasts.','10:00 to 10:50 · Danced, then stood by the barn fire pit.'],
+  cover:'Stay undercover as long as you can.',
+  knows:['Cole told you before dinner: "If I\'m right about this, tomorrow is going to be a disaster."'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Cole texted you at 10:27: "Talking to the planner. Cellar. If this goes badly, tell Sam about the ring."'],
+  a3:['Your case notes, from Cole\'s dad: Dana\'s last three clients all reported "loose stones" after their weddings.']}
+ ],
+ solution:[
+  ['Motive','Dana had been swapping real diamonds for fakes for years. Sam\'s grandmother\'s ring went to Dana "for cleaning" three weeks ago (the contract). Cole\'s dad\'s appraisal proved the stone was glass, and at 10:20 Cole told Dana: cellar, ten minutes.'],
+  ['The cellar','Dana unlocked the cellar with the planner key, hit Cole with a magnum, took the ring box so nobody could check the fake stone, and locked the door. Only two keys existed: the spare never left the office, and there was no key on Cole.'],
+  ['The lie','Dana claimed to be in the catering tent from 10:25 to 10:45. Sam was in there the whole time, and Dana never showed.'],
+  ['The cover-up','Dana dropped the empty ring box into Marcus\'s jacket (Marcus saw the cream sleeve), stuffed the wine-splattered cream blazer into the linen bin, and came back to the barn in a black one (Priya\'s videos, and Lily saw it).']]
+};
+MYST.ravenmoor={
+ title:'Midwinter at Ravenmoor Keep',
+ blurb:'A lord\'s Midwinter feast in a snowbound castle. A ledger of everyone\'s secrets, a body in the frozen garden, and fresh snow that remembers every step.',
+ min:5,max:8,mins:'45 to 75 min',
+ victim:'Lord Aldric',ask1:'where you were when the torches went out',ask2:'Who went out the postern door? What was on the last page of the ledger?',ask3:'Walk through 12:30 to 1:10 together.',end:'Dawn is coming',
+ prologue:[
+  'Ravenmoor Keep, Midwinter\'s Eve. Lord Aldric Vane has gathered his household for a great feast while snow buries the mountain roads.',
+  'At the feast, Aldric stood and raised his black leather ledger: "At dawn, before the King\'s envoy, I read from this. Every secret in this keep. Every one." He laughed alone.',
+  'At midnight Aldric went out to the walled garden, as he did every night, to walk by the frozen fountain. Everyone else went to their chambers. The snow stopped at 12:30. At 12:40 a great wind blew out every torch in the castle, and for fifteen minutes Ravenmoor was black as pitch.',
+  'At 1:10, Lady Isolde went out to bring her husband inside and found him face down in the snow by the fountain, struck on the back of the head. The iron poker from the great hall hearth is missing.',
+  'The drawbridge is frozen shut and the roads are buried. The King\'s envoy arrives at dawn. One of you killed Lord Aldric. Find out who before the sun rises.'],
+ timeline:[['7:00','The Midwinter feast. Aldric shows his ledger'],['9:00','Dice, music and too much mulled wine'],['12:00','Aldric walks out to the garden. Everyone goes to their chambers'],['12:30','The snow stops'],['12:40','Every torch blows out, for fifteen minutes'],['1:10','Aldric is found in the garden']],
+ ev:{
+  2:[{t:'The tracks',d:'The snow stopped at 12:30, so every step after that still shows. Two trails lead to the fountain: one from the great hall door (Lady Isolde, running out at 1:10), and one from the little kitchen postern door, out and back. Beside every step of that second trail is the scrape of a riding spur.'},
+     {t:'The ledger',d:'Aldric\'s ledger lies on the great hall table. Each page names a secret: "Who lamed my warhorse." "My brother\'s gold." "The false relic." The last page has been torn out.'},
+     {t:'The spurs',d:'Only two people at Ravenmoor wear riding spurs: Sir Rowan the knight, and Edric, Aldric\'s brother, who is training to become one.'}],
+  3:[{t:'The poker',d:'Found buried in the snow beside the postern trail, halfway to the fountain.'},
+     {t:'The boots',d:'Drying by the great hall hearth: a pair of spurred riding boots, soaked through with melted snow. Nobody admits to leaving them there.'},
+     {t:'The hearth',d:'In the ashes of the great hall hearth, a scorched corner of ledger paper. Four words survive: "...my wife and my..."'}]},
+ cast:[
+ {id:'rowan',name:'Sir Rowan Ashford',killer:true,who:'Knight of Ravenmoor, captain of Lord Aldric\'s guard',
+  intro:'I am Sir Rowan Ashford, sworn sword of Ravenmoor. For ten years I have guarded Lord Aldric\'s back. Tonight I failed him. I will not fail to find who did this.',
+  secret:'You killed Lord Aldric. For five months you have secretly met with Lady Isolde, Aldric\'s wife, while betrothed to Lady Mara. Aldric found your letters. At midnight, at the garden gate, he told you: "At dawn the envoy hears the last page of my ledger. And so does Mara." For a knight, that means losing your lands, your sword and maybe your head.',
+  night:['12:00 · Went to your chamber, across the hall from Lady Mara\'s.',
+   '12:35 · Slipped out, took the iron poker from the great hall hearth, and went down to the kitchen postern in your spurred boots.',
+   '12:42 · In the dark after the torches blew out, you crossed the snow to the fountain. Aldric had his back to you. One blow.',
+   '12:52 · Back toward the postern. You buried the poker in the snow on the way.',
+   '1:00 · In the great hall you tore the last page out of Aldric\'s ledger and burned it in the hearth. You pulled off your wet boots and left them by the fire.',
+   '1:04 · Back to your chamber in your stocking feet.'],
+  cover:'Say you were asleep in your chamber from midnight until Lady Isolde screamed. Point at Isolde (she found him, and she has the most to hide), Edric (the only other one who wears spurs, and he squandered Aldric\'s gold) and Mara (her false relic).',
+  knows:['Agnes the healer lamed Aldric\'s best warhorse last winter and let a stable boy take the whipping for it.','Edric was sent gold for his knight\'s training and lost every coin at dice.','Lady Mara sold Aldric a "holy relic" for 200 gold crowns. It was a pig\'s bone.'],
+  goal:'Don\'t get caught. You win if the group accuses anyone but you. You may lie as much as you like.',
+  a2:['The spur tracks are a problem. Remind everyone that Edric wears spurs too.','If anyone asks about the torn page, say Aldric loved tearing out pages for show.'],
+  a3:['If the boots come up, say they must be Edric\'s, or that anyone could have worn them. If the burnt paper comes up, say you were only warming your hands at the hearth.']},
+ {id:'isolde',name:'Lady Isolde Vane',who:'Lady of Ravenmoor, Aldric\'s wife',
+  intro:'I am Isolde, Lady of Ravenmoor. Aldric and I were wed seven years. I am the one who went out to bring him in from the cold. I will see him lying in that snow until the day I die.',
+  secret:'For five months you have secretly met with Sir Rowan, your husband\'s knight. Aldric found your letters last week. At the feast he smiled at you and whispered, "Everyone gets what they deserve at dawn." You had planned to flee to your father\'s house after Midwinter.',
+  night:['12:00 · Went to your chamber.','12:40 · The torches blew out. You stayed in your chamber with one candle.','1:10 · Went out the great hall door to bring Aldric in. Found him.'],
+  cover:'No one can know about you and Rowan. Say your marriage was a happy one.',
+  knows:['Aldric told you he kept the ledger on him always. "No one will steal this one."','At the feast, while Aldric waved his ledger, Sir Rowan said nothing. Rowan\'s hands were shaking.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The last page of the ledger was about you and Rowan. If you are pressed, admit it: it gives you a reason to kill, but it is the truth.'],
+  a3:['Show everyone the note Rowan slipped under your door after the feast: "I will handle it. Fear nothing at dawn."']},
+ {id:'mara',name:'Lady Mara Thorne',who:'A noblewoman, betrothed to Sir Rowan',
+  intro:'I am Lady Mara Thorne, betrothed to Sir Rowan. Lord Aldric arranged the match himself. We are to marry at the spring thaw.',
+  secret:'You sold Aldric a "holy relic", the finger bone of a saint, for 200 gold crowns. It was a pig\'s bone. Aldric found out and swore it would be read aloud at dawn. You have also long suspected Rowan\'s heart belongs to someone else.',
+  night:['12:00 · Went to your chamber, across the hall from Sir Rowan\'s.','12:35 · Awake and praying, you heard Rowan\'s door open.','12:40 · The torches blew out.'],
+  cover:'Say you slept soundly from midnight. You don\'t want to make Rowan look bad, or explain why you lay awake listening for him.',
+  knows:['Last month you saw a letter in Rowan\'s hand sealed in wax with a lily. The lily is Lady Isolde\'s seal. You never asked.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['You can\'t keep covering: Rowan\'s door opened at 12:35 and didn\'t open again until 1:04.','At 1:04 you peeked out: Rowan was in stocking feet, carrying no boots, leaving wet prints on the stone.'],
+  a3:['The boots by the hearth are Rowan\'s. The spurs on them are the silver ones you gave Rowan as a betrothal gift.']},
+ {id:'edric',name:'Edric Vane',who:'Aldric\'s younger brother, a knight in training',
+  intro:'I am Edric, Aldric\'s little brother. He paid for my horse, my armor, my training. He reminded me of it at every meal. But he was my brother.',
+  secret:'Aldric sent you 300 gold crowns for your knight\'s training this year. You lost every coin at dice in the village. Aldric found out: "My brother\'s gold" is a page in his ledger.',
+  night:['12:00 · Went to your little chamber beside the kitchen, right next to the postern door.','12:40 · The torches blew out. You lay awake in the dark.'],
+  cover:'Say you slept. Nobody needs to hear about the gold.',
+  knows:['At supper Aldric told you, laughing: "You\'re not even the worst page. Wait for the last one."'],
+  goal:'Clear your name and catch the killer.',
+  a2:['You were awake: at about 12:42 you heard the postern door creak open and felt the cold rush in. At about 12:52 you heard it again.'],
+  a3:['You took your spurs off at supper because they kept catching on the benches. They have hung in the armory all night. Anyone can go and look.']},
+ {id:'agnes',name:'Agnes Hale',who:'The castle healer',
+  intro:'I am Agnes, healer of Ravenmoor. I have set Aldric\'s bones, eased his fevers and pulled two of his teeth. I never thought I would be closing his eyes.',
+  secret:'Last winter you rode Aldric\'s prized warhorse without leave. It fell on the ice and broke its leg. You let a stable boy take the blame and the whipping. Aldric found out: "Who lamed my warhorse" is in his ledger.',
+  night:['12:00 · Sat by the great hall fire sorting your herbs.','12:15 · Went up to the still room in the east tower to brew a sleeping draught.','12:40 · The torches blew out. You lit candles in the still room.','12:55 to 1:05 · Back by the great hall hearth with your cup.'],
+  cover:'Keep the warhorse quiet. You let a boy suffer for it.',
+  knows:['You examined Aldric: one heavy blow to the back of the head, struck from behind. He had not lain in the snow long. Your best guess: he died between 12:35 and 1:00.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The iron poker was in its stand by the great hall hearth at 12:15. When you came back at 12:55, it was gone.'],
+  a3:['At about 1:00 Sir Rowan came into the great hall, leafed through Aldric\'s ledger, and bent over the hearth for a moment. "Warming my hands," Rowan said.']},
+ {id:'wat',name:'Wat the Minstrel',extra:true,who:'A traveling minstrel hired for the feast',
+  intro:'I am Wat: minstrel, lute player, teller of tales. I came to sing at a feast. Now it seems I\'ll be singing at a funeral.',
+  secret:'You have been selling the gossip of Ravenmoor to Aldric\'s rival, Lord Crane, for silver. Aldric suspected a spy in his hall.',
+  night:['12:00 · Went up to the gallery above the garden to sleep by the window.','12:40 · The torches blew out.'],
+  cover:'Nobody can know you spy for Lord Crane.',
+  knows:['After the feast you heard Aldric at the garden gate tell Sir Rowan: "At dawn the envoy hears the last page."'],
+  goal:'Clear your name and catch the killer.',
+  a2:['From the gallery window, at about 12:44, you saw a lantern move from the kitchen postern toward the fountain.'],
+  a3:['At about 12:51 the lantern came back toward the postern and stopped halfway for a moment, low to the ground, as if someone knelt in the snow.']},
+ {id:'cressida',name:'Lady Cressida Moore',extra:true,who:'Aldric\'s former betrothed, still a guest of the house',
+  intro:'I am Lady Cressida. Once, I was to marry Aldric. Then he chose Isolde. Now I am merely a guest.',
+  secret:'You still love Aldric, and you came hoping Isolde would ruin herself. You have been spreading cruel rumors about Isolde in the village through your maid.',
+  night:['12:00 · Went to your chamber, on the same hall as Sir Rowan\'s and Lady Mara\'s.','12:40 · The torches blew out.'],
+  cover:'Keep the rumors quiet.',
+  knows:['After the feast, Sir Rowan asked you, a little too casually, "Does old paper burn quickly, my lady?"'],
+  goal:'Clear your name and catch the killer.',
+  a2:['At about 12:36 you heard a door down the hall open, and footsteps going down the stair.'],
+  a3:['At about 1:03 you heard soft footsteps come back up and that same door close. It was Sir Rowan\'s door.']},
+ {id:'pip',name:'Pip',extra:true,who:'Sir Rowan\'s squire',
+  intro:'I\'m Pip, Sir Rowan\'s squire. I polish the armor, feed the horse and carry whatever needs carrying. Mostly I keep quiet.',
+  secret:'Lord Aldric paid you two silver pennies to listen at Sir Rowan\'s door and report back. You took them. Sir Rowan doesn\'t know.',
+  night:['12:30 · Cleaned and dried Sir Rowan\'s riding boots and set them outside his chamber door, as always.','12:35 onward · Asleep in the stable loft.'],
+  cover:'Sir Rowan must never learn you spied for Aldric.',
+  knows:['At 12:30 every pair of boots you cleaned tonight was bone dry.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The spurred boots by the great hall hearth are Sir Rowan\'s. You know every scratch on them.'],
+  a3:['Edric did not wear his spurs tonight. You saw them hanging in the armory at 12:30 when you put the cleaning rags away.']}
+ ],
+ solution:[
+  ['Motive','Sir Rowan had been secretly meeting Lady Isolde, Aldric\'s wife, while betrothed to Lady Mara. Aldric found the letters, and at midnight told Rowan the last page of his ledger would be read to the King\'s envoy at dawn.'],
+  ['The walk','At 12:35 Rowan left his chamber, took the iron poker from the great hall hearth and went out the kitchen postern in spurred boots while the torches were out. The only fresh trail after the snow stopped runs from that door to the fountain and back, with a spur scrape beside every step. Edric\'s spurs hung in the armory all night.'],
+  ['The lie','Rowan claimed to be asleep. Mara heard Rowan\'s door open at 12:35 and saw Rowan come back at 1:04 in wet stocking feet. Edric heard the postern door at 12:42 and 12:52.'],
+  ['The cover-up','Rowan buried the poker beside the trail, then tore the last page from the ledger and burned it in the great hall hearth at 1:00, right in front of Agnes. The soaked boots by the fire wear the silver spurs Mara gave Rowan.']]
+};
 /* ---------- Murder Mystery: game ---------- */
 cfg.mystery=Object.assign({mode:'pass',story:'marlow',mins:15},cfg.mystery||{});
 const mmS=k=>MYST[k]||MYST.marlow;
@@ -1531,17 +1791,17 @@ function mmHost(step){
    pro:()=>`<p class="mute">Prologue · read this out loud</p><h1>${esc(S.title)}</h1><div class="read">${S.prologue.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
      <div class="card"><p class="lab">Tonight, as everyone agrees it happened</p><ul class="tl">${S.timeline.map(([t,d])=>`<li><b>${t}</b><span>${esc(d)}</span></li>`).join('')}</ul></div>
      <button data-a="to" data-v="a1" style="min-height:60px">Start Act 1</button>`,
-   a1:()=>`<p class="mute">Act 1</p><h1>Who are you?</h1><div class="read"><p>Go around the circle. Each person reads the "out loud" part of their booklet and says who they are to Theo.</p><p>Then mingle. Ask each other where you were at 11:30. Keep your secrets unless you're cornered. The killer can lie. Everyone else should only lie about their secret.</p></div>${tmr}${reread}
+   a1:()=>`<p class="mute">Act 1</p><h1>Who are you?</h1><div class="read"><p>Go around the circle. Each person reads the "out loud" part of their booklet and says who they are to ${esc(S.victim)}.</p><p>Then mingle. Ask each other ${esc(S.ask1)}. Keep your secrets unless you're cornered. The killer can lie. Everyone else should only lie about their secret.</p></div>${tmr}${reread}
      <button data-a="to" data-v="e2" style="min-height:60px">Start Act 2: new evidence</button>`,
    e2:()=>`<p class="mute">Act 2 · read this out loud</p><h1>The evidence</h1>${ev(2)}
      ${MM.mode==='pass'?'<button data-a="pass" data-v="2" style="min-height:60px">Pass the phone for Act 2 secrets</button>':'<div class="card"><p><b>Everyone: open Act 2 in your booklet now.</b> You each just remembered something new.</p></div><button data-a="to" data-v="a2" style="min-height:60px">Everyone has read Act 2</button>'}`,
-   a2:()=>`<p class="mute">Act 2</p><h1>Talk it out</h1><div class="read"><p>Share what you just learned when it helps you. Push on the stories that don't add up. Who had the drink? Who had the EpiPen?</p></div>${tmr}${reread}
+   a2:()=>`<p class="mute">Act 2</p><h1>Talk it out</h1><div class="read"><p>Share what you just learned when it helps you. Push on the stories that don't add up. ${esc(S.ask2)}</p></div>${tmr}${reread}
      <button data-a="to" data-v="e3" style="min-height:60px">Start Act 3: the last clues</button>`,
    e3:()=>`<p class="mute">Act 3 · read this out loud</p><h1>The last clues</h1>${ev(3)}
      ${MM.mode==='pass'?'<button data-a="pass" data-v="3" style="min-height:60px">Pass the phone for Act 3 secrets</button>':'<div class="card"><p><b>Everyone: open Act 3 in your booklet now.</b></p></div><button data-a="to" data-v="a3" style="min-height:60px">Everyone has read Act 3</button>'}`,
-   a3:()=>`<p class="mute">Act 3</p><h1>Sunrise is coming</h1><div class="read"><p>Last chance. Walk through 11:15 to 11:40 together. Whose story has a hole in it?</p></div>${tmr}${reread}
+   a3:()=>`<p class="mute">Act 3</p><h1>${esc(S.end)}</h1><div class="read"><p>Last chance. ${esc(S.ask3)} Whose story has a hole in it?</p></div>${tmr}${reread}
      <button data-a="to" data-v="acc" style="min-height:60px">Make the accusation</button>`,
-   acc:()=>`<p class="mute">The accusation</p><h1>Who killed Theo?</h1><div class="read"><p>Each person gets one sentence to make their case. Then count down from three, and everyone points at the killer at the same time.</p><p>Tap the character the most fingers point at.</p></div>
+   acc:()=>`<p class="mute">The accusation</p><h1>Who killed ${esc(S.victim)}?</h1><div class="read"><p>Each person gets one sentence to make their case. Then count down from three, and everyone points at the killer at the same time.</p><p>Tap the character the most fingers point at.</p></div>
      <div class="pick">${cast.map(([p,c])=>`<button data-a="acc" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`
   };
   show(T[step](),id);
