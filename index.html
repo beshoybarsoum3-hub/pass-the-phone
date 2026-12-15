@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797319264">
+<meta name="ptp-version" content="1797319674">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -615,6 +615,42 @@ body[data-ghn=left] .ghn-h b,body[data-ghn=right] .ghn-h b{font-size:14px;letter
 .cl-res summary span{color:var(--mute);font-size:14px}
 .cl-full{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:400 17px/1.3 var(--disp);letter-spacing:.04em}
 .cl-full i{color:var(--acc);font-style:normal}.cl-full .un{opacity:.5}
+/* ---------- Poll Position ---------- */
+.fd{display:flex;flex-direction:column;gap:12px;padding:6px 0 18px}
+.fd-head{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:96px}
+.fd-dbl{font-family:var(--disp);color:#ff4d6d;font-size:18px}
+.fd-bank{margin-left:auto;font-size:14px;color:var(--mute)}.fd-bank b{font-family:var(--disp);font-size:26px;color:var(--acc);margin-left:6px;font-weight:400}
+.fd-q{font-family:var(--disp);font-size:clamp(22px,6.4vw,30px);line-height:1.15;margin:4px 0 2px;text-align:center;text-wrap:balance}
+.fd-frame{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:20px;background:#12061d;border:3px dotted #ffd77a;box-shadow:0 0 0 4px #12061d,0 0 26px rgba(255,194,74,.28)}
+.fd-tile{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 6px;border-radius:10px;background:linear-gradient(#3d1b5c,#2c1342);color:var(--ink);cursor:pointer;perspective:400px;transform-style:preserve-3d}
+.fd-tile .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-family:var(--disp);font-size:16px}
+.fd-tile .t{flex:1;font-weight:700;font-size:15px;line-height:1.15;text-align:left}
+.fd-tile .t em{display:none;font-style:normal;font-weight:500;opacity:.75}
+.fd-frame.peek .fd-tile:not(.open) .t em{display:inline}
+.fd-tile b{flex:none;font-family:var(--disp);font-weight:400;font-size:18px}
+.fd-tile.open{background:#fff3dc;color:#1b0a2b}
+.fd-tile.open .n{width:22px;height:22px;font-size:12px;background:#1b0a2b;color:#fff3dc}
+.fd-tile.open b{background:var(--acc);border-radius:6px;padding:4px 7px;min-width:24px;text-align:center}
+.fd-tile.late{background:#cdbfdb}
+.fd-tile.flip{animation:fdflip .45s ease-out}
+@keyframes fdflip{from{transform:rotateX(90deg)}to{transform:none}}
+.fd-frame.hosted .fd-tile:not(.open){outline:1px dashed rgba(255,194,74,.25)}
+.fd-peek{align-self:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.fd-x{display:flex;justify-content:center;gap:10px}
+.fd-x span{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:900;color:rgba(255,77,109,.25);border:2px solid rgba(255,77,109,.25)}
+.fd-x span.on{color:#fff;background:#ff4d6d;border-color:#ff4d6d}
+.fd-msg{min-height:20px;margin:0;text-align:center;color:var(--mute);font-size:15px}
+.fd-msg .chip{margin:6px 2px 0}
+.fd-ctl{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}
+.fd-ctl .lab{margin:0}.fd-ctl small{font-weight:500;opacity:.7}
+.fd-two{gap:8px}.fd-two button{flex:1;min-width:0}
+.fd-in{display:flex;gap:8px}.fd-in input{flex:1;min-width:0;font:inherit;font-size:17px;padding:14px;border-radius:14px;border:2px solid var(--acc);background:#12061d;color:var(--ink)}
+.fd-in button{flex:none;min-width:0;padding-inline:20px}
+.fd-won{font-family:var(--disp);font-size:24px;color:var(--acc);letter-spacing:0;text-transform:none}
+.fd-vs{display:flex;flex-direction:column;gap:6px;font-size:clamp(26px,8vw,38px)}.fd-vs small{font-size:.45em;opacity:.7;font-family:Figtree,sans-serif}.fd-vs i{font-style:normal;font-size:.5em;color:var(--acc)}
+.fd-bigx{position:fixed;inset:0;display:grid;place-items:center;z-index:50;pointer-events:none;font:900 min(34vw,180px)/1 "Arial Black",Arial,sans-serif;color:#ff4d6d;letter-spacing:-.05em;text-shadow:0 0 0 #000,0 10px 40px rgba(0,0,0,.6);animation:fdx 1.1s ease-out forwards}
+@keyframes fdx{0%{transform:scale(1.6);opacity:0}15%{transform:scale(1);opacity:1}75%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fd-tile.flip,.fd-bigx{animation:none}}
 </style>
 </head>
 <body>
@@ -1473,7 +1509,7 @@ const back=(to='home',label='Back')=>`<div class="top"><button class="back" data
 const navActs={nav:v=>go(v)};
 
 let homeFil='all',homeFirst=true;
-const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',blank:'words',chain:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
+const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',feud:'words',blank:'words',chain:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
 const GFIL={all:'All',secret:'Secret roles',words:'Words',talk:'Talk'};
 function home(){
   const ps=players,list=GAMES.filter(g=>homeFil==='all'||(GKIND[g.id]||'talk')===homeFil);
@@ -3919,6 +3955,375 @@ ${[['SNOW',4,1],['B',4,0],['R',4,0],['S',7,0]].map(([w,n,full],r)=>{let s='';con
 GAMES.push({id:'chain',name:'Chain Letters',min:2,max:10,tag:'Every word unlocks the next. One letter at a time.',
  how:['Everyone gets their own chain of words. You see the top word. Every word below shows only its first letter and how long it is.','Each word plus the one under it makes a compound word or phrase. SNOW then B _ _ _ is SNOWBALL, then BALL and R _ _ _ is BALLROOM, and so on down the chain.','Go around the circle. On your turn, type your guess for your next word. Right? It fills in and you keep going (you can switch that off in settings). Wrong (or pass)? You get one more letter and the turn moves on.','Everyone can watch whoever is guessing, wrong answers included. First to finish their chain wins, but keep playing until everyone is done.']});
 
+/* ---------- Poll Position: survey boards ("Question|Answer/alias points|...") ---------- */
+const FDQ={
+'Everyday Life':[
+'Name something you do right after waking up|Check phone/phone/look at my phone 34|Bathroom/pee/toilet 22|Brush teeth/teeth 14|Coffee/make coffee 11|Shower 8|Hit snooze/snooze 6',
+'Name something people lose all the time|Keys 38|Phone 20|Wallet 12|Remote/tv remote 10|Sunglasses/glasses 8|AirPods/earbuds/headphones 7',
+'Name something you find in a junk drawer|Batteries 26|Rubber bands 18|Takeout menus/menus 14|Pens/pen 12|Tape 10|Random keys/keys 9|Chargers/charger/cable 6',
+'Name something people do while stuck in traffic|Sing/sing along/music 30|Check phone/text/phone 22|Honk/horn 16|Complain/curse/yell 12|Eat/snack 8|Pick nose/nose 6',
+'Name a reason you\'d be late to work|Traffic 40|Overslept/slept in/alarm 30|Car trouble/car/flat tire 12|Kids 6|Weather/snow/rain 6',
+'Name something people do on a lazy Sunday|Sleep in/sleep/nap 34|Watch TV/tv/netflix/binge 24|Brunch/eat 14|Church 10|Laundry/clean/chores 8|Nothing 6',
+'Name something that\'s always in your car|Phone charger/charger/cable 26|Trash/garbage/wrappers 20|Sunglasses 14|Water bottle/water 12|Napkins 10|Spare change/change/coins 8',
+'Name something you\'d hate to run out of at home|Toilet paper 48|Coffee 16|Milk 10|Paper towels 8|Toothpaste 6|Wifi/internet 5',
+'Name a chore everyone hates|Dishes 34|Laundry/folding laundry 22|Cleaning the bathroom/bathroom/toilet 18|Vacuuming/vacuum 10|Taking out the trash/trash 8|Mopping/mop 5',
+'Name something you do right before bed|Brush teeth/teeth 38|Scroll phone/phone 24|Set alarm/alarm 12|Shower 8|Pray 6|Read 5',
+'Name something that keeps you up at night|Neighbors/loud neighbors 24|Snoring/snore 22|Dog barking/dog 14|Sirens/traffic/cars 12|Phone 10|Overthinking/thoughts/stress 8',
+'Name something people forget at the grocery store|The thing they came for/what they came for 24|Bags/reusable bags 22|Milk 16|Eggs 12|Shopping list/list 10|Bread 6',
+'Name something people do in the shower|Sing 44|Think 18|Cry 10|Pee 9|Shave 8|Practice arguments/argue 5',
+'Name something you\'d find under a couch cushion|Coins/change/money 36|Crumbs/food 22|Remote 16|Phone 8|Pen 6|Hair tie 6',
+'Name something people do when they can\'t sleep|Scroll phone/phone 32|Count sheep 18|Watch TV/tv 16|Read 10|Snack/eat 8|Melatonin/take something 6',
+'Name a reason someone cancels plans|Sick 34|Tired 24|Broke/money 12|Work 12|Weather 6|Better plans 5',
+'Name something you need on a rainy day|Umbrella 52|Raincoat/jacket 18|Rain boots/boots 12|Blanket 6|A movie/movies 5',
+'Name something people complain about at the gym|Too crowded/crowds/busy 32|Sweaty equipment/sweat 18|Machines taken/equipment 14|Smell 12|Grunting/loud people 8|Mirror selfies/selfies 6',
+'Name something you always do when you get home|Take off shoes/shoes 34|Change clothes/sweatpants 22|Eat/snack 16|Lie down/couch/nap 12|Pet the dog/dog/pet 8|Bathroom 6',
+'Name something that makes a house smell good|Candles/candle 36|Baking/cookies 22|Coffee 12|Flowers 10|Air freshener/febreze 10|Clean laundry/laundry 6'],
+'Food & Drink':[
+'Name a pizza topping|Pepperoni 42|Sausage 14|Mushrooms 12|Extra cheese/cheese 9|Pineapple 8|Olives 6|Peppers/green peppers 4',
+'Name a food people eat at 2 a.m.|Pizza 34|Tacos/taco bell 22|Fast food/mcdonalds/burger/fries 16|Cereal 10|Leftovers 8|Chips 6',
+'Name something people put on a hot dog|Ketchup 36|Mustard 30|Relish 12|Onions 10|Chili 6|Cheese 4',
+'Name a fast food chain|McDonald\'s/mcdonalds 44|Chick-fil-A/chickfila/chick fil a 18|Taco Bell 12|Wendy\'s/wendys 10|Burger King 8|Chipotle 4',
+'Name a coffee shop order|Latte 30|Iced coffee 24|Cappuccino 12|Frappuccino/frappe 10|Black coffee/black 10|Cold brew 8',
+'Name a food that\'s better the next day|Pizza 44|Lasagna 16|Chili 12|Chinese food/chinese/lo mein 10|Spaghetti/pasta 10|Soup 4',
+'Name something you\'d order at a Mexican restaurant|Tacos 38|Burrito 20|Chips and salsa/chips/salsa/queso 14|Quesadilla 12|Enchiladas 8|Margarita 4',
+'Name a food that\'s messy to eat on a date|Spaghetti/pasta 34|Ribs 20|Wings/chicken wings 18|Burger 10|Tacos 8|Corn on the cob/corn 4',
+'Name a breakfast food|Eggs 30|Pancakes 24|Bacon 18|Cereal 10|Waffles 8|Toast 6',
+'Name something people drink at a party|Beer 38|Soda/pop 16|Seltzer/white claw/hard seltzer 12|Shots/tequila/vodka 12|Wine 10|Jungle juice/punch 6',
+'Name a snack you\'d sneak into a movie theater|Popcorn 30|Candy 34|Chips 10|Soda/drinks 8|Fast food/burger 8|Nachos 4',
+'Name a food at every cookout|Burgers/hamburger 36|Hot dogs/hotdog 26|Potato salad 12|Corn 8|Chips 8|Watermelon 6',
+'Name a vegetable people hate|Brussels sprouts 30|Broccoli 20|Peas 14|Spinach 10|Cauliflower 8|Beets 8|Asparagus 6',
+'Name a food people dip in ranch|Wings/chicken wings 26|Carrots/baby carrots 22|Pizza 18|Fries 12|Celery 10|Chicken tenders/tenders/nuggets 8',
+'Name something at every Thanksgiving dinner|Turkey 52|Stuffing 16|Mashed potatoes/potatoes 12|Pie/pumpkin pie 8|Cranberry sauce/cranberry 6|Gravy 4',
+'Name a candy you want in your trick-or-treat bag|Reese\'s/reeses 34|Snickers 18|KitKat/kit kat 16|M&M\'s/m and ms/mms 10|Twix 8|Skittles 6',
+'Name something people put in their coffee|Milk 30|Creamer 26|Sugar 24|Oat milk/almond milk 8|Caramel/syrup/vanilla 6|Whipped cream 4',
+'Name a food that comes in a bowl|Cereal 32|Soup 28|Ramen/noodles 12|Salad 10|Ice cream 8|Rice 6',
+'Name a food you\'d never share|Fries 30|Pizza 22|Dessert/cake/ice cream 16|Chocolate 12|Wings 10|Steak 6',
+'Name something you\'d order at a bar besides a drink|Wings 36|Fries 24|Nachos 14|Burger 12|Mozzarella sticks 8|Pretzel 6'],
+'Dating & Relationships':[
+'Name a place people go on a first date|Dinner/restaurant 40|Movies/movie theater 22|Coffee/coffee shop 16|Bar/drinks 10|Bowling 6|Mini golf 4',
+'Name a red flag on a first date|On their phone/phone 26|Rude to the waiter/rude 24|Late 14|Talks about their ex/ex 14|Won\'t pay/cheap 10|Bad breath/smell 6',
+'Name something couples argue about|Money 32|Chores/dishes/cleaning 22|Where to eat/food 18|Phones/phone 10|In-laws/family/parents 8|Exes/ex 6',
+'Name a Valentine\'s Day gift|Flowers/roses 36|Chocolate/candy 28|Jewelry/necklace 14|Card 10|Teddy bear/stuffed animal 6|Dinner 4',
+'Name something you check first on a dating profile|Pictures/photos 38|Height 20|Age 14|Job 10|Bio 8|Distance/location 6',
+'Name a reason people break up|Cheating 44|Fighting/arguing 18|Lost feelings/bored 12|Long distance/distance 10|Money 6|Different goals/future 6',
+'Name something people do to get over an ex|Eat ice cream/ice cream 24|Go out/party 20|Block them/block/unfollow 16|Cry 14|Hit the gym/gym/workout 10|New haircut/haircut 8',
+'Name a pet name couples call each other|Babe 32|Baby 26|Honey 14|Sweetie 10|Love 8|Boo 6',
+'Name something awkward about meeting your partner\'s parents|Awkward silence/silence 26|Hug or handshake/hugging/handshake 18|Getting asked questions/questions 16|Saying grace/praying 10|Forgetting names/names 10|Eating in front of them/eating 8',
+'Name a text reply that kills a conversation|K/ok/okay 34|Lol 18|Leaving it on read/read 16|Cool 12|A thumbs up/thumbs up 10|Haha 6',
+'Name a sign someone has a crush on you|They stare/staring/looking 28|They text a lot/texting 22|Laugh at your jokes/laughing 18|They get nervous/nervous/blush 14|Find reasons to touch you/touching 8|Like all your posts/likes 6',
+'Name a romantic movie|The Notebook/notebook 42|Titanic 18|Pretty Woman 10|La La Land 10|Pride and Prejudice 8|10 Things I Hate About You/ten things 6',
+'Name a reason you\'d leave a date early|Boring/bored 30|Rude 18|Fake emergency/emergency 16|They got drunk/drunk 12|Creepy 12|Catfished 6',
+'Name something people lie about on a first date|Age 24|Job 20|Height 16|Their ex/ex 12|How much they drink/drinking 10|Hobbies 8',
+'Name a wedding tradition|First dance 26|Bouquet toss/bouquet 22|Cutting the cake/cake 20|Something blue/something old 12|You may kiss the bride/kiss 10|Father daughter dance 6',
+'Name the worst way to get broken up with|Over text/text 34|At a restaurant/restaurant 20|On your birthday/birthday 14|At a wedding/wedding 10|On a holiday/christmas 10|In public/public 6',
+'Name something couples do on a lazy date night|Watch a movie/movie/netflix 44|Order takeout/takeout/food 22|Cook together/cook 14|Play games/games 8|Cuddle 8',
+'Name something your partner does that\'s annoying|Snoring/snore 28|Leaving dishes/dishes 22|On their phone/phone 18|Running late/late 12|Stealing the covers/blanket 12|Chewing loud 6'],
+'School & College':[
+'Name something in your backpack|Books/textbook 30|Pencils/pens/pencil 24|Notebook/notebooks 18|Laptop 12|Snacks/food 8|Water bottle 6',
+'Name a subject students hate|Math 52|Chemistry 14|History 12|English 8|Physics 8|Gym/pe 4',
+'Name an excuse for not doing your homework|The dog ate it/dog 44|Forgot 22|Sick 12|Left it at home/at home 10|Computer crashed/computer/wifi 8|Didn\'t understand it 4',
+'Name something students do when the teacher leaves|Talk 34|Get on phones/phone 26|Throw stuff/paper airplanes 14|Cheat 10|Sleep 8|Leave 4',
+'Name something every college student is short on|Money 58|Sleep 24|Time 10|Food 6',
+'Name a reason to get sent to the principal\'s office|Fighting/fight 46|Talking back/disrespect 16|Cheating 12|Skipping class/skipping 10|Phone 8|Bullying 6',
+'Name something you\'d find in a dorm room|Mini fridge/fridge 30|Ramen/instant noodles 20|Bunk bed/bed 16|Microwave 12|Posters 10|String lights/lights 8',
+'Name a school dance or big event|Prom 50|Homecoming 26|Graduation 12|Winter formal/formal 6|Pep rally 6',
+'Name something you do the night before a big test|Study/cram 50|Panic/stress/cry 18|Pull an all-nighter/all nighter 12|Pray 10|Sleep early/sleep 8',
+'Name something every school cafeteria serves|Pizza 44|Chicken nuggets/nuggets/tenders 18|Tater tots/tots 12|Mystery meat/meatloaf 10|Chocolate milk/milk 8|Sloppy joes 6',
+'Name a reason college students go to the library|Study 50|Print/printer/wifi 18|Nap/sleep 12|Quiet 10|Group project/meet friends 6',
+'Name a teacher every school has|The strict one/strict 30|The cool one/cool 26|The boring one/boring 18|The coach/coach 12|The yeller/yells 8|The sub/substitute 6',
+'Name something you\'d see at a college party|Red cups/solo cups 32|Beer pong 26|Beer/alcohol 14|Speaker/music 12|People making out/making out 8|Cops/police 6',
+'Name a school supply|Pencil/pencils 34|Notebook 22|Eraser 12|Ruler 10|Highlighter 10|Glue stick/glue 8',
+'Name a reason you\'d get detention|Being late/late/tardy 34|Talking 24|Phone 16|Fighting 10|Chewing gum/gum 8|Skipping 6',
+'Name a major parents worry about|Art 32|Theater/drama 18|Philosophy 16|Music 14|English 10|Communications 6',
+'Name something on every syllabus|Due dates/dates 26|Grading/grades 24|Office hours 18|Attendance policy/attendance 14|Textbook/books 10|Email 6',
+'Name something you miss about high school|Friends 36|No bills/no responsibilities 22|Sports 14|Summer break/summers 12|Free lunch/lunch 8|Prom 6'],
+'Movies & TV':[
+'Name a movie that makes everyone cry|Titanic 32|The Notebook 18|Toy Story 3/toy story 14|Marley & Me/marley 12|Up 12|The Lion King/lion king 8',
+'Name a superhero|Spider-Man/spiderman 34|Batman 26|Superman 16|Iron Man 12|Wonder Woman 6|Captain America 4',
+'Name a show people binge|The Office/office 24|Friends 22|Stranger Things 16|Grey\'s Anatomy/greys 12|Breaking Bad 10|Squid Game 8',
+'Name a Disney princess|Cinderella 26|Ariel 20|Belle 16|Jasmine 12|Elsa 10|Moana 8|Rapunzel 6',
+'Name a scary movie|It 22|The Conjuring/conjuring 18|Halloween 16|Scream 14|The Exorcist/exorcist 12|Saw 10',
+'Name something people do in a movie theater that annoys you|Talking/talk 44|Phone/on their phone 24|Kick your seat/kick 12|Chewing loud/chewing 10|Getting up/bathroom 6',
+'Name a reality TV show|The Bachelor/bachelor 34|Survivor 18|Love Island 16|Big Brother 12|Keeping Up with the Kardashians/kardashians 10|Real Housewives/housewives 6',
+'Name an animated movie|Toy Story 30|Frozen 22|Finding Nemo/nemo 16|The Lion King/lion king 12|Shrek 10|Moana 6',
+'Name a famous wizard|Harry Potter/harry 46|Gandalf 22|Dumbledore 16|Merlin 10|Hermione 4',
+'Name a show set in a hospital|Grey\'s Anatomy/greys 58|House 12|Scrubs 10|The Good Doctor/good doctor 8|ER 6|The Pitt 4',
+'Name a movie villain|Darth Vader/vader 30|The Joker/joker 26|Voldemort 16|Thanos 12|Scar 8|Hannibal Lecter/hannibal 6',
+'Name a show about a group of friends|Friends 52|How I Met Your Mother/himym 20|The Big Bang Theory/big bang 10|Seinfeld 8|New Girl 6',
+'Name a sequel people say is better than the first|Toy Story 2 18|The Dark Knight/dark knight 20|Shrek 2 16|Top Gun: Maverick/top gun/maverick 14|The Empire Strikes Back/empire strikes back 12|Spider-Man 2/spiderman 2 8',
+'Name a streaming service|Netflix 54|Hulu 16|Disney+/disney plus/disney 12|Max/hbo max/hbo 8|Prime Video/amazon prime/prime 6|YouTube 4',
+'Name a cartoon you watched as a kid|SpongeBob/spongebob 44|Scooby-Doo/scooby doo 12|Arthur 10|Rugrats 10|Tom and Jerry 8|Pokémon/pokemon 8|Phineas and Ferb 6',
+'Name a famous movie dog|Beethoven 24|Marley 20|Lassie 16|Scooby-Doo/scooby 14|Air Bud 10|Clifford 8|Hachi 6',
+'Name something you see in every action movie|Explosions/explosion 40|Car chase/chase 24|Guns/shootout 16|Fights/fighting 10|Hero walking away/slow motion 6',
+'Name a movie everyone has seen|Titanic 26|Star Wars 22|Harry Potter 16|The Lion King/lion king 12|Avatar 10|Home Alone 8'],
+'Music & Pop Culture':[
+'Name a singer known by one name|Beyoncé/beyonce 32|Rihanna 22|Adele 16|Drake 12|Madonna 8|Shakira 6',
+'Name a song everyone knows the words to|Bohemian Rhapsody 28|Don\'t Stop Believin\'/dont stop believing 24|Sweet Caroline 16|Mr. Brightside/mr brightside 12|Wonderwall 10|Happy Birthday 6',
+'Name something you\'d see at a music festival|Porta-potties/porta potty/bathrooms 26|Tents/camping 18|Glitter 14|Huge crowds/crowds 14|Mud 10|Flower crowns 8',
+'Name a reason someone goes viral|Dancing/dance 34|Something funny/funny video 22|A fail/falling 14|Cooking/recipe 10|Their pet/dog/cat 10|A rant/drama 6',
+'Name a Taylor Swift album|1989 26|Red 20|Folklore 16|Reputation 14|Midnights 12|Lover 8',
+'Name an instrument people learn as kids|Piano 40|Recorder 24|Guitar 16|Violin 10|Drums 6|Flute 4',
+'Name a song you hear at every wedding|Cupid Shuffle 26|Shout 20|YMCA 16|Celebration 12|Uptown Funk 10|Cha Cha Slide 8|Electric Slide 8',
+'Name a famous family|The Kardashians/kardashians 52|The Royal Family/royals 16|The Obamas/obamas 10|The Jacksons/jacksons 10|The Simpsons/simpsons 6',
+'Name a boy band|One Direction 36|Backstreet Boys 24|NSYNC/n sync 18|BTS 12|Jonas Brothers 6',
+'Name a song people pick for karaoke|Don\'t Stop Believin\'/dont stop believing 30|Bohemian Rhapsody 22|I Will Survive 14|Sweet Caroline 12|Livin\' on a Prayer/living on a prayer 10|Party in the U.S.A./party in the usa 8',
+'Name a reason people unfollow someone|Posts too much/too much 30|Drama 20|A breakup/ex 18|Politics 14|Bragging/showing off 10|Selling stuff/ads 6',
+'Name something celebrities are known for|Acting 26|Singing 24|Plastic surgery 12|Rehab 12|Divorces/divorce 12|Feuds/drama 8',
+'Name a dance move|The Floss/floss 22|The Dab/dab 18|The Robot/robot 16|The Worm/worm 14|Moonwalk 12|Twerking/twerk 10',
+'Name something people do at a concert|Sing along/sing 36|Dance 22|Film it/record/videos 20|Scream 10|Drink 8',
+'Name a famous rapper|Drake 34|Eminem 26|Kendrick Lamar/kendrick 14|Jay-Z/jay z 10|Snoop Dogg/snoop 8|Travis Scott 4',
+'Name something that\'s always trending online|Celebrity drama/drama 30|Memes 22|Breakups 14|Sports 12|Politics 12|New music 6',
+'Name a Halftime Show performer|Rihanna 30|Beyoncé/beyonce 22|Usher 12|Kendrick Lamar/kendrick 12|Shakira/jlo 10|Michael Jackson 8'],
+'Phones & Internet':[
+'Name an app you open first thing in the morning|Instagram 32|TikTok 24|Messages/texts 14|Email 10|Weather 8|Snapchat 6',
+'Name something that drains your phone battery|Games 26|Videos/tiktok 22|Brightness/screen 16|Maps/gps 14|Social media/instagram 12|Bluetooth 4',
+'Name a reason you\'d want to throw your phone|It froze/slow/lag 30|Bad news/breakup 18|Dead battery/died 14|Lost a game/game 14|Spam calls/spam 10|Autocorrect 6',
+'Name something people do on their phone in the bathroom|Scroll/social media/tiktok 46|Text 18|Games 14|Shop online/shopping 8|Read the news/news 6|Call someone 4',
+'Name a password people always use|Password/password123 40|123456/1234 30|Birthday 12|Pet\'s name/pet name/dog name 10|Their own name/name 6',
+'Name something people Google at 3 a.m.|Symptoms/am I dying 28|Random questions 18|Their ex/ex 14|Food near me/food delivery 14|How to fall asleep/sleep 12|Song lyrics/lyrics 6',
+'Name something you\'d hate for someone to see on your phone|Texts/messages 36|Camera roll/photos/pictures 32|Search history/history 18|Notes app/notes 6|Bank account 4',
+'Name an emoji people use way too much|Crying laughing/laughing 36|Heart 22|Skull 14|Thumbs up 10|Eyes 8|Fire 6',
+'Name a reason to leave a group chat|Too many messages/notifications 34|Drama 22|Don\'t know anyone/strangers 14|Spam/memes 12|Muted it/mute 8|Added by mistake 6',
+'Name something that happens on FaceTime|Bad angle/nose cam/chin 26|Freezing/frozen/lag 22|Showing your pet/pets 16|Talking over each other 14|Falling asleep 12|Background noise 6',
+'Name a reason your Wi-Fi is slow|Too many devices/too many people 32|Bad router/router 22|Storm/weather 12|Neighbors stealing it/neighbors 12|Someone streaming/streaming 10|Forgot to pay/bill 6',
+'Name something people post on their story|Food 30|Selfies/selfie 24|Concerts 14|Pets 12|Memes 10|Gym/workout 6',
+'Name a phone sound you hate|Alarm 46|Low battery 18|Ringtone/ringing 14|Notification/notifications 10|Emergency alert/amber alert 8|Keyboard clicks 4',
+'Name a reason you\'d screenshot a text|Funny 30|Proof/evidence 28|Show a friend/send to a friend 18|Drama/tea 10|Cute/sweet 8',
+'Name a reason someone ignores your call|Busy 34|Don\'t want to talk/anxiety 22|Asleep/sleeping 14|On silent/silent 14|Mad at you/mad 8|Driving 6',
+'Name something you do when your phone hits 1%|Panic 30|Find a charger/charge it/charger 34|Text people fast/text 10|Low power mode 12|Turn down brightness/brightness 6|Let it die 4',
+'Name a reason people delete a post|Not enough likes/likes 40|Ugly picture/bad picture 20|Breakup/ex 16|Embarrassing 10|Typo 8|Parents saw it 6'],
+'Work & Money':[
+'Name something people do at work instead of working|Scroll phone/phone 34|Snack/eat 18|Gossip/talk 16|Online shopping/shop 12|Bathroom breaks/bathroom 10|Nap 6',
+'Name a job kids dream of having|Doctor 22|Astronaut 18|Firefighter 16|Teacher 12|Pro athlete/athlete 10|Police officer/cop 10|YouTuber/influencer 8',
+'Name something you\'d buy if you won the lottery|House 46|Car 30|Vacation/trip 10|Yacht/boat 6|Jewelry 4',
+'Name a reason someone gets fired|Always late/late 30|Stealing/theft 26|No call no show/not showing up 14|Bad attitude/rude 10|Drunk/drugs 10|Lying 6',
+'Name something people splurge on|Clothes/shoes 34|Eating out/food 22|Travel/vacations 16|Tech/phone/electronics 12|Skincare/makeup 8|Concert tickets/concerts 6',
+'Name a job that comes with a uniform|Police officer/cop/police 28|Nurse/doctor 22|Firefighter 16|Military/soldier 14|Chef/cook 8|Flight attendant/pilot 6',
+'Name something annoying coworkers do|Microwave fish/fish/smelly food 28|Talk too much/talk 22|Reply all 14|Steal your lunch/lunch 12|Take credit 10|Loud phone calls 6',
+'Name a reason people quit their job|Bad boss/boss 36|Pay/money 30|Stress 12|Hours 10|Better offer/new job 8',
+'Name something you\'d find on an office desk|Computer 30|Family photos/photos 22|Stapler 14|Coffee mug/mug 12|Plant 10|Sticky notes 8',
+'Name a bill everyone hates paying|Rent 40|Phone bill/phone 16|Car payment/car 14|Student loans 12|Electric/utilities 10|Internet/wifi 6',
+'Name something people do on payday|Shop/spend 40|Pay bills/bills 22|Eat out/dinner 16|Save 10|Go out/drinks 8',
+'Name a reason you\'d call in sick when you\'re not|Tired/mental health day 34|Hungover 22|Vacation/trip 14|Concert/event 10|Big game/game 10|Job interview/interview 6',
+'Name something people say in a job interview|Hard worker 30|Team player 22|Perfectionist 16|Passionate 12|Fast learner 10|Thank you 6',
+'Name a side hustle|Uber/lyft/driving 30|DoorDash/delivery 24|Reselling/selling clothes/etsy 14|Tutoring 10|Babysitting 10|Dog walking 6',
+'Name something you hate about Mondays|Waking up/alarm 36|Work 26|Traffic 12|Meetings 12|Emails 8|Being tired 6',
+'Name a reason people check their bank account|Payday 30|Before buying something/shopping 22|After a night out 16|Bills 14|Rent 10|Fraud 4'],
+'Travel & Holidays':[
+'Name something people forget to pack|Toothbrush 34|Phone charger/charger 28|Underwear 14|Socks 8|Deodorant 8|Swimsuit 4',
+'Name something annoying on a plane|Crying baby/baby 40|Seat kicker/kicking 16|Armrest hog/armrest 12|Smelly person/smell 10|Turbulence 10|Reclining seat/recline 8',
+'Name a popular vacation spot|Hawaii 28|Cancún/cancun/mexico 22|Florida/miami 16|Las Vegas/vegas 12|Paris 10|Disney World/disney 8',
+'Name something you\'d find at the beach|Sand 34|Seashells/shells 20|Umbrellas 14|Towels 12|Seagulls 10|Sunscreen 6',
+'Name a Christmas tradition|Decorating the tree/tree 38|Opening presents/presents 26|Ugly sweaters/sweater 10|Baking cookies/cookies 10|Church/mass 8|Christmas movies/movies 4',
+'Name a reason flights get delayed|Weather 54|Mechanical problems/maintenance 22|Missing crew/pilot 10|Air traffic 8|Late passenger/passenger 4',
+'Name something you bring on a road trip|Snacks 44|Music/playlist/aux 22|Pillow 12|Phone charger/charger 10|Water 8',
+'Name a New Year\'s resolution|Lose weight/workout/gym 50|Save money 18|Eat healthy/diet 12|Read more/read 8|Drink less/quit drinking 6|Quit smoking 4',
+'Name a holiday that gets you a day off|Christmas 34|Thanksgiving 24|Fourth of July/4th of july/independence day 16|New Year\'s Day/new years 12|Labor Day/memorial day 8',
+'Name something people do at a hotel|Sleep 30|Swim/pool 24|Order room service/room service 14|Watch TV 10|Take the toiletries/shampoo/towels 10|Jump on the bed 6',
+'Name something you\'d find in a hotel room|Bed 30|TV 20|Mini fridge/minibar 16|Bible 12|Towels 10|Tiny shampoo/shampoo 8',
+'Name a reason people dread Thanksgiving|Family drama/family 40|Politics 20|Cooking and cleaning/cooking 14|Travel/traffic 10|Questions about your life/when are you getting married 10',
+'Name a Halloween costume|Witch 26|Vampire 18|Ghost 16|Cat 14|Superhero 12|Pirate 8',
+'Name something you buy at the airport|Snacks/food 32|Water 26|Book/magazine 14|Neck pillow/pillow 12|Coffee 10|Gum 6',
+'Name a place you\'d go for spring break|Beach 46|Florida/miami 18|Cancún/cancun/mexico 18|Home 8|Las Vegas/vegas 6',
+'Name something that ruins a vacation|Rain/bad weather/weather 36|Getting sick/sick 22|Lost luggage/luggage 16|Sunburn 10|Fighting/drama 10|Bugs 6',
+'Name something people take pictures of on vacation|Beach/ocean 30|Food 24|Sunsets/sunset 18|Selfies/themselves 12|Landmarks/buildings 10|Pool 6'],
+'Family & Growing Up':[
+'Name something your mom always said|Because I said so 44|Clean your room 18|Wait till your father gets home/your father 14|Money doesn\'t grow on trees 12|Be careful 6',
+'Name something kids fight over in the back seat|Space/room 32|Window seat/window 22|Music 16|He\'s touching me/touching 14|iPad/tablet/games 10|Snacks 6',
+'Name a chore parents make kids do|Clean your room/room 36|Dishes 24|Take out the trash/trash 18|Laundry 10|Mow the lawn/lawn 8',
+'Name a punishment you got as a kid|Grounded 40|No TV/no screens 20|Phone taken away/phone 16|Spanking 12|Timeout 8',
+'Name a board game every family owns|Monopoly 50|Scrabble 14|Clue 10|Sorry 10|Candy Land 8|Uno 6',
+'Name something grandparents always have|Hard candy/candy/peppermints 36|Cash/money 18|Cookies 12|Old photos/photos 12|Plastic on the couch/plastic 10|A huge TV/old tv 6',
+'Name a reason kids wake their parents up at night|Nightmare/bad dream 46|Bathroom/potty 18|Sick/throw up 14|Thirsty/water 10|Wet the bed 8',
+'Name something every family fights about on vacation|Where to eat/food 30|Getting lost/directions 22|Money 14|The schedule/plans 12|Bathroom stops/bathroom 10|Who sits where/seats 6',
+'Name something kids beg their parents for|Toys 26|Candy 22|Phone 16|Puppy/pet/dog 16|Money 10|Video games 10',
+'Name something you got in trouble for as a kid|Lying 26|Fighting with siblings/siblings 22|Talking back 18|Bad grades/grades 14|Breaking something 10|Sneaking out 6',
+'Name a game you played at recess|Tag 40|Four square 16|Kickball 14|Hide and seek 12|Red Rover 10|Hopscotch 4',
+'Name something dads always do|Dad jokes/bad jokes 40|Grill/bbq 18|Fall asleep in their chair/fall asleep/nap 14|Guard the thermostat/thermostat 12|Fix things/fix 8|Turn off the lights/lights 6',
+'Name a reason siblings fight|Borrowing clothes/clothes 26|The bathroom/bathroom 20|The remote/remote 18|Who\'s the favorite/favorite 14|Taking stuff/toys 12|Food 6',
+'Name something kids are scared of|The dark/dark 42|Monsters 20|Spiders 12|Clowns 10|Thunder 10|Shots/doctor 4',
+'Name something at a kid\'s birthday party|Cake 38|Balloons 22|Presents/gifts 18|Pizza 10|Bounce house 6|Clown 4',
+'Name a reason someone moves back home|Money/broke 54|A breakup/breakup 16|Lost their job/job 12|School 8|Saving money/save money 6',
+'Name something every family group chat has|Memes/forwarded memes 26|Mom typing in caps/caps 18|Birthday reminders/birthdays 16|Photos/pictures 16|Prayer requests/prayers 10|Drama 8'],
+'Totally Random':[
+'Name something you\'d hate to find in your sandwich|Hair 38|Bug 22|Bone 10|Mold 10|Fingernail 10|Tooth 6',
+'Name an animal you wouldn\'t want to wake up next to|Snake 34|Spider 22|Bear 14|Rat/mouse 12|Shark 6|Lion 6',
+'Name something you\'d do if you were invisible for a day|Spy on people/spy/eavesdrop 32|Rob a bank/steal 24|Prank people/pranks 16|Sneak into a concert/sneak in 12|Scare people 10',
+'Name something you\'d hate to hear your surgeon say|Oops 50|Uh oh 20|Where\'s my watch/watch 12|I\'ve never done this/first time 10|Nurse 4',
+'Name something that smells terrible|Feet 28|Skunk 20|Garbage/trash 18|Farts/fart 14|Rotten eggs/eggs 10|Gym bag 6',
+'Name something people do when nobody\'s watching|Pick their nose/nose 38|Dance 24|Sing 16|Talk to themselves 8|Fart 8|Smell their armpits 6',
+'Name a reason you\'d run out of a party|Cops showed up/cops/police 28|Your ex showed up/ex 24|About to throw up/sick 16|Boring 12|Embarrassed 10|Fire 6',
+'Name an animal that would be the worst roommate|Pig 28|Skunk 20|Monkey 16|Raccoon 14|Goat 10|Cat 6',
+'Name something not to do on your first day at a job|Show up late/late 38|Fall asleep/sleep 16|Swear/curse 14|Drink 12|Ask for a raise/raise 10|Dress wrong 4',
+'Name something hard to do with a cast on your arm|Shower 30|Write 24|Get dressed 16|Sleep 12|Drive 10|Scratch an itch/scratch 6',
+'Name something people pretend to know about|Wine 28|Politics 22|Cars 16|Sports 12|Crypto/stocks 12|Art 6',
+'Name something you\'d hate to step on barefoot|Lego/legos 50|Glass 16|Thumbtack/tack/nail 12|Dog poop/poop 10|Bee 6',
+'Name something that would make a wedding awkward|Someone objects/objection 30|An ex shows up/ex 24|A drunk guest/drunk 16|Bad toast/speech 12|Runaway bride/no show 10|Rain 4',
+'Name a superpower people want|Flying/fly 40|Invisibility/invisible 22|Teleportation/teleport 16|Mind reading/read minds 12|Time travel 6',
+'Name a reason you\'d get kicked out of a restaurant|Not paying/dine and dash 32|Fighting 22|Too drunk/drunk 18|Too loud 12|Bringing your own food 8|Kids 4',
+'Name something in a haunted house|Ghosts/ghost 36|Cobwebs/spider webs 20|Skeletons/bones 14|Creaky doors/creaking 12|Bats 8|Creepy dolls/doll 6',
+'Name a sound that makes you cringe|Nails on a chalkboard/chalkboard 46|Loud chewing/chewing 22|Fork scraping a plate/scraping 12|Sniffing 8|Crying baby/baby 6',
+'Name the worst thing to say at a funeral|Finally 24|Can I have their stuff/inheritance 22|A joke/joke 16|Who are you 12|Happy birthday 10|Good riddance 6',
+'Name something a dog would say if it could talk|Feed me/food 32|Walk/lets go for a walk 22|I love you 16|Who\'s at the door/door 12|Ball/throw the ball 10|Squirrel 6',
+'Name something you shouldn\'t say to a cop|Do you know who I am 30|Oink/pig 22|I\'m drunk/drunk 16|Catch me if you can 12|Am I free to go 8|Swear words/curse 6'],
+'Church & Bible':[
+'Name a book of the Bible|Genesis 38|Matthew 14|Revelation 12|John 10|Psalms 10|Exodus 8',
+'Name one of Jesus\'s twelve disciples|Peter 38|John 16|Judas 14|Thomas 12|Matthew 10|Andrew 6',
+'Name something you\'d find in a church|Pews/benches 30|Bibles/bible 22|Cross 18|Altar 12|Candles 8|Organ/piano 6',
+'Name an animal mentioned in the Bible|Lamb/sheep 32|Snake/serpent 24|Donkey 14|Lion 12|Dove 10|Big fish/whale 6',
+'Name something people do at church|Pray 38|Sing/worship 32|Listen to the sermon/sermon 12|Give/tithe/offering 8|Sleep 6',
+'Name a famous Bible story|Noah\'s Ark/noah 34|David and Goliath/david 22|Adam and Eve/garden of eden 14|Jonah and the whale/jonah 12|Parting the Red Sea/red sea/moses 10|Daniel in the lions\' den/daniel 6',
+'Name one of the Ten Commandments|Do not murder/thou shalt not kill/kill 34|Do not steal/steal 22|Honor your father and mother/honor your parents 14|Do not lie/bear false witness/lie 12|Do not commit adultery/adultery 10|Keep the Sabbath/sabbath 6',
+'Name a miracle Jesus did|Walked on water/water 30|Water into wine/wine 24|Healed the sick/healed 18|Fed the 5,000/fed the 5000/fed people 12|Raised Lazarus/lazarus 10|Healed the blind/blind 6',
+'Name a famous woman in the Bible|Mary 44|Eve 22|Ruth 10|Esther 10|Sarah 6|Mary Magdalene/magdalene 4',
+'Name something you\'d bring to a church potluck|Casserole 30|Mac and cheese 22|Deviled eggs 14|Potato salad 12|Dessert/brownies/cookies 12|Fried chicken/chicken 6',
+'Name something kids do during a long sermon|Draw/color 30|Fall asleep/sleep 26|Fidget/squirm 18|Play on a phone/phone 12|Ask for snacks/snacks 8|Bathroom 4',
+'Name a Christian holiday|Christmas 50|Easter 36|Good Friday 6|Ash Wednesday/lent 4',
+'Name one of the plagues of Egypt|Frogs 30|Locusts 20|Water into blood/blood 18|Death of the firstborn/firstborn 12|Gnats/lice/flies 10|Darkness 6',
+'Name something from the Christmas story|Manger 30|Wise men/three kings 24|Star 18|Shepherds 12|Angels/angel 10|Donkey 4',
+'Name a famous hymn or worship song|Amazing Grace 52|How Great Thou Art 14|Way Maker 10|Oceans 8|Goodness of God 6|10,000 Reasons/ten thousand reasons 6',
+'Name something on a church sign out front|Service times/times 34|A pun/pun/joke 26|A Bible verse/verse 18|Welcome 10|Pastor\'s name 6',
+'Name a reason someone is late to church|Overslept/slept in 40|Kids 22|Traffic 14|Getting ready/hair 10|Breakfast 8',
+'Name something at youth group|Pizza 34|Games 20|Worship/guitar/music 18|Bible study 12|Snacks 10|Lock-ins/lock in 6',
+'Name a fruit of the Spirit|Love 36|Joy 22|Peace 16|Patience 12|Kindness 8|Self-control/self control 6',
+'Name something in the Garden of Eden|The apple/apple/fruit 36|The serpent/snake/serpent 26|Adam 14|Eve 12|The tree/tree 8',
+'Name a brave hero from the Bible|Samson 30|David 32|Moses 10|Daniel 10|Joshua 6|Esther 6',
+'Name something on Noah\'s Ark|Animals 44|Noah 18|Dove 12|His family/family 12|Food 8|Raven 4',
+'Name something a pastor says every Sunday|Amen 34|Turn in your Bibles/turn to 22|Let us pray/pray 20|Good morning 10|God bless 8|Offering 4',
+'Name a place in the Bible|Bethlehem 32|Jerusalem 26|Egypt 14|Garden of Eden/eden 10|Nazareth 8|Galilee 6',
+'Name something that happens at a baptism|Water 34|Get dunked/dunk 24|Clapping/cheering 14|Prayer 12|Pictures 8|White robe 6',
+'Name something people do for Lent|Give something up/give up 40|Fasting/fast 22|No meat on Fridays/fish 18|Pray more/pray 10|Ashes/ash wednesday 8',
+'Name a gift the wise men brought|Gold 46|Frankincense 30|Myrrh 24',
+'Name someone who was in the lions\' den, the whale, or the fire|Daniel 44|Jonah 30|Shadrach/meshach/abednego 26']
+};
+
+/* ---------- Poll Position: game code ---------- */
+cfg.feud=Object.assign({host:'type',cats:[],rounds:5},cfg.feud||{});
+const FDCATS=Object.keys(FDQ),FDFAITH='Church & Bible';
+const fdParse=s=>{const [q,...a]=s.split('|');return {q,a:a.map(x=>{const m=x.match(/^(.*)\s(\d+)$/),alts=m[1].split('/').map(t=>t.trim());return {t:alts[0],alts,p:+m[2]}}).sort((x,y)=>y.p-x.p)}};
+const fdNorm=s=>{let t=' '+s.toLowerCase().replace(/(\d),(\d)/g,'$1$2').replace(/&/g,' and ').replace(/[’'`.]/g,'').replace(/[^a-z0-9 ]+/g,' ')+' ';
+  for(let k=0;k<2;k++)t=t.replace(/ (a|an|the|my|your|their|his|her|our|some|to|of) /g,' ');
+  return t.trim().split(/\s+/).filter(Boolean).map(w=>w.length>5&&/ing$/.test(w)?w.slice(0,-3):w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w).join(' ')};
+const fdLev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+/* which answer (index) a typed guess matches, or -1 */
+function fdMatch(g,ans){const gn=fdNorm(g);if(!gn)return -1;const gw=' '+gn+' ';
+  for(let i=0;i<ans.length;i++)for(const alt of ans[i].alts){const an=fdNorm(alt);if(!an)continue;const L=an.length,d=gn===an?0:fdLev(gn,an);
+    if(d===0||(L>=5&&d<=1)||(L>=8&&d<=2))return i;
+    if(L>=3&&gw.includes(' '+an+' '))return i;
+    if(gn.length>=4&&an.includes(' ')&&(' '+an+' ').includes(gw))return i}
+  return -1}
+const fdDeck=()=>{const sel=cfg.feud.cats.filter(c=>FDCATS.includes(c)),cs=sel.length?sel:FDCATS.filter(c=>c!==FDFAITH);return cs.flatMap(c=>FDQ[c])};
+const fdCats=sel=>{sel=sel.filter(c=>FDCATS.includes(c));return `<div class="sec"><p class="lab">Categories ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${FDCATS.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`};
+
+let FD=null;
+const fdWho=k=>{const t=teams[k];return t.m.length?t.m[t.turn%t.m.length]:''};
+const fdName=k=>{const w=fdWho(k);return w?`${esc(w)} <small>(${esc(teams[k].name)})</small>`:esc(teams[k].name)};
+const fdMult=()=>FD.r===FD.n?2:1;
+function fdStart(){ensureTeams();teams.forEach(t=>{t.score=0;t.turn=0});FD={r:0,n:cfg.feud.rounds,host:cfg.feud.host==='host'};fdIntro()}
+function fdIntro(){
+  FD.r++;const b=fdParse(draw('feud',fdDeck()));
+  Object.assign(FD,{q:b.q,a:b.a,open:[],late:[],bank:0,x:0,ph:'buzz',fo:[],ctrl:-1,just:-1,msg:'',undo:null});
+  show(`${back('feud','Settings')}${teamCard(teams)}<div class="full"><span class="tag">Round ${FD.r} of ${FD.n}${fdMult()>1?' · Double points':''}</span><p class="mute">Face-off</p><p class="disp big fd-vs">${fdName(0)}<i>vs</i>${fdName(1)}</p><p class="mute">${FD.host?'Host, read the question out loud.':'Read the question out loud.'} First to slap the table gets to answer.</p><button data-a="go">Show the question</button></div>`,'feud');
+  acts={...navActs,go:fdBoard};
+}
+const fdTile=(a,i)=>{const o=FD.open.includes(i),l=FD.late.includes(i);
+  return `<button class="fd-tile ${o||l?'open':''} ${l?'late':''} ${FD.just===i?'flip':''}" data-a="tile" data-v="${i}" aria-label="${o||l?esc(a.t)+', '+a.p+' points':'Answer '+(i+1)+', hidden'}"><span class="n">${i+1}</span><span class="t">${o||l?esc(a.t):FD.host?`<em>${esc(a.t)}</em>`:''}</span><b>${o||l?a.p:''}</b></button>`};
+function fdBoard(){
+  const ph=FD.ph,other=1-FD.ctrl,typ=!FD.host;
+  let ctl='';
+  const field=(btn,ph2)=>typ?`<form class="fd-in" onsubmit="return false"><input id="fdg" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${ph2||'Type their answer'}" aria-label="Answer"><button data-a="guess">Go</button></form>`:`<p class="note">Tap the answer on the board if it's up there.</p><button class="ghost fd-miss" data-a="miss">✕ ${btn||'Not on the board'}</button>`;
+  if(ph==='buzz')ctl=`<p class="lab">Who hit the table first?</p><div class="row fd-two"><button data-a="buzz" data-v="0">${fdName(0)}</button><button data-a="buzz" data-v="1">${fdName(1)}</button></div>`;
+  else if(ph==='face')ctl=`<p class="lab">Face-off · ${fdName(FD.who)} answers</p>${FD.fo.length?`<p class="note">${esc(teams[FD.fo[0].k].name)} ${FD.fo[0].r<0?'missed':`got #${FD.fo[0].r+1}`}. Beat it to take control.</p>`:''}${field()}`;
+  else if(ph==='choose')ctl=`<p class="lab">${esc(teams[FD.win].name)} won the face-off</p><div class="row fd-two"><button data-a="pp" data-v="play">Play it</button><button class="ghost" data-a="pp" data-v="pass">Pass to ${esc(teams[1-FD.win].name)}</button></div>`;
+  else if(ph==='play'){const w=teams[FD.ctrl],g=w.m.length?w.m[FD.gi%w.m.length]:'';ctl=`<p class="lab">${g?`${esc(g)}'s guess <small>(${esc(w.name)})</small>`:`${esc(w.name)}'s guess`}</p>${field('Strike')}`}
+  else if(ph==='steal')ctl=`<p class="lab">${esc(teams[other].name)}: huddle up and steal</p><p class="note">One answer. Get it and you take all ${FD.bank*fdMult()} points.</p>${field('Missed it','Your one answer')}`;
+  else if(ph==='done')ctl=`<p class="lab fd-won">${esc(teams[FD.won].name)} takes ${FD.got} points</p>${teamCard(teams)}${FD.open.length+FD.late.length<FD.a.length?`<button class="ghost" data-a="rest">Reveal the rest</button>`:''}<button data-a="next">${FD.r>=FD.n?'Final scores':'Next round'}</button>`;
+  show(`<div class="fd"><div class="fd-head"><span class="tag">Round ${FD.r}/${FD.n}</span>${fdMult()>1?'<span class="fd-dbl">×2</span>':''}<span class="fd-bank">Bank <b>${FD.bank*fdMult()}</b></span></div>
+  <p class="fd-q">${esc(FD.q)}</p>
+  <div class="fd-frame ${FD.host?'hosted':''}" id="fdb">${FD.a.map(fdTile).join('')}</div>
+  ${FD.host&&ph!=='done'?`<button class="ghost small fd-peek" id="fdpk">Hold to peek (host only)</button>`:''}
+  <div class="fd-x" aria-label="${FD.x} strikes">${[0,1,2].map(i=>`<span class="${i<FD.x?'on':''}">✕</span>`).join('')}</div>
+  <p class="fd-msg" id="fdm" role="status">${FD.msg}</p>
+  <div class="fd-ctl">${ctl}${FD.undo?`<button class="ghost small" data-a="undo">That should've counted</button>`:''}</div></div>`,'feud',true);
+  FD.just=-1;
+  const pk=$('#fdpk');if(pk){const b=$('#fdb'),on=e=>{e.preventDefault();b.classList.add('peek')},off=()=>b.classList.remove('peek');pk.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>pk.addEventListener(ev,off));pk.addEventListener('contextmenu',e=>e.preventDefault())}
+  const inp=$('#fdg');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();acts.guess()}});
+  acts={...navActs,
+    buzz:v=>{FD.who=+v;FD.ph='face';FD.msg='';fdBoard()},
+    pp:v=>{FD.ctrl=v==='play'?FD.win:1-FD.win;FD.ph='play';FD.x=0;const t=teams[FD.ctrl];FD.gi=t.turn+(FD.ctrl===FD.win?1:0);FD.msg='';fdBoard()},
+    guess:()=>{const i=$('#fdg'),v=i?i.value.trim():'';if(!v){i&&i.focus();return}
+      const k=fdMatch(v,FD.a);
+      if(k>=0&&(FD.open.includes(k))){FD.msg=`"${esc(v)}" is already up there. Try again.`;tone(300,.1);fdBoard();setTimeout(()=>{const n=$('#fdg');n&&n.focus()},50);return}
+      FD.undo=null;if(k>=0)fdHit(k);else{fdMissed(`"${esc(v)}" isn't on the board.`,v)}},
+    miss:()=>{FD.undo=null;fdMissed('')},
+    tile:v=>{const i=+v;if(FD.open.includes(i)||FD.late.includes(i)||(FD.ph==='done'&&!FD.undo)||FD.ph==='buzz'||FD.ph==='choose')return;
+      if(FD.host){if(FD.undo)fdUndo(i);else fdHit(i);return}
+      fdConfirm(i)},
+    undo:()=>fdUndo(),
+    rest:()=>{FD.undo=null;fdRest()},
+    next:()=>{FD.undo=null;teams.forEach(t=>t.turn++);FD.r>=FD.n?fdEnd():fdIntro()}};
+}
+/* no-host: tap a tile to count an answer the group agrees on */
+function fdConfirm(i){
+  const m=$('#fdm');m.innerHTML=`Count #${i+1} as right? Only if everyone agrees the answer matches. <button class="chip on" data-a="yes">Flip it</button> <button class="chip" data-a="no">Cancel</button>`;
+  acts.yes=()=>{if(FD.undo)fdUndo(i);else fdHit(i)};acts.no=()=>{m.textContent=''};
+}
+function fdUndo(i){
+  const u=FD.undo;if(!u)return;if(FD.ph==='done')teams[FD.won].score-=FD.got;Object.assign(FD,{ph:u.ph,x:u.x,fo:u.fo,who:u.who,gi:u.gi,ctrl:u.ctrl,win:u.win});FD.undo=null;
+  if(i==null){FD.msg='Pick the answer it matches on the board.';fdBoard();return}
+  fdHit(i);
+}
+function fdHit(i){
+  FD.open.push(i);FD.bank+=FD.a[i].p;FD.just=i;FD.msg='';ding();haptic(false);
+  const ph=FD.ph;
+  if(ph==='face'){FD.fo.push({k:FD.who,r:i});return fdFace()}
+  if(ph==='play'){FD.gi++;if(FD.open.length===FD.a.length)return fdAward(FD.ctrl);return fdBoard()}
+  if(ph==='steal')return fdAward(1-FD.ctrl);
+  fdBoard();
+}
+function fdMissed(why,v){
+  const ph=FD.ph;FD.undo={ph,x:FD.x,fo:FD.fo.slice(),who:FD.who,gi:FD.gi,ctrl:FD.ctrl,win:FD.win};
+  if(ph==='face'){FD.fo.push({k:FD.who,r:-1});FD.msg=why;fdStrikeFx(1);return fdFace()}
+  if(ph==='play'){FD.x++;FD.gi++;FD.msg=why;fdStrikeFx(FD.x);if(FD.x>=3){FD.ph='steal';FD.msg=(why?why+' ':'')+'Three strikes!'}return fdBoard()}
+  if(ph==='steal'){FD.msg=why;fdStrikeFx(1);return fdAward(FD.ctrl)}
+}
+function fdFace(){
+  const f=FD.fo,last=f[f.length-1];
+  if(last.r===0)return fdWin(last.k);
+  if(f.length===1){FD.who=1-last.k;FD.ph='face';return fdBoard()}
+  const [a,b]=f;
+  if(a.r<0&&b.r<0){teams.forEach(t=>t.turn++);FD.fo=[];FD.ph='buzz';FD.msg='Both missed. Next two players, buzz in!';return fdBoard()}
+  fdWin(b.r<0||(a.r>=0&&a.r<b.r)?a.k:b.k);
+}
+function fdWin(k){FD.win=k;FD.ph='choose';FD.msg='';fdBoard()}
+function fdAward(k){const pts=FD.bank*fdMult();teams[k].score+=pts;FD.won=k;FD.got=pts;FD.ph='done';setTimeout(()=>{ding();setTimeout(ding,260)},200);fdBoard()}
+function fdStrikeFx(n){buzz();haptic(true);const d=document.createElement('div');d.className='fd-bigx';d.setAttribute('aria-hidden','true');d.textContent='✕'.repeat(Math.max(1,Math.min(3,n)));document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+function fdRest(){
+  const left=FD.a.map((_,i)=>i).filter(i=>!FD.open.includes(i)&&!FD.late.includes(i));let k=0;
+  const step=()=>{if(k>=left.length)return;FD.late.push(left[k]);FD.just=left[k];k++;tone(520+k*60,.12);fdBoard();timers.push(setTimeout(step,420))};step();
+}
+function fdEnd(){
+  const [a,b]=teams,tie=a.score===b.score,w=a.score>b.score?a:b;
+  show(`<div class="full"><p class="lab">Final scores</p>${tie?`<h2>It's a tie!</h2>`:`<h2>${esc(w.name)} wins!</h2>`}${teamCard(teams)}<button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="feud">Settings</button></div>`,'feud');
+  ding();setTimeout(ding,300);setTimeout(ding,600);
+  acts={...navActs,again:fdStart};
+}
+XG.feud={label:()=>'Start the showdown',
+  page:c=>`<div class="card"><p class="lab">Who runs the board?</p>${xChips('host',[['type','No host: type answers'],['host','One person hosts']],c.host)}<p class="note">${c.host==='host'?'The host holds the phone, reads the question, and taps answers as people say them. Hold the peek button to see the answers.':'Type what people say and the board checks it. If it should have counted, tap that tile to flip it.'}</p></div>`+fdCats(c.cats)+xTeams()+`<div class="card"><p class="lab">Rounds</p>${opts('rounds',[3,5,7],c.rounds)}<p class="note">The last round counts double.</p></div>`,
+  start:fdStart};
+
+/* ---------- Poll Position: look and game entry ---------- */
+THEMES.feud={bg:'#1b0a2b',card:'#2c1342',ink:'#fff3dc',mute:'#c7aedc',acc:'#ffc24a',on:'#1b0a2b',disp:'Righteous',
+  deco:'radial-gradient(80% 36% at 50% 0,rgba(255,194,74,.16),transparent 70%),radial-gradient(50% 30% at 0 100%,rgba(255,77,109,.12),transparent 70%),radial-gradient(50% 30% at 100% 100%,rgba(255,77,109,.10),transparent 70%)'};
+ART.feud=`<svg viewBox="0 0 200 130" role="img" aria-label="A game show board with numbered answer tiles, two flipped to show answers and points, and a big red X"><rect width="200" height="130" fill="#1b0a2b"/><ellipse cx="100" cy="132" rx="110" ry="40" fill="#ffc24a" opacity=".08"/>
+<g transform="translate(30 8) scale(.84)"><rect x="34" y="6" width="132" height="70" rx="10" fill="#12061d" stroke="#ffc24a" stroke-width="1.5"/>
+${Array.from({length:22},(_,i)=>{const p=i/22*2*(132+70),x=p<132?34+p:p<202?166:p<334?166-(p-202):34,y=p<132?6:p<202?6+(p-132):p<334?76:76-(p-334);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#ffe3a0"/>`}).join('')}
+<g font-family="Righteous,Arial,sans-serif" font-size="8">
+${[0,1,2,3,4,5].map(i=>{const c=i%2,r=Math.floor(i/2),x=44+c*58,y=14+r*20,open=i<2||i===3,lab=['PIZZA','TACOS','','CEREAL','',''][i],pts=[34,22,0,10,0,0][i];return open?`<rect x="${x}" y="${y}" width="54" height="16" rx="4" fill="#fff3dc"/><text x="${x+5}" y="${y+11}" fill="#1b0a2b">${lab}</text><rect x="${x+40}" y="${y+2}" width="12" height="12" rx="3" fill="#ffc24a"/><text x="${x+46}" y="${y+11}" fill="#1b0a2b" text-anchor="middle" font-size="7">${pts}</text>`:`<rect x="${x}" y="${y}" width="54" height="16" rx="4" fill="#3a1a58"/><circle cx="${x+27}" cy="${y+8}" r="6" fill="#ffc24a"/><text x="${x+27}" y="${y+11}" fill="#1b0a2b" text-anchor="middle">${i+1}</text>`}).join('')}</g></g>
+<g transform="rotate(-8 160 50)"><text x="162" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#ff4d6d" stroke="#1b0a2b" stroke-width="3" paint-order="stroke">✕</text></g></svg>`;
+GAMES.push({id:'feud',name:'Poll Position',min:2,max:24,tag:'Guess what everyone else said. Top answers only.',
+ how:['Split into two teams. Each round has one question, like "Name something people lose all the time", and a board of the most popular answers.','Face-off: one player from each team. The first to slap the table answers. Higher on the board wins, and that team can play the question or pass it.','The playing team takes turns guessing, one person at a time. Every answer you find adds to the bank. A wrong answer is a strike.','Three strikes and the other team gets one guess to steal the whole bank. Find every answer and the bank is yours. The last round counts double.']});
+
 /* ---------- Imposter ---------- */
 function impPlay(){
   const id='imposter',c=cfg.imposter,ps=playing().map(p=>p.name),d=dealX(id,ps,c),imps=d.filter(x=>x.role==='imposter').map(x=>x.player);
@@ -4145,6 +4550,7 @@ D.home='radial-gradient(90% 50% at 80% -10%,rgba(159,199,184,.18) 0,transparent 
 D.ghost='radial-gradient(80% 40% at 50% 0,rgba(125,255,196,.12),transparent 70%),radial-gradient(60% 30% at 0 100%,rgba(160,120,255,.12),transparent 70%),'+P(170,170,"<g fill='rgba(238,233,255,.06)'><path d='M30 70V44a16 16 0 0 1 32 0v26l-5-5-5 5-6-5-5 5-6-5z'/><path d='M118 150v-18a11 11 0 0 1 22 0v18l-4-4-3 4-4-4-4 4-4-4z'/></g><g fill='rgba(125,255,196,.14)'><circle cx='40' cy='46' r='2.2'/><circle cx='52' cy='46' r='2.2'/><circle cx='125' cy='134' r='1.6'/><circle cx='133' cy='134' r='1.6'/><circle cx='130' cy='30' r='1.5'/><circle cx='20' cy='130' r='1.2'/><circle cx='90' cy='95' r='1'/></g>");
 D.blank='radial-gradient(70% 35% at 50% 0,rgba(255,210,63,.13),transparent 70%),'+P(120,120,"<g fill='none' stroke-width='2' stroke-linejoin='round'><rect x='14' y='12' width='30' height='40' rx='5' stroke='rgba(247,242,232,.07)' transform='rotate(-10 29 32)'/><rect x='76' y='66' width='30' height='40' rx='5' stroke='rgba(255,210,63,.10)' transform='rotate(12 91 86)'/></g><g fill='rgba(247,242,232,.08)' font-family='Arial Black,Arial' font-weight='900' font-size='18'><text x='82' y='36'>!</text><text x='18' y='100'>?</text></g>");
 D.chain=(THEMES.chain&&THEMES.chain.deco?THEMES.chain.deco+',':'')+P(96,48,"<g fill='none' stroke='rgba(255,255,255,.07)' stroke-width='3'><rect x='6' y='14' width='36' height='20' rx='10'/><rect x='54' y='14' width='36' height='20' rx='10'/><path d='M34 24h28'/></g>");
+D.feud=(THEMES.feud&&THEMES.feud.deco?THEMES.feud.deco+',':'')+P(40,40,"<circle cx='20' cy='20' r='3' fill='rgba(255,194,74,.12)'/><circle cx='0' cy='0' r='2' fill='rgba(255,243,220,.06)'/><circle cx='40' cy='40' r='2' fill='rgba(255,243,220,.06)'/>");
 for(const k in D)if(THEMES[k])THEMES[k].deco=D[k];})();
 if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openChain()&&!openKey()&&!openDraw()&&!openSignup())home();
 setTimeout(()=>{if(ONSITE&&store.get('ptp.signup',null))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
