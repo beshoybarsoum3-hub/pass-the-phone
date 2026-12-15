@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797305178">
+<meta name="ptp-version" content="1797305334">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Party Games is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Heads Up guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
+<meta name="claude:search" content="Party Games is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Forehead guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e0c12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -362,7 +362,7 @@ const GAMES=[
  how:['Split into two teams. The reader reads the nonsense phrase out loud, over and over.','Your team shouts guesses until they hear the real phrase hiding in it. Say it fast and blur the words together: "lawn tie mono sea" = long time no see.','Tap Got it or Skip. The reader can tap Hint, then tap again for the answer. Teams swap when time is up.']},
 {id:'mafia',name:'Mafia',secret:true,min:5,tag:'Close your eyes. Someone in this room is lying.',
  how:['One player narrates and sits out. Everyone else gets a secret role.','At night everyone closes their eyes and the narrator reads from this phone: Mafia pick a target, the Doctor saves, the Detective investigates.','By day, talk and vote someone out. Town wins when the Mafia are gone. Mafia win once they match the town.']},
-{id:'forehead',name:'Heads Up',min:0,tag:'Phone on your head. Friends yell clues.',
+{id:'forehead',name:'Forehead',min:0,tag:'Phone on your head. Friends yell clues.',
  how:['Hold the phone on your forehead, screen facing out.','Friends give clues. Tilt the phone down when you get it, tilt it up to pass. Tapping the right or left half works too.','Hand the phone to the next guesser when time runs out.']}
 ];
 const G=id=>GAMES.find(g=>g.id===id);
@@ -948,7 +948,7 @@ GAMES.push(
  how:['A prompt appears, like "most likely to adopt five dogs".','Secret vote: pass the phone and everyone taps a name. Or point at someone on 3.','The winner gets the superlative. Check the yearbook at the end to see who earned what.']},
 {id:'rather',name:'Would You Rather',min:0,tag:'Two choices. No skipping. Defend yourself.',
  how:['Read both options out loud.','Everyone votes in secret as the phone goes around, or picks a side on 3.','See the split, then make the minority explain themselves.']},
-{id:'spygrid',name:'Spy Grid',min:0,tag:'25 words. One-word clues. Don\'t touch the trap.',
+{id:'spygrid',name:'Spy Grid',min:0,tag:'Team word-clue spy game. Don\'t touch the trap.',
  how:['Two teams, Red and Blue. Each picks a spymaster, who gets the secret key.','The spymaster gives one word and a number, like "ocean 2", linking their team\'s words.','The team taps a word to reveal it. Hit your colour and keep going; hit a bystander or the other team and your turn ends. Hit the black trap and you lose. Find all your words to win.']},
 {id:'telephone',name:'Draw Telephone',min:3,tag:'Write it. Draw it. Watch it go wrong.',
  how:['The phone goes around the circle. The first person gets a phrase (or writes one).','The next person draws it. The next only sees the drawing and writes a guess. The next draws that guess, and so on.','When everyone has had a turn, reveal the whole chain from start to finish.']},
@@ -1186,14 +1186,14 @@ function gamePage(id){
     start:()=>(XG[id]?XG[id].start:{imposter:impPlay,faker:fakPlay,charades:()=>{teams.forEach(t=>{t.score=0;t.turn=0});chTurn=0;chNext()},potato:()=>{teams.forEach(t=>t.score=0);hpRound()},gibberish:()=>{teams.forEach(t=>{t.score=0;t.turn=0});gbTurn=0;gbNext()},mafia:mafPlay,forehead:fhRun,mystery:mmPlay}[id])()};
   if(id==='mystery')Object.assign(acts,mmActs());
 }
-const startLabel=id=>XG[id]?XG[id].label():({imposter:cfg.imposter.mode==='text'?'Text the roles':cfg.imposter.mode==='link'?'Make the link':'Deal the roles',faker:cfg.faker.mode==='text'?'Text the prompts':cfg.faker.mode==='link'?'Make the link':'Deal the prompts',mafia:cfg.mafia.mode==='text'?'Text the roles':cfg.mafia.mode==='link'?'Make the link':'Deal the roles',charades:'Start Charades',gibberish:'Start Gibberish',potato:'Start Hot Potato',forehead:'Start Heads Up',mystery:cfg.mystery.mode==='text'?'Text the characters':cfg.mystery.mode==='link'?'Make the link':'Deal the characters'})[id];
+const startLabel=id=>XG[id]?XG[id].label():({imposter:cfg.imposter.mode==='text'?'Text the roles':cfg.imposter.mode==='link'?'Make the link':'Deal the roles',faker:cfg.faker.mode==='text'?'Text the prompts':cfg.faker.mode==='link'?'Make the link':'Deal the prompts',mafia:cfg.mafia.mode==='text'?'Text the roles':cfg.mafia.mode==='link'?'Make the link':'Deal the roles',charades:'Start Charades',gibberish:'Start Gibberish',potato:'Start Hot Potato',forehead:'Start Forehead',mystery:cfg.mystery.mode==='text'?'Text the characters':cfg.mystery.mode==='link'?'Make the link':'Deal the characters'})[id];
 const stepper=(k,v,min,max)=>`<div class="step"><button class="ghost" data-a="dec" data-v="${k}" ${v<=min?'disabled':''} aria-label="Fewer">−</button><b>${v}</b><button class="ghost" data-a="inc" data-v="${k}" ${v>=max?'disabled':''} aria-label="More">+</button></div>`;
 const opts=(k,list,cur)=>`<div class="chips">${list.map(v=>`<button class="chip ${v===cur?'on':''}" data-a="opt" data-v="${k}|${v}">${v}</button>`).join('')}</div>`;
 const catPicker=(sel,all)=>{sel=sel.filter(c=>all.includes(c));return `<div class="sec"><p class="lab">Categories ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${all.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${customNames.includes(c)?'★ ':''}${esc(c==='Bible acted'?'Bible & Faith':c)}</button>`).join('')}<button class="chip add" data-a="custom">+ Make your own</button></div></div>`};
 function customEdit(back,editIdx){
   const list=cfg.custom,cur=editIdx!=null?list[editIdx]:null;menu=true;
   show(`<div class="top"><button class="back" data-a="back">‹ Back</button></div><h2>Your own categories</h2>
-    <p class="mute">Inside jokes, your friends' names, your church, your school. They show up with a ★ in Imposter, Charades, Hot Potato and Heads Up, and sync to your account.</p>
+    <p class="mute">Inside jokes, your friends' names, your church, your school. They show up with a ★ in Imposter, Charades, Hot Potato and Forehead, and sync to your account.</p>
     ${list.length?`<ul class="plist">${list.map((c,i)=>`<li><div><b>${esc(c.name)}</b><small>${c.words.length} words</small></div><div class="acts"><button class="chip" data-a="ed" data-v="${i}">Edit</button><button class="chip" data-a="del" data-v="${i}">Delete</button></div></li>`).join('')}</ul>`:''}
     <div class="card"><p class="lab">${cur?'Edit '+esc(cur.name):'New category'}</p>
     <input id="cn" style="flex:none;height:52px;min-height:0;margin-bottom:10px" placeholder="Name, like Inside jokes" maxlength="30" value="${cur?esc(cur.name):''}">
@@ -1760,7 +1760,7 @@ function mafEnd(w){
   acts={...navActs,again:mafPlay};
 }
 
-/* ---------- Heads Up ---------- */
+/* ---------- Forehead ---------- */
 function haptic(strong){try{if(navigator.vibrate){navigator.vibrate(strong?[45,30,45]:12);return}const l=$('#hap');l.click();if(strong)setTimeout(()=>l.click(),90)}catch(e){}}
 function ding(){tone(1319,.12,.2);setTimeout(()=>tone(1760,.28,.2),110)}
 function sad(){tone(392,.18,.18,'triangle');setTimeout(()=>tone(262,.35,.18,'triangle'),160)}
