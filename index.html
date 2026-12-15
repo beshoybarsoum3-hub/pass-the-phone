@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797316964">
+<meta name="ptp-version" content="1797317458">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -408,6 +408,84 @@ body[data-ghn=half] .ghn-btns [data-n=half],body[data-ghn=full] .ghn-btns [data-
 .jcode{width:100%;box-sizing:border-box;text-align:center;font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(52px,17vw,80px);letter-spacing:.3em;padding:14px 0 14px .3em;text-transform:uppercase;border-radius:24px;margin:8px 0 12px}
 .jerr{color:#ff8a8a}
 #jcf{display:flex;flex-direction:column;align-items:stretch;gap:0}.jcode::placeholder{color:var(--mute);opacity:.3}
+/* ---------- Blank Out ---------- */
+:root[data-g=blank] h1,:root[data-g=blank] h2{letter-spacing:.01em}
+.bx-k{font:800 13px/1 Gabarito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.bx-chain{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-weight:700}.bx-chain span{background:var(--bg);padding:6px 12px;border-radius:999px}.bx-chain i{font-style:normal;color:var(--acc)}
+.bx-ringbox{display:flex;justify-content:center}.bx-ring{width:100%;max-width:360px;height:auto}
+.bx-seats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bx-seats li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:6px 6px 6px 4px;transition:transform .15s,box-shadow .15s}
+.bx-seats li.drag{transition:none;box-shadow:0 14px 30px rgba(0,0,0,.45);position:relative;z-index:2;background:#2a2632}
+.bx-seats li b{font:800 18px/1 Gabarito,sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none}
+.bx-seats li:first-child b{background:var(--acc);color:var(--on)}
+.bx-seats .bx-h{touch-action:none;cursor:grab;font-size:24px;color:var(--mute);width:40px;min-height:48px;display:grid;place-items:center;flex:none;user-select:none;-webkit-user-select:none}
+.bx-nm{flex:1;font-weight:700;font-size:17px;overflow-wrap:anywhere}.bx-nm em{font-style:normal;font-weight:500;font-size:13px;color:var(--acc);margin-left:6px}
+.bx-seats li button{min-height:44px;width:44px;padding:0;font-size:18px;flex:none;background:var(--bg)}
+/* the card screen */
+.bx-stage{flex:1;display:flex;flex-direction:column;gap:14px}
+.bx-hud{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 12px);display:flex;gap:8px;align-items:center;max-width:calc(100vw - 140px)}
+.bx-pts{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--acc);color:var(--on);font:800 17px/1 Gabarito,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)}.bx-pts b{font-size:22px}
+.bx-wc{display:inline-flex;align-items:center;gap:4px;background:#fbf6ea;color:#121115;border-radius:12px;padding:4px 10px 4px 8px;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:bxpop .4s cubic-bezier(.2,.9,.3,1.3)}
+.bx-wc small{font:800 10px/1 Gabarito,sans-serif;letter-spacing:.14em;writing-mode:vertical-rl;transform:rotate(180deg);color:#7b7484}
+.bx-wc i{font-style:normal;font-weight:800;color:#7b7484}.bx-sym.mini{width:26px;height:26px}
+.bx-deal{flex:1;display:flex;min-height:min(62svh,560px)}
+.bx-cardbtn{all:unset;cursor:pointer;flex:1;display:flex;position:relative;border-radius:30px;perspective:1000px;-webkit-tap-highlight-color:transparent}
+.bx-cardbtn:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.bx-face{flex:1;background:#fbf6ea;color:#17151b;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:26px 20px;box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 0 9px #fbf6ea,inset 0 0 0 12px var(--sc,#ccc);transform-origin:50% 50%;backface-visibility:hidden}
+.bx-cat{font:800 clamp(28px,8.6vw,46px)/1.02 Gabarito,sans-serif;letter-spacing:-.025em;text-align:center;text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
+.bx-upside{transform:rotate(180deg);opacity:.5;font-size:clamp(19px,5.6vw,28px)}
+.bx-face .bx-sym{width:min(54vw,250px);height:auto;flex:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08))}
+.bx-empty{justify-content:center;background:transparent;border:3px dashed rgba(255,255,255,.22);color:var(--mute);box-shadow:none;font:700 20px/1.2 Gabarito,sans-serif}
+.bx-cta{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);background:var(--acc);color:var(--on);padding:10px 22px;border-radius:999px;font:800 17px/1 Gabarito,sans-serif;display:none;box-shadow:0 8px 20px rgba(0,0,0,.35);white-space:nowrap}
+.bx-deal.mine .bx-cta{display:block;animation:bxpulse 1.3s ease-in-out infinite}
+.bx-deal.mine .bx-face{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--acc),0 26px 60px rgba(0,0,0,.5),inset 0 0 0 9px #fbf6ea,inset 0 0 0 12px var(--sc,#ccc)}
+.bx-cardbtn.in .bx-face,.bx-seat.in .bx-face{animation:bxin .5s cubic-bezier(.2,.9,.3,1.15)}
+.bx-cardbtn.out .bx-face{animation:bxout .55s cubic-bezier(.2,.9,.3,1)}
+.bx-cardbtn.shake .bx-face{animation:bxshake .4s}
+@keyframes bxin{from{transform:rotateY(95deg) scale(.92)}to{transform:none}}
+@keyframes bxout{from{transform:translateY(-40px) rotate(-4deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes bxshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes bxpulse{50%{transform:translateX(-50%) scale(1.06)}}
+@keyframes bxpop{from{transform:scale(.5);opacity:0}}
+@keyframes bxup{from{transform:translateY(40px);opacity:0}}
+.bx-turn{text-align:center;font-size:17px;min-height:26px;margin-top:6px}.bx-turn .small{min-height:40px;margin-left:6px}
+.bx-net{text-align:center}
+.bx-bot{display:flex;gap:10px}
+.bx-won{flex:1;min-height:66px;font:800 22px/1 Gabarito,sans-serif;border-radius:20px;box-shadow:0 10px 24px rgba(255,210,63,.18)}
+.bx-more{width:66px;flex:none;min-height:66px;font-size:24px;border-radius:20px;padding:0}
+.bx-sheet{position:fixed;inset:0;z-index:30;background:rgba(10,9,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.bx-sheet[hidden]{display:none}
+.bx-sheetin{background:var(--card);width:min(620px,100%);border-radius:26px 26px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;gap:14px;max-height:88svh;overflow:auto;animation:bxup .25s ease-out}
+.bx-sheetin .ghost{background:var(--bg)}
+.bx-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 104px);transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:25;background:#fbf6ea;color:#121115;padding:10px 12px 10px 18px;border-radius:18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:min(92vw,560px);box-shadow:0 14px 34px rgba(0,0,0,.45);transition:opacity .2s,transform .25s;font-size:16px}
+.bx-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.bx-toast button{min-height:40px;background:#121115;color:#fbf6ea;flex:none}
+.bx-score{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;width:100%}
+.bx-score li{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg);border-radius:14px;font-weight:700}
+.bx-score li b{font:800 22px/1 Gabarito,sans-serif;color:var(--acc)}.bx-score li.me{outline:2px solid var(--acc)}
+.full .bx-score li{background:var(--card)}.bx-score.big li{font-size:18px}
+.bx-champ{font-size:clamp(40px,12vw,64px);color:var(--acc);text-wrap:balance}
+.bx-rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+/* one phone in the middle */
+.bx-table{display:flex;flex-direction:column;gap:14px}
+.bx-tablebar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.bx-tablebar .tag{flex:none}
+.bx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.bx-grid.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bx-seat{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative;perspective:800px}
+.bx-seat:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:18px}
+.bx-who{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px;padding:0 4px}.bx-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bx-who i{font-style:normal;font-weight:700;color:var(--acc);flex:none}
+.bx-seat .bx-face{min-height:150px;padding:14px 10px;border-radius:20px;gap:8px;justify-content:flex-start;box-shadow:0 12px 26px rgba(0,0,0,.4),inset 0 0 0 6px #fbf6ea,inset 0 0 0 8px var(--sc,#ccc)}
+.bx-grid.many .bx-seat .bx-face{min-height:132px;padding:10px 7px}
+.bx-seat .bx-cat{font-size:17px;line-height:1.08}.bx-grid.many .bx-cat{font-size:14px}
+.bx-seat .bx-upside{display:none}
+.bx-seat .bx-face .bx-sym{width:64px;margin-top:auto}.bx-grid.many .bx-face .bx-sym{width:48px}
+.bx-seat .bx-empty,.bx-seat.on .bx-empty{font-size:15px;justify-content:center;box-shadow:none;border-width:2px}
+.bx-table .bx-bot{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:5}
+.bx-seat.on .bx-face{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--acc),0 12px 26px rgba(0,0,0,.4),inset 0 0 0 6px #fbf6ea,inset 0 0 0 8px var(--sc,#ccc)}
+.bx-seat.on .bx-empty{border-color:var(--acc)}
+.bx-seat .bx-cta{display:block;bottom:-12px;font-size:13px;padding:7px 12px;animation:bxpulse 1.3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bx-cardbtn .bx-face,.bx-seat .bx-face,.bx-cta,.bx-wc,.bx-sheetin{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1217,7 +1295,7 @@ const back=(to='home',label='Back')=>`<div class="top"><button class="back" data
 const navActs={nav:v=>go(v)};
 
 let homeFil='all',homeFirst=true;
-const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
+const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',blank:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
 const GFIL={all:'All',secret:'Secret roles',words:'Words',talk:'Talk'};
 function home(){
   const ps=players,list=GAMES.filter(g=>homeFil==='all'||(GKIND[g.id]||'talk')===homeFil);
@@ -2502,30 +2580,38 @@ XG.ghost={
 function ghStart(){
   const c=cfg.ghost,ps=playing().map(p=>p.name),gh=c.ghost&&ps.includes(c.ghost)?c.ghost:rnd(ps),d=shuffle(ps.filter(p=>p!==gh));
   const pool=GHCARDS.filter(x=>+c.spice||!x.spice).map(x=>x.id);
-  const multi=c.on==='all',t=multi?'ptp-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''):'';
-  const S={key:'ptp.gh',t,gh,d,s:Math.floor(Math.random()*2e9),m:c.mode,l:+c.laps,c:draw('gh',pool),ev:[],seen:{}};
+  const multi=c.on==='all',t=multi?'ptp-dg-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''):'';
+  const S={key:'ptp.gh',t,code:'',gh,d,s:Math.floor(Math.random()*2e9),m:c.mode,l:+c.laps,c:draw('gh',pool),ev:[],seen:{}};
   if(!multi){GH=S;ghSave(S);return ghHand()}
   GH=null;try{localStorage.removeItem('ptp.gh')}catch(e){}
   ghSendAll(S);
 }
 /* ----- Everyone's phone: send each person their own page ----- */
-function ghSendAll(S){
-  const id='ghost',b=ghBase(S),after=()=>ghWhoAmI(S);
+function ghSendAll(S,ready){
+  const id='ghost',after=()=>ghWhoAmI(S),all=[S.gh,...S.d];
+  if(!ready){
+    show(`<div class="full"><p class="k gh-k">Dead Giveaway</p><p class="disp big">👻</p><p class="mute">Opening the séance…</p></div>`,id);
+    GC.make('ghost',{t:S.t,gh:S.gh,d:S.d,s:S.s,m:S.m,l:S.l,c:S.c}).then(r=>{S.code=r.ok?r.code:'';ghSendAll(S,true)});
+    return;
+  }
+  const b=ghBase(S),link=(i,p)=>S.code?GC.url(S.code,i):ghUrl(p===S.gh?{...b,c:S.c,me:p}:{...b,me:p});
+  const codeNote=S.code?GC.badge(S.code):'<p class="note">Couldn\'t make a game code (no connection), so everyone gets a long link instead.</p>';
   if(cfg.ghost.send==='text'){
-    const rows=[S.gh,...S.d].map(p=>({player:p,text:'',msg:p===S.gh?`👻 Dead Giveaway: you're the GHOST. Open this alone, it shows how you died. ${ghUrl({...b,c:S.c,me:p})}`:`🔎 Dead Giveaway: you're a detective. Your cards and notes are here: ${ghUrl({...b,me:p})}`}));
+    const j=S.code?` Or join with code ${S.code} in the app.`:'';
+    const rows=all.map((p,i)=>({player:p,text:'',msg:p===S.gh?`👻 Dead Giveaway: you're the GHOST. Open this alone, it shows how you died: ${link(i,p)}${j}`:`🔎 Dead Giveaway: you're a detective. Your cards and notes: ${link(i,p)}${j}`}));
     return sendRoles(rows,id,after);
   }
-  const url=ghUrl({...b,c:S.c});
+  const url=S.code?GC.url(S.code):ghUrl({...b,c:S.c});
   show(`<p class="mute">Dead Giveaway · shared link</p><h1>One link for everyone</h1><p>AirDrop it, text it or drop it in the group chat. Each person opens it and taps their name. ${esc(S.gh)} gets the ghost's page, everyone else gets their cards and a notes sheet.</p>
-    <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
+    ${codeNote}<button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
     <button data-a="next" style="min-height:60px">Everyone has it. Open my page</button>`,id,true);
   const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`};
   const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="card">✓ Link copied.</p>'},fb)}catch(e){fb()}};
   acts={copy,next:after,share:()=>{if(navigator.share)navigator.share({title:'Dead Giveaway',text:'Dead Giveaway: tap your name.',url}).catch(()=>{});else copy()}};
 }
 function ghWhoAmI(S){
-  show(`<div class="full"><h2>Which one are you?</h2><p class="mute">This phone becomes your page.</p><div class="jnames">${[S.gh,...S.d].map(p=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}${p===S.gh?' 👻':''}</button>`).join('')}</div></div>`,'ghost');
-  acts={me:v=>ghPage({...ghBase(S),c:S.c,me:v},'ptp.ghp.'+S.t)};
+  show(`<div class="full">${S.code?GC.badge(S.code):''}<h2>Which one are you?</h2><p class="mute">This phone becomes your page.</p><div class="jnames">${[S.gh,...S.d].map(p=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}${p===S.gh?' 👻':''}</button>`).join('')}</div></div>`,'ghost');
+  acts={me:v=>ghPage({...ghBase(S),code:S.code,c:S.c,me:v},'ptp.ghp.'+(S.code||S.t))};
 }
 function openGhost(){
   const m=location.hash.match(/^#g-([0-9a-f]+)$/);if(!m)return false;
@@ -2535,10 +2621,12 @@ function openGhost(){
   if(!Array.isArray(J.d))return false;
   ghPage(J,'ptp.ghp.'+hstr(m[1]));return true;
 }
+/* join with a game code (shared GC system): extra is the player's index */
+GC.register('ghost',(p,extra,code)=>{if(!p||!Array.isArray(p.d))throw new Error('bad game');const J={...p,code};if(extra!=null&&/^\d+$/.test(String(extra))){const n=[p.gh,...p.d][+extra];if(n)J.me=n}ghPage(J,'ptp.ghp.'+code)});
 /* a link's page: ghost gets the controls, detectives get cards, live answers and notes */
 function ghPage(J,key){
   const old=store.get(key,null);
-  const S=old&&old.t===J.t&&old.ev?old:{key,t:J.t,gh:J.gh,d:J.d,s:J.s,m:J.m,l:J.l,c:J.c,ev:[],seen:{},me:J.me||''};
+  const S=old&&old.t===J.t&&old.ev?old:{key,t:J.t,code:J.code||'',gh:J.gh,d:J.d,s:J.s,m:J.m,l:J.l,c:J.c,ev:[],seen:{},me:J.me||''};
   S.key=key;if(J.me)S.me=J.me;if(J.c)S.c=J.c;ghSave(S);
   const pick=()=>{show(`<div class="full"><p class="k gh-k">Dead Giveaway</p><h2>Tap your name</h2><div class="jnames">${[S.gh,...S.d].map(p=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`,'ghost');
     acts={me:v=>{S.me=v;ghSave(S);ghPage({...J,me:v},key)}}};
@@ -2570,7 +2658,7 @@ function ghHand(){
 }
 function ghSecret(peek){
   const S=GH,C=ghCard(S);GHV='card';
-  show(`<div class="full">${ghCardHTML(C,true)}
+  show(`<div class="full">${S.code&&!peek?`<p class="note">Game ${S.code}</p>`:''}${ghCardHTML(C,true)}
     ${peek?'<button data-a="back">Hide it</button>':`<p class="mute">From now on you can't talk. You answer with ghost powers only.</p><button data-a="ok">Got it. Hide my card</button>${S.t?'':'<button class="ghost small" data-a="swap">Give me a different death</button>'}`}</div>`,'ghost');
   acts={ok:ghOpen,back:ghTurn,swap:()=>{const pool=GHCARDS.filter(x=>+cfg.ghost.spice||!x.spice).map(x=>x.id).filter(x=>x!==S.c);if(pool.length)S.c=draw('gh',pool);ghSave(S);ghSecret(false)}};
 }
@@ -2581,7 +2669,7 @@ function ghOpen(){
 }
 /* a live event arrived on the ghost's page */
 function ghLive(e){if(e.k==='play'&&GHV==='turn'){haptic(true);tone(700,.15);ghTurn()}}
-function ghTag(st){const S=GH;return `<div class="top"><span class="tag">Question ${Math.min(st.q+1,st.max)} of ${st.max}</span><span class="tag">${S.m==='team'?`${st.left} guess${st.left===1?'':'es'} left`:'Race'}</span></div>`}
+function ghTag(st){const S=GH;return `<div class="top">${S.code?`<span class="tag">Game ${S.code}</span>`:''}<span class="tag">Question ${Math.min(st.q+1,st.max)} of ${st.max}</span><span class="tag">${S.m==='team'?`${st.left} guess${st.left===1?'':'es'} left`:'Race'}</span></div>`}
 function ghTurn(){
   const S=GH,st=ghState(S);
   if(st.end)return ghReveal();
@@ -2704,7 +2792,7 @@ function ghDet(S){
       :`<div class="gh-last"><p class="lab">${last.w?esc(last.w)+' guessed':'Team guess'}</p><p class="disp gh-count">${S.m==='race'&&last.w!==me?'❔':last.n+' of 5'}</p><p class="note">${S.m==='race'&&last.w!==me?'Only they know how close it was.':'The ghost won\'t say which.'}</p></div>`):'';
     const opening=st.open&&!st.end?`<details class="gh-od"><summary>The ghost's last memory</summary><p>“${esc(st.open)}”</p></details>`:'';
     const canPlay=myTurn&&!st.pend&&(st.open||live===false);
-    show(`<div class="top"><span class="tag">🔎 ${esc(me)}</span><span class="tag">${S.m==='team'?`${st.left} team guess${st.left===1?'':'es'}`:`${st.g[me]} guesses left`}</span></div>
+    show(`<div class="top"><span class="tag">🔎 ${esc(me)}</span>${S.code?`<span class="tag">Game ${S.code}</span>`:''}<span class="tag">${S.m==='team'?`${st.left} team guess${st.left===1?'':'es'}`:`${st.g[me]} guesses left`}</span></div>
       <div class="gh-feed">${top}${lastHTML}${opening}</div>
       ${st.end?'':`<p class="lab">Your ghost cards${canPlay?' · tap one to play it':''}</p><div class="gh-pows">${mine.map(k=>{const used=st.used[me].includes(k);return ghPowCard(k,`data-a="play" data-v="${k}" ${used||!canPlay?'disabled':''}`,used?'used':'')}).join('')}</div>`}
       <p class="note" id="ghlive">${liveTxt()}</p>
@@ -2753,6 +2841,372 @@ THEMES.ghost={bg:'#0c0b16',card:'#1a1830',ink:'#eee9ff',mute:'#a8a2c9',acc:'#7df
 ART.ghost=`<svg viewBox="0 0 200 130" role="img" aria-label="A chalk outline on a dark floor with a little ghost floating above it and a spirit board"><defs><radialGradient id="ghg" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#2a2550"/><stop offset="1" stop-color="#0c0b16"/></radialGradient><radialGradient id="ghm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dffc4" stop-opacity=".45"/><stop offset="1" stop-color="#7dffc4" stop-opacity="0"/></radialGradient></defs><rect width="200" height="130" fill="url(#ghg)"/>${[[16,14],[42,30],[178,18],[158,40],[190,64],[10,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#eee9ff" opacity=".6"/>`).join('')}<path d="M0 96 Q100 84 200 96 V130 H0z" fill="#141228"/><g fill="none" stroke="#eee9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8"><path d="M58 108c-2-6 4-10 9-8l14 2 6-7c3-3 8-1 7 3l-3 6 22 2 10-8c3-2 7 1 5 4l-6 7 14 3c4 1 4 6 0 7l-15 2 4 7c1 3-3 5-5 3l-8-6-26 1-7 7c-2 2-6 0-5-3l3-7-14-2c-4-1-6-4-5-6z"/></g><circle cx="102" cy="52" r="34" fill="url(#ghm)"/><g transform="translate(102 52)"><path d="M-18 4c0-14 8-24 18-24s18 10 18 24v20l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#eefff7"/><ellipse cx="-6" cy="0" rx="2.6" ry="3.6" fill="#0c0b16"/><ellipse cx="6" cy="0" rx="2.6" ry="3.6" fill="#0c0b16"/><ellipse cx="0" cy="9" rx="3" ry="4" fill="#0c0b16"/></g><g transform="rotate(-8 162 100)"><rect x="136" y="84" width="52" height="34" rx="5" fill="#c9a96e"/><text x="162" y="98" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="8" fill="#3a2614" letter-spacing="1">A B C D E</text><text x="162" y="110" text-anchor="middle" font-family="DM Serif Display,Georgia,serif" font-size="8" fill="#3a2614" letter-spacing="1">F G H I J</text></g><g transform="rotate(10 40 100)"><rect x="22" y="92" width="26" height="18" rx="2" fill="#eee9ff" opacity=".9"/><text x="35" y="105" text-anchor="middle" font-size="10">🔪</text></g></svg>`;
 GAMES.push({id:'ghost',name:'Dead Giveaway',min:3,tag:'The ghost knows how they died. They just can\'t say it.',
  how:['One player is the ghost. They secretly get a death: who did it, where, how, with what, and why.','Each detective gets a hand of ghost cards. On your turn, play one and ask one question that isn\'t yes or no. The ghost answers the way the card says: spell letters, pick emoji, write a word on your back, make a sound from the room, hum a song…','Guess all five any time. The ghost only says how many you got right. Play on one phone, or on everyone\'s phone with live answers and a notes sheet.']});
+
+/* ---------- Blank Out: categories ----------
+   APPEND-ONLY: add new packs or categories at the END of BXRAW (never insert or reorder),
+   so a link made on an older or newer copy of the site still deals the same deck. */
+const BXPACKS={e:'Everyday',f:'Food & drink',p:'Pop culture',s:'Sports & hobbies',w:'Places & travel',c:'School, work & life',b:'Bible & Faith'};
+const BXRAW=[
+['e','Something in a junk drawer|Something in a bathroom|Kitchen appliance|Something in your purse or wallet|Piece of furniture|Something with buttons|Something sticky|Something with wheels|Something in a first aid kit|Type of shoe|Piece of jewelry|Hair product|Makeup product|Cleaning product|Something you plug in|Something in a garage|Something at a yard sale|Type of hat|Something you buy at Target|Something in the fridge|Something fluffy|Type of bag|Something in a backyard|Something that smells bad|Something that smells good|Something you always lose|Something you charge every night|Dog breed|Bird|Bug|Farm animal|Sea creature|Zoo animal|Animal with spots or stripes|Flower|Tree|Something in the sky|Weather word|Color|Fabric|Something made of glass|Something at the beach|Camping gear|Tool|Something at a hospital|Something at a wedding|Something at a birthday party|Holiday|Halloween costume|Something you hang on a wall|Body part|Part of your morning routine|Excuse for being late|Something round|Something sharp|Something that beeps|Something in a toolbox|Something in a hotel room|Something in a car|Something you do on a lazy Sunday|Something that melts|Something that bounces|Something that flies|Something with a lid|Animal that lives in the ocean|Pet name for a dog|Baby animal name|Something you water|Something at a sleepover|Something that comes in pairs|Something you put in a suitcase|Something at a laundromat|Something you find under a couch'],
+['f','Pizza topping|Fast food chain|Cereal|Candy|Chocolate bar|Chip flavor|Soda|Ice cream flavor|Starbucks drink|Fruit|Vegetable|Type of pasta|Type of cheese|Sandwich|Breakfast food|Thanksgiving food|Taco Bell item|McDonald\'s item|Sauce or dip|Spice|Cocktail|Beer brand|Energy drink|Coffee order|Dessert|Cookie|Type of bread|Sit-down restaurant chain|Burger topping|Salad topping|Soup|Snack at the movies|Food on a stick|Food at a fair|Food you eat with your hands|Something spicy|Something sour|Frozen food|Type of nut|Something in a lunchbox|Pie flavor|Cake flavor|Kind of donut|Mexican food|Italian food|Chinese takeout dish|Something you grill|Juice|Gas station snack|Kind of potato or fries|Egg dish|Hot drink|Halloween candy|Something with sprinkles|Cupcake flavor|Pancake topping|Sushi roll|Seafood|Something at a buffet|Something at a BBQ|Food that\'s orange|Food that\'s green|Something you put ketchup on|Late-night food|Chick-fil-A item|Smoothie ingredient|Something in a salad bar'],
+['p','Netflix show|Disney movie|Pixar movie|Marvel character|Superhero|Movie villain|Harry Potter character|Star Wars character|Disney princess|Cartoon character|Kids\' show from the 2000s|Reality TV show|Sitcom|Friends character|The Office character|SpongeBob character|Rapper|Pop star|Boy band|Country singer|Taylor Swift song|Singer who goes by one name|Famous athlete|Kardashian or Jenner|Talk show host|Horror movie|Christmas movie|Rom-com|Animated movie|Famous movie quote|Video game|Nintendo character|Pokémon|Social media app|App on your phone|YouTuber|Celebrity couple|Famous Chris|Famous Jennifer|Karaoke song|Broadway musical|TV doctor|Famous fictional dog|Movie franchise|Streaming service|Award show|Movie set in space|Sports movie|High school movie|Toy from your childhood|Famous duo|Car brand|Clothing brand|Sneaker brand|Makeup brand|Store at the mall|Theme park|Christmas song|Song from a Disney movie|Emoji|Meme|Shrek character|Toy Story character|Barbie movie character|Stranger Things character|Song everyone knows the words to|Famous Will|Famous Taylor|Famous Justin|Famous Kevin|Famous Emma|Movie with a number in the title|Love Island or Bachelor thing|Super Bowl halftime performer|Olympic athlete|Fast food mascot|Fictional school|Fictional city or town|One-hit wonder|Song by Drake|Song by Beyoncé|Song by Bruno Mars|Disney Channel star|Nickelodeon show|Cartoon Network show|SNL cast member|Comedian|Marvel movie|DC character|Character with a superpower|Movie Tom Hanks is in|Movie Leonardo DiCaprio is in|Video game character|Mario Kart character|Minecraft thing|Fortnite skin or item|TikTok sound or trend|Podcast|Influencer|Celebrity chef|Famous cartoon couple|Animated movie sidekick|Musician with a stage name'],
+['s','Sport|NFL team|NBA team|Baseball team|Olympic sport|Famous basketball player|Famous soccer player|Famous football player|Board game|Card game|Party game|Workout exercise|Gym equipment|Something with a ball|Dance move|Musical instrument|Hobby|Something people collect|Video game console|Something at a bowling alley|Something at a golf course|Water sport|Winter sport|Outdoor activity|Playing card|Chess piece|Martial art|Sports position|Something at a stadium|College sports team|Famous tennis player|Something you do at the gym|Craft supply|Type of dance|Something you can ride|Carnival game|Arcade game|Pool or beach toy|Playground equipment|Yoga or stretch move|Thing a coach yells|Sport with a net|Sport with a stick|Something in a sports bag|Famous boxer or fighter|Famous golfer|Race or racing thing|Thing you do at a party|Drinking game|Camping activity|Something you can knit or sew|Thing you do on a snow day|Something you build with Legos|Magic trick or magic word'],
+['w','Country|Country in Europe|Country in Asia|Country in Africa|Country in South America|US state|City in the US|Capital city|City in California|City in Texas|City in Florida|Island|Ocean or sea|River|Famous landmark|Famous building|Something at an airport|Airline|Hotel brand|Vacation spot|National park|Language|Currency|Something at Disney World|Something in New York City|Type of boat|Way to get around|Something on a road trip|Something at a gas station|Something in Paris|Souvenir|Place with a long line|Place you need a ticket for|Place you have to be quiet|Place you\'d go on a first date|Place you\'d go on spring break|Something in a mall|Something at a zoo|Something at a farm|Something at a concert|Something at a museum|Something at a movie theater|Something at the DMV|Store you can get lost in|Thing in a big city|Thing in a small town|Something at a ski trip|Something you see on the highway|State that starts with M or N|Country with a red flag|Country famous for its food'],
+['c','School subject|Something in a backpack|School supply|College major|Something in a classroom|Something a teacher says|Job|Job with a uniform|Job in a hospital|Something in an office|Question at a job interview|Excuse for missing class|Famous scientist|US president|Element on the periodic table|Shape|Planet|Math word|Book you read in school|Famous author|Dorm room item|Something at a college party|Something at graduation|Something you do on a first date|Dating app|Wedding tradition|Baby item|Something you buy at IKEA|Bill you pay every month|Something in a group chat|Something you do when you\'re bored|Way to say hello|Way to say goodbye|Compliment|Nickname for a partner|Something expensive|Something free|Something you can\'t live without|New Year\'s resolution|Bad habit|Something people are scared of|Superstition|Zodiac sign|Font|Website|Famous company|Tech company|Holiday tradition|Thing you do on your birthday|Chore|Something on a to-do list|Reason to call in sick|Something you\'d see in a hospital waiting room|Thing you do before bed|Thing in a work meeting|Something you Google|Text abbreviation|Thing a parent says|Thing on a resume|Gift for your mom|Gift for a guy|Something you say when you mess up|Kind of test or exam|Something you binge|Thing you buy on Amazon|Fast way to make money|Something at a job fair|Car part'],
+['b','Book of the Bible|Old Testament book|New Testament book|One of the 12 disciples|King in the Bible|Prophet|Woman in the Bible|Miracle in the Bible|Parable Jesus told|Animal in the Bible|Bible villain|Place in the Bible|Food in the Bible|Worship song|Christian singer or band|Hymn|Something at church|Christian holiday|Fruit of the Spirit|One of the Ten Commandments|Person in the Christmas story|Person in the Easter story|Bible hero|Name for God or Jesus|Bible verse you know by heart|Brothers in the Bible|Something Jesus did|Plague of Egypt|Job in the Bible|Bible story|Something at youth group|Something at a church camp|Person who met an angel|Thing in the Garden of Eden|Thing on Noah\'s ark|Person in the Bible who had a dream|Church service thing']
+];
+const BXCATS=BXRAW.flatMap(([k,s])=>s.split('|').map(t=>[k,t]));
+
+/* ---------- Blank Out: game ----------
+   Each phone is a card. Turns go around the circle in the order the host set.
+   A game is a list of events (join, flip, win, undo, end). Every phone replays the
+   same list in the same order (Lamport count, then time, then id), so all phones agree. */
+const BXSYM=[
+  ['Ring','<circle cx="50" cy="50" r="31" fill="none" stroke="C" stroke-width="15"/>'],
+  ['Plus','<path d="M39 12h22v27h27v22H61v27H39V61H12V39h27z" fill="C"/>'],
+  ['Bolt','<path d="M60 6 20 57h24l-8 37 44-55H56z" fill="C"/>'],
+  ['Spark','<path d="M50 4c4 28 18 42 46 46-28 4-42 18-46 46-4-28-18-42-46-46 28-4 42-18 46-46z" fill="C"/>'],
+  ['Waves','<path d="M8 28q10.5-12 21 0t21 0 21 0 21 0M8 52q10.5-12 21 0t21 0 21 0 21 0M8 76q10.5-12 21 0t21 0 21 0 21 0" fill="none" stroke="C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['Diamond','<path d="M50 6 92 50 50 94 8 50zM50 33 33 50 50 67 67 50z" fill="C" fill-rule="evenodd"/>'],
+  ['Moon','<path d="M60 8a42 42 0 1 0 32 66A34 34 0 1 1 60 8z" fill="C"/>'],
+  ['Hash','<path d="M36 10v80M64 10v80M12 36h76M12 64h76" fill="none" stroke="C" stroke-width="11" stroke-linecap="round"/>']
+];
+const BXCOL=['#f2362b','#2457ff','#0d9e5f','#ff8a00','#8a3dff','#ff2d8a'];
+const bxSvg=(y,col,cls='')=>`<svg class="bx-sym ${cls}" viewBox="0 0 100 100" role="img" aria-label="${BXSYM[y][0]}">${BXSYM[y][1].replace(/"C"/g,`"${col}"`)}</svg>`;
+cfg.blank=Object.assign({on:'all',send:'link',len:12,packs:'efpswc',order:[]},cfg.blank||{});
+
+const bxRng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const bxMix=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bxK=S=>S.o.length<=3?6:8;
+/* the deck: the same on every phone. only the first S.f categories count (the list is append-only) */
+function bxDeck(S){
+  if(S._d&&S._dk===S.s)return S._d;
+  const r=bxRng(S.s),k=bxK(S),n=S.o.length*S.n;
+  let pool=BXCATS.slice(0,S.f).map((c,i)=>[c[0],i]).filter(c=>S.p.includes(c[0])).map(c=>c[1]);
+  if(!pool.length)pool=BXCATS.slice(0,S.f).map((c,i)=>i);
+  pool=bxMix(pool,r);
+  const sy=bxMix(Array.from({length:n},(_,i)=>i%k),r);
+  const d=sy.map((y,i)=>({c:pool[i%pool.length],y,k:Math.floor(r()*BXCOL.length)}));
+  const w=Math.max(2,Math.round(n/11));
+  for(let i=0;i<w;i++){const a=Math.floor(r()*k);let b=Math.floor(r()*(k-1));if(b>=a)b++;
+    const at=S.o.length+Math.floor(r()*(d.length-S.o.length+1));d.splice(at,0,{w:[a,b]})}
+  Object.defineProperty(S,'_d',{value:d,writable:true,configurable:true,enumerable:false});S._dk=S.s;return d;
+}
+const bxOrd=(a,b)=>(a.L-b.L)||(a.ts-b.ts)||(a.i<b.i?-1:a.i>b.i?1:0);
+function bxState(S){
+  const D=bxDeck(S),n=S.o.length,undone=new Set(S.ev.filter(e=>e.k==='u').map(e=>e.x));
+  const st={pile:Object.fromEntries(S.o.map(p=>[p,[]])),pts:Object.fromEntries(S.o.map(p=>[p,0])),wild:null,pos:0,turn:0,end:false,joined:new Set(),ok:{},last:null,lost:[]};
+  for(const e of S.ev.slice().sort(bxOrd)){
+    if(e.k==='j')st.joined.add(e.p);
+    else if(e.k==='f'){if(st.end||e.n!==st.pos||st.pos>=D.length||S.o[st.turn]!==e.p)continue;
+      const c=D[st.pos];st.last={p:e.p,at:st.pos,w:!!c.w};st.pos++;
+      if(c.w)st.wild=c;else{st.pile[e.p].push(st.pos-1);st.turn=(st.turn+1)%n}}
+    else if(e.k==='w'){if(undone.has(e.i)||st.end)continue;const ok=bxMatch(st,D,e.p,e.l);st.ok[e.i]=ok;
+      if(ok){st.pts[e.p]++;st.pile[e.l].pop();st.lost.push({w:e.p,l:e.l,i:e.i})}}
+    else if(e.k==='end')st.end=true;
+  }
+  st.top=p=>{const a=st.pile[p];return a&&a.length?D[a[a.length-1]]:null};
+  st.who=S.o[st.turn];st.left=D.length-st.pos;return st;
+}
+function bxMatch(st,D,a,b){
+  if(a===b||!st.pile[a]||!st.pile[b])return false;
+  const pa=st.pile[a],pb=st.pile[b];if(!pa.length||!pb.length)return false;
+  const x=D[pa[pa.length-1]].y,y=D[pb[pb.length-1]].y;if(x===y)return true;
+  const w=st.wild&&st.wild.w;return !!w&&((x===w[0]&&y===w[1])||(x===w[1]&&y===w[0]));
+}
+
+/* ----- events, live sync (ntfy), and a retry queue for when the relay says slow down ----- */
+const bxId=()=>Math.random().toString(36).slice(2,10);
+function bxSave(S){store.set(S.key,S)}
+function bxEmit(S,e){
+  S.L=(S.L||0)+1;e.L=S.L;e.ts=Date.now();e.i=bxId();
+  S.ev.push(e);S.seen=S.seen||{};S.seen[e.i]=1;
+  if(S.t){S.q=S.q||[];S.q.push(e)}
+  bxSave(S);bxFlush(S);return e;
+}
+let bxRetry=null,bxWait=1500;
+function bxFlush(S){
+  if(!S.t||!S.q||!S.q.length||bxFlush.busy)return;bxFlush.busy=1;
+  const e=S.q[0];
+  fetch(LIVE+S.t,{method:'POST',body:JSON.stringify(e)}).then(r=>{if(!r.ok)throw 0;S.q.shift();bxSave(S);bxWait=1500;bxFlush.busy=0;bxNet(true);bxFlush(S)})
+    .catch(()=>{bxFlush.busy=0;bxNet(false);clearTimeout(bxRetry);bxRetry=setTimeout(()=>bxFlush(S),bxWait);bxWait=Math.min(bxWait*2,20000)});
+}
+function bxNet(ok){const e=$('#bxnet');if(e)e.hidden=ok}
+function bxSub(S,onNew){
+  if(!S.t||!window.EventSource)return;
+  try{if(liveES)liveES.close();liveES=new EventSource(LIVE+S.t+'/sse?since=all');
+    liveES.onopen=()=>{bxNet(true);bxFlush(S)};
+    liveES.onmessage=m=>{try{const e=JSON.parse(JSON.parse(m.data).message);S.seen=S.seen||{};if(!e||!e.k||!e.i||S.seen[e.i])return;
+      S.seen[e.i]=1;S.ev.push(e);S.L=Math.max(S.L||0,e.L||0);bxSave(S);onNew(e)}catch(x){}}}catch(x){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&BX&&$('.bx-stage')){keepAwake();bxFlush(BX)}});
+
+let BX=null;
+const bxUrl=o=>JOIN_BASE+'#b-'+enc(JSON.stringify(o));
+const bxBase=S=>({t:S.t,o:S.o,s:S.s,n:S.n,p:S.p,f:S.f});
+const bxCat=c=>BXCATS[c.c]?BXCATS[c.c][1]:'';
+
+/* seating order: kept in cfg.blank.order, merged with whoever is ticked */
+function bxSeats(){const ps=playing().map(p=>p.name),o=(cfg.blank.order||[]).filter(n=>ps.includes(n));for(const n of ps)if(!o.includes(n))o.push(n);return o}
+function bxRing(o,hl){
+  const n=o.length,R=n>6?104:96,cx=150,cy=146;
+  const pos=o.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  let s=`<svg class="bx-ring" viewBox="0 0 300 292" role="img" aria-label="Seats around the table: ${o.map(esc).join(', ')}"><ellipse cx="${cx}" cy="${cy}" rx="${R-40}" ry="${R-46}" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)" stroke-width="2" stroke-dasharray="3 6"/>`;
+  if(n>1)for(let i=0;i<n;i++){const a1=-Math.PI/2+(i+.28)*2*Math.PI/n,a2=-Math.PI/2+(i+.72)*2*Math.PI/n,r=R-2;
+    const [x1,y1]=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)],[x2,y2]=[cx+r*Math.cos(a2),cy+r*Math.sin(a2)];
+    s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#bxar)" opacity=".7"/>`}
+  s+=`<defs><marker id="bxar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--acc)"/></marker></defs>`;
+  o.forEach((p,i)=>{const [x,y]=pos[i],on=hl===p;
+    s+=`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="${i===0?'var(--acc)':on?'#fff':'var(--card)'}" stroke="${on?'var(--acc)':'rgba(255,255,255,.25)'}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="17" fill="${i===0||on?'#121115':'var(--ink)'}">${i+1}</text>
+      <text x="${x.toFixed(1)}" y="${(y+(y>cy?36:-26)).toFixed(1)}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="13" fill="var(--ink)">${esc(p.length>11?p.slice(0,10)+'…':p)}</text></g>`});
+  return s+`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="13" fill="var(--mute)" letter-spacing="1">TABLE</text></svg>`;
+}
+
+XG.blank={
+  label:()=>cfg.blank.on==='one'?'Set the seats and start':cfg.blank.send==='text'?'Set the seats, then text the cards':'Set the seats, then make the link',
+  page:(c,ps)=>{
+    const o=bxSeats();
+    let s=`<div class="sec"><p class="lab">How are you playing?</p><div class="modes">
+      <button class="mode ${c.on==='all'?'on':''}" data-a="xopt" data-v="on|all"><b>Everyone's phone</b><span>Each phone becomes that person's card. Lay it face up in front of you.</span></button>
+      <button class="mode ${c.on==='one'?'on':''}" data-a="xopt" data-v="on|one"><b>One phone in the middle</b><span>Everyone's card shows on this phone. No internet needed.</span></button></div>
+      ${c.on==='all'?`<p class="lab" style="margin-top:12px">Send the cards by</p>${xChips('send',[['text','Text'],['link','Share a link (AirDrop)']],c.send)}
+      ${c.send==='text'&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their link.</p>`:''}`:''}</div>`;
+    s+=`<div class="card bx-seatcard"><p class="lab">Seating order</p>${o.length?`<p class="bx-chain">${o.map((p,i)=>`<span>${i+1}. ${esc(p)}</span>`).join('<i>→</i>')}<i>↺</i></p>`:'<p class="note">Pick who\'s playing first.</p>'}
+      <button class="ghost small" data-a="bxseat" ${o.length<2?'disabled':''}>Arrange the circle</button><p class="note">Turns go around the table in this order. You'll check it once more before you start.</p></div>`;
+    s+=`<div class="card"><p class="lab">Game length</p>${xChips('len',[['8','Quick'],['12','Normal'],['16','Long']],String(c.len))}<p class="note">${c.len} cards each, plus a few wild cards.</p>
+      <p class="lab">Categories</p><div class="chips">${Object.keys(BXPACKS).map(k=>`<button class="chip ${c.packs.includes(k)?'on':''}" data-a="bxpack" data-v="${k}" aria-pressed="${c.packs.includes(k)}">${esc(BXPACKS[k])}</button>`).join('')}</div></div>`;
+    const H=store.get('ptp.bxh',null);
+    if(H&&H.key){const S=store.get(H.key,null);if(S&&S.ev){const st=bxState(S);if(!st.end)s+=`<div class="card"><p><b>Game in progress</b><br><span class="note">${S.o.map(esc).join(', ')} · ${st.left} cards left</span></p><div class="row"><button data-a="bxres">Resume</button><button class="ghost" data-a="bxdrop">End it</button></div></div>`}}
+    return s;
+  },
+  acts:()=>({
+    bxseat:()=>bxSeatScreen(false),
+    bxpack:k=>{const c=cfg.blank;c.packs=c.packs.includes(k)?c.packs.replace(k,''):c.packs+k;if(!c.packs)c.packs=k;saveCfg();gamePage('blank')},
+    bxres:()=>{const H=store.get('ptp.bxh',null),S=H&&store.get(H.key,null);if(!S)return gamePage('blank');bxOpen(S)},
+    bxdrop:()=>{try{localStorage.removeItem('ptp.bxh')}catch(e){}gamePage('blank')}
+  }),
+  start:()=>bxSeatScreen(true)
+};
+/* the arrange-the-circle screen. drag the handles, or use the arrows */
+function bxSeatScreen(starting){
+  const o=bxSeats();
+  const save=()=>{cfg.blank.order=o.slice();saveCfg()};
+  const paint=()=>{
+    $('#bxring').innerHTML=bxRing(o);
+    $('#bxlist').innerHTML=o.map((p,i)=>`<li data-n="${esc(p)}"><span class="bx-h" aria-hidden="true">⠿</span><b>${i+1}</b><span class="bx-nm">${esc(p)}${i===0?' <em>goes first</em>':''}</span>
+      <button class="ghost" data-a="up" data-v="${i}" ${i===0?'disabled':''} aria-label="Move ${esc(p)} up">↑</button><button class="ghost" data-a="dn" data-v="${i}" ${i===o.length-1?'disabled':''} aria-label="Move ${esc(p)} down">↓</button></li>`).join('');
+    bindDrag();
+  };
+  show(`<div class="top"><button class="back" data-a="back">‹ Settings</button></div><h2>Arrange the circle</h2>
+    <p class="mute">Put everyone in the order you're sitting. Turns go around the table this way, starting with number 1.</p>
+    <div id="bxring" class="bx-ringbox"></div>
+    <ol id="bxlist" class="bx-seats"></ol>
+    <div class="row"><button class="ghost small" data-a="mix">🔀 Shuffle</button><button class="ghost small" data-a="rot">Next person goes first</button></div>
+    <button data-a="ok" style="min-height:60px">${starting?(cfg.blank.on==='one'?'That\'s how we\'re sitting. Deal':cfg.blank.send==='text'?'That\'s how we\'re sitting. Text the cards':'That\'s how we\'re sitting. Make the link'):'Done'}</button>`,'blank');
+  paint();
+  acts={back:()=>{save();gamePage('blank')},
+    up:v=>{v=+v;[o[v-1],o[v]]=[o[v],o[v-1]];save();paint()},
+    dn:v=>{v=+v;[o[v+1],o[v]]=[o[v],o[v+1]];save();paint()},
+    mix:()=>{const m=shuffle(o);o.splice(0,o.length,...m);save();paint()},
+    rot:()=>{o.push(o.shift());save();paint()},
+    ok:()=>{save();starting?bxStart(o):gamePage('blank')}};
+  function bindDrag(){
+    const list=$('#bxlist');
+    list.querySelectorAll('.bx-h').forEach(h=>h.addEventListener('pointerdown',ev=>{
+      const li=h.closest('li');ev.preventDefault();h.setPointerCapture(ev.pointerId);li.classList.add('drag');
+      const startY=ev.clientY;let moved=0;
+      const mv=e=>{moved=e.clientY-startY;li.style.transform=`translateY(${moved}px)`;
+        const items=[...list.children].filter(x=>x!==li),y=e.clientY;
+        let at=items.findIndex(x=>{const r=x.getBoundingClientRect();return y<r.top+r.height/2});if(at<0)at=items.length;li.dataset.at=at};
+      const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
+        const from=o.indexOf(li.dataset.n),at=li.dataset.at;if(at!==undefined){const [p]=o.splice(from,1);o.splice(+at,0,p);save()}paint()};
+      h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)}));
+  }
+}
+function bxStart(o){
+  const c=cfg.blank,multi=c.on==='all';
+  const t=multi?'ptp-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''):'';
+  const S={key:multi?'ptp.bx.'+t:'ptp.bx1',t,o:o.slice(),s:Math.floor(Math.random()*2e9),n:+c.len,p:c.packs,f:BXCATS.length,ev:[],seen:{},L:0,me:''};
+  store.set('ptp.bxh',{key:S.key});bxSave(S);
+  if(!multi)return bxOpen(S);
+  bxSendAll(S);
+}
+async function bxSendAll(S){
+  const id='blank',b=bxBase(S),after=()=>bxWho(S);
+  if(!S.code){show(`<div class="full"><p class="k bx-k">Blank Out</p><h2>Making your game code…</h2></div>`,id);
+    let r={ok:false};try{r=await GC.make('blank',b)}catch(e){}
+    if(r.ok){S.code=r.code;bxSave(S)}}
+  const C=S.code;
+  if(cfg.blank.send==='text'){
+    const rows=S.o.map((p,i)=>({player:p,text:'',msg:C?`🃏 Blank Out: join with code ${C}, or tap this and your phone becomes your card. Lay it face up in front of you: ${GC.url(C,i)}`:`🃏 Blank Out: this is your card. Open it, then lay your phone face up in front of you: ${bxUrl({...b,me:p})}`}));
+    return sendRoles(rows,id,after);
+  }
+  const url=C?GC.url(C):bxUrl(b);
+  show(`<p class="mute">Blank Out · shared link</p><h1>One link for everyone</h1>${C?GC.badge(C):''}<p>${C?'Friends can type this code under Join with code on the home screen, or open the link. ':''}AirDrop it, text it or drop it in the group chat. Each person opens it, taps their name, and their phone becomes their card.</p>
+    <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
+    <button data-a="next" style="min-height:60px">Everyone has it. Open my card</button>`,id,true);
+  const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`};
+  const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="card">✓ Link copied.</p>'},fb)}catch(e){fb()}};
+  acts={copy,next:after,share:()=>{if(navigator.share)navigator.share({title:'Blank Out',text:C?`Blank Out: join with code ${C}, or tap the link and pick your name.`:'Blank Out: tap your name and your phone becomes your card.',url}).catch(()=>{});else copy()}};
+}
+function bxWho(S,head){
+  const st=bxState(S);
+  show(`<div class="full"><p class="k bx-k">Blank Out</p><h2>${head||'Which one are you?'}</h2><p class="mute">This phone becomes your card.</p><div class="jnames">${S.o.map(p=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}${st.joined.has(p)?' ✓':''}</button>`).join('')}</div></div>`,'blank');
+  acts={me:v=>{S.me=v;bxSave(S);bxOpen(S)}};
+}
+function openBlank(){
+  const m=location.hash.match(/^#b-([0-9a-f]+)$/);if(!m)return false;
+  let J;try{J=JSON.parse(dec(m[1]))}catch(e){return false}
+  return openBlankWith(J);
+}
+GC.register('blank',(J,x,code)=>{if(!openBlankWith({...J,code},x))throw 0});
+function openBlankWith(J,x){
+  if(!J||!Array.isArray(J.o)||!J.t)return false;
+  if(x!=null&&x!==''&&J.o[+x]!==undefined&&!J.me)J={...J,me:J.o[+x]};
+  const key='ptp.bx.'+J.t,old=store.get(key,null);
+  const S=old&&old.ev?old:{key,...bxBase(J),ev:[],seen:{},L:0,me:''};
+  if(J.me&&!S.me)S.me=J.me;if(J.code)S.code=J.code;bxSave(S);
+  if(J.f>BXCATS.length){show(`<div class="full"><h2>Almost there</h2><p class="mute">This game was made with a newer version of Party Games. Refresh to update, then open the link again.</p><button data-a="r">Refresh</button></div>`,'blank');acts={r:()=>location.reload()};return true}
+  if(!S.me)bxWho(S,'Tap your name');else bxOpen(S);
+  return true;
+}
+
+/* ----- the card screen (everyone's phone) ----- */
+function bxOpen(S){
+  BX=S;
+  if(!S.t)return bxTable(S);
+  if(!S.me||!S.o.includes(S.me))return bxWho(S);
+  const st0=bxState(S);if(!st0.joined.has(S.me)&&!S.jn){S.jn=1;bxEmit(S,{k:'j',p:S.me})}
+  if(st0.end)return bxFinal(S);
+  show(`<div class="bx-stage">
+    <div class="bx-hud"><span class="bx-pts" id="bxpts" aria-live="polite"></span><span class="bx-wildchip" id="bxwild"></span></div>
+    <div class="bx-deal" id="bxcard"></div>
+    <p class="bx-turn" id="bxturn" aria-live="polite"></p>
+    <p class="note bx-net" id="bxnet" hidden>Reconnecting… your taps are saved and will catch up.</p>
+    <div class="bx-bot"><button class="bx-won" data-a="won">🏆 I won</button><button class="ghost bx-more" data-a="more" aria-label="Scores and more">⋯</button></div>
+    <div class="bx-sheet" id="bxsheet" hidden></div><div class="bx-toast" id="bxtoast" role="status"></div></div>`,'blank');
+  keepAwake();bxPaint(S,true);
+  acts={flip:()=>bxFlip(S,S.me),won:()=>bxWonSheet(S,S.me),more:()=>bxMore(S),
+    sh:()=>{$('#bxsheet').hidden=true},beat:v=>bxClaim(S,S.me,v),undo:v=>bxUndo(S,v),forflip:v=>{$('#bxsheet').hidden=true;bxFlip(S,v)},
+    final:()=>{bxEmit(S,{k:'end'});bxFinal(S)},rules:()=>bxRules(S)};
+  bxSub(S,e=>{if(!$('.bx-stage'))return;
+    const st=bxState(S);if(st.end)return bxFinal(S);
+    if(e.k==='w'&&e.l===S.me&&st.ok[e.i]){buzz();bxToast(`${esc(e.p)} won your card.`)}
+    if(e.k==='w'&&e.p!==S.me&&st.ok[e.i]&&e.l!==S.me)bxToast(`${esc(e.p)} beat ${esc(e.l)}.`);
+    if(e.k==='f'&&st.last&&st.last.w&&st.last.at===e.n)bxToast('Wild card in the middle!');
+    bxPaint(S)});
+  bxFlush(S);
+}
+function bxFace(c,big){
+  if(!c)return `<div class="bx-face bx-empty"><p>${big===2?'No card showing':big?'No card yet':'No card'}</p></div>`;
+  const col=BXCOL[c.k],cat=bxCat(c);
+  return `<div class="bx-face" style="--sc:${col}"><p class="bx-cat">${esc(cat)}</p>${bxSvg(c.y,col)}<p class="bx-cat bx-upside" aria-hidden="true">${esc(cat)}</p></div>`;
+}
+const bxWildHTML=st=>st.wild?`<span class="bx-wc"><small>WILD</small>${bxSvg(st.wild.w[0],'#121115','mini')}<i>=</i>${bxSvg(st.wild.w[1],'#121115','mini')}</span>`:'';
+function bxPaint(S,first){
+  const st=bxState(S),me=S.me,top=st.top(me),D=bxDeck(S),mine=st.who===me;
+  const sig=(st.pile[me]||[]).join(',');
+  const el=$('#bxcard');if(!el)return;
+  if(el.dataset.sig!==sig||first){
+    const grew=!first&&el.dataset.sig!==undefined&&sig.length>el.dataset.sig.length;
+    el.innerHTML=`<button class="bx-cardbtn ${grew?'in':first?'':'out'}" data-a="flip" aria-label="${top?esc(bxCat(top))+', '+BXSYM[top.y][0]:'No card yet'}${mine?'. Tap to flip your next card':''}">${bxFace(top,st.pos>0?2:true)}<span class="bx-cta">Tap to flip</span></button>`;
+    el.dataset.sig=sig;
+  }
+  el.classList.toggle('mine',mine&&st.left>0);
+  $('#bxpts').innerHTML=`🏆 <b>${st.pts[me]||0}</b>`;
+  $('#bxwild').innerHTML=bxWildHTML(st);
+  const t=$('#bxturn');
+  if(st.left<=0)t.innerHTML=`<b>That was the last card.</b> Finish any face-offs, then <button class="small" data-a="final">See final scores</button>`;
+  else if(mine)t.innerHTML=`<b>Your turn.</b> Tap your card to flip.${st.pos===0?'':` · ${st.left} left`}`;
+  else t.innerHTML=`<span class="mute">${esc(st.who)}'s turn · ${st.left} cards left${st.pos===0?` · here so far: ${st.joined.size} of ${S.o.length}`:''}</span>`;
+  if(mine&&!first&&bxPaint.was!==st.pos){haptic(false);tone(880,.08,.12)}
+  bxPaint.was=st.pos;
+}
+function bxFlip(S,p){
+  const st=bxState(S);if(st.end||st.left<=0||st.who!==p)return bxNudge(S,st);
+  if(Date.now()-(bxFlip.t||0)<350)return;bxFlip.t=Date.now();
+  bxEmit(S,{k:'f',p,n:st.pos});tone(520,.06,.12,'triangle');haptic(false);
+  const st2=bxState(S);S.t?bxPaint(S):bxTable(S);
+  if(st2.last&&st2.last.w)bxToast('Wild card! It goes in the middle. Flip again.');
+}
+function bxNudge(S,st){if(!S.t)return;const c=$('.bx-cardbtn');if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}if(st.left>0&&!st.end)bxToast(`It's ${esc(st.who)}'s turn.`)}
+let bxTT=null;
+function bxToast(h,undo){const t=$('#bxtoast');if(!t)return;t.innerHTML=`<span>${h}</span>${undo?`<button class="small" data-a="undo" data-v="${undo}">Undo</button>`:''}`;t.classList.add('on');clearTimeout(bxTT);bxTT=setTimeout(()=>t.classList.remove('on'),undo?7000:3200)}
+function bxWonSheet(S,me){
+  const st=bxState(S),sh=$('#bxsheet');
+  if(!st.top(me)){bxToast('Flip a card first. You need a card showing to win a face-off.');return}
+  sh.innerHTML=`<div class="bx-sheetin"><h2>Who did you beat?</h2><p class="mute">Pick the person you faced off with. If your cards really match, you get the point and they lose their top card.</p>
+    <div class="jnames">${S.o.filter(p=>p!==me).map(p=>`<button class="ghost" data-a="beat" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div><button class="ghost small" data-a="sh">Never mind</button></div>`;
+  sh.hidden=false;
+}
+function bxClaim(S,w,l){
+  const st=bxState(S),D=bxDeck(S);
+  if(!bxMatch(st,D,w,l)){const a=st.top(w),b=st.top(l);
+    const say=!b?`${esc(l)} has no card showing.`:`Your ${BXSYM[a.y][0].toLowerCase()} doesn't match ${esc(l)}'s ${BXSYM[b.y][0].toLowerCase()}${st.wild?' (and the wild card doesn\'t link them)':''}.`;
+    const sh=$('#bxsheet');if(sh)sh.hidden=true;
+    if(S.t)bxToast(`<b>No point.</b> ${say}`);else bxTableMsg(`<b>No point.</b> ${say}`);
+    buzz();return}
+  const e=bxEmit(S,{k:'w',p:w,l});ding();haptic(true);
+  const sh=$('#bxsheet');if(sh)sh.hidden=true;
+  if(S.t){bxPaint(S);bxToast(`<b>Point!</b> ${esc(l)} loses their top card.`,e.i)}else{bxTable(S);bxTableMsg(`<b>Point for ${esc(w)}!</b> ${esc(l)} loses their top card.`,e.i)}
+}
+function bxUndo(S,x){if(!S.ev.some(e=>e.k==='u'&&e.x===x))bxEmit(S,{k:'u',x});S.t?(bxPaint(S),bxToast('Undone.')):(bxTable(S),bxTableMsg('Undone.'))}
+function bxMore(S){
+  const st=bxState(S),sh=$('#bxsheet');
+  const rows=S.o.map(p=>[p,st.pts[p]]).sort((a,b)=>b[1]-a[1]);
+  sh.innerHTML=`<div class="bx-sheetin"><h2>Scores</h2><ul class="bx-score">${rows.map(([p,n])=>`<li class="${p===S.me?'me':''}"><span>${esc(p)}</span><b>${n}</b></li>`).join('')}</ul>
+    <p class="note">${st.left} cards left in the deck.</p>${S.code?GC.badge(S.code):''}
+    ${st.left>0&&st.who!==S.me?`<button class="ghost" data-a="forflip" data-v="${esc(st.who)}">${esc(st.who)}'s phone died? Flip for them</button>`:''}
+    <button class="ghost" data-a="rules">How to play</button>
+    ${st.left>0?'<button class="ghost small" data-a="final">End the game now</button>':''}
+    <button data-a="sh">Back to my card</button></div>`;
+  sh.hidden=false;
+}
+function bxRules(S){
+  const sh=$('#bxsheet');
+  sh.innerHTML=`<div class="bx-sheetin"><h2>How to play</h2><ol class="bx-rules">${G('blank').how.map(h=>`<li>${esc(h)}</li>`).join('')}<li>Tie? Someone else flips their next card and you both answer for that one instead.</li><li>Nobody has to point out a match. Miss it and the game just keeps going.</li></ol><button data-a="sh">Got it</button></div>`;
+  sh.hidden=false;
+}
+function bxFinal(S){
+  const st=bxState(S),rows=S.o.map(p=>[p,st.pts[p]]).sort((a,b)=>b[1]-a[1]),best=rows[0]?rows[0][1]:0,win=rows.filter(r=>r[1]===best).map(r=>r[0]);
+  try{const H=store.get('ptp.bxh',null);if(H&&H.key===S.key)localStorage.removeItem('ptp.bxh')}catch(e){}
+  show(`<div class="full"><p class="k bx-k">Final scores</p><h1 class="bx-champ">${win.map(esc).join(' & ')}</h1><p class="mute">${win.length>1?'tie for the win':'wins'} with ${best} point${best===1?'':'s'}</p>
+    <ul class="bx-score big">${rows.map(([p,n],i)=>`<li class="${p===S.me?'me':''}"><span>${i+1}. ${esc(p)}</span><b>${n}</b></li>`).join('')}</ul>
+    <button data-a="again">Play again</button></div>`,'blank');
+  ding();acts={again:()=>{if(liveES){liveES.close();liveES=null}try{if(/^#[bc]-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}gamePage('blank')}};
+}
+
+/* ----- one phone in the middle: every card on one screen, seats in order ----- */
+function bxTable(S){
+  BX=S;const st=bxState(S);if(st.end)return bxFinal(S);
+  const prev=bxTable.sig||{};bxTable.sig={};
+  show(`<div class="bx-table"><div class="bx-tablebar"><span class="tag">${st.left} cards left</span>${bxWildHTML(st)}</div>
+    <div class="bx-grid ${S.o.length>4?'many':''}">${S.o.map(p=>{const top=st.top(p),on=st.who===p&&st.left>0,sig=(st.pile[p]||[]).join(',');bxTable.sig[p]=sig;
+      const grew=prev[p]!==undefined&&sig.length>prev[p].length;
+      return `<button class="bx-seat ${on?'on':''} ${grew?'in':''}" data-a="tflip" data-v="${esc(p)}" aria-label="${esc(p)}${top?': '+esc(bxCat(top)):''}${on?', tap to flip':''}"><span class="bx-who"><b>${esc(p)}</b><i>🏆 ${st.pts[p]}</i></span>${bxFace(top,false)}${on?'<span class="bx-cta">Tap to flip</span>':''}</button>`}).join('')}</div>
+    <p class="bx-turn">${st.left>0?`<b>${esc(st.who)}</b>, tap your card to flip.`:'<b>That was the last card.</b> Finish any face-offs.'}</p>
+    <div class="bx-bot"><button class="bx-won" data-a="won">🏆 Someone won</button>${st.left<=0?'<button data-a="final">Final scores</button>':'<button class="ghost bx-more" data-a="more" aria-label="More">⋯</button>'}</div>
+    <div class="bx-sheet" id="bxsheet" hidden></div><div class="bx-toast" id="bxtoast" role="status"></div></div>`,'blank',!!$('.bx-grid'));
+  keepAwake();
+  acts={tflip:p=>{const s=bxState(S);if(s.who!==p||s.left<=0){bxTableMsg(s.left>0?`It's ${esc(s.who)}'s turn.`:'The deck is empty.');return}bxFlip(S,p)},
+    won:()=>bxPickWinner(S),beat:v=>bxClaim(S,bxTable.w,v),undo:v=>bxUndo(S,v),sh:()=>{$('#bxsheet').hidden=true},
+    pw:v=>{bxTable.w=v;const sh=$('#bxsheet');sh.innerHTML=`<div class="bx-sheetin"><h2>Who did ${esc(v)} beat?</h2><div class="jnames">${S.o.filter(p=>p!==v).map(p=>`<button class="ghost" data-a="beat" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div><button class="ghost small" data-a="sh">Never mind</button></div>`},
+    more:()=>{const sh=$('#bxsheet');sh.innerHTML=`<div class="bx-sheetin"><h2>Menu</h2><button class="ghost" data-a="rules">How to play</button><button class="ghost" data-a="final">End the game now</button><button data-a="sh">Back to the cards</button></div>`;sh.hidden=false},
+    rules:()=>bxRules(S),final:()=>{bxEmit(S,{k:'end'});bxFinal(S)}};
+}
+function bxPickWinner(S){const sh=$('#bxsheet');sh.innerHTML=`<div class="bx-sheetin"><h2>Who won?</h2><div class="jnames">${S.o.map(p=>`<button class="ghost" data-a="pw" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div><button class="ghost small" data-a="sh">Never mind</button></div>`;sh.hidden=false}
+function bxTableMsg(h,undo){bxToast(h,undo)}
+
+/* ---------- Blank Out: look and game entry ---------- */
+THEMES.blank={bg:'#121115',card:'#1f1c25',ink:'#f7f2e8',mute:'#aea7b8',acc:'#ffd23f',on:'#121115',disp:'Righteous',
+  deco:'radial-gradient(70% 38% at 50% 0,rgba(255,210,63,.13),transparent 70%),radial-gradient(60% 30% at 100% 100%,rgba(36,87,255,.14),transparent 70%),url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke-width='5' opacity='.09'><circle cx='30' cy='34' r='11' stroke='#f2362b'/><path d='M128 20v26M115 33h26' stroke='#0d9e5f' stroke-linecap='round'/><path d='M60 120l-14 20h10l-4 16 16-22H58z' fill='#ffd23f' stroke='none'/><path d='M140 120l14 14-14 14-14-14z' stroke='#8a3dff'/></g></svg>`)+'")'};
+ART.blank=`<svg viewBox="0 0 200 130" role="img" aria-label="Three cards fanned out. Two show the same ring shape in different colors, with a burst between them"><rect width="200" height="130" fill="#121115"/><circle cx="100" cy="64" r="60" fill="#ffd23f" opacity=".08"/>
+<g transform="rotate(-15 52 72)"><rect x="24" y="26" width="56" height="84" rx="8" fill="#fbf6ea"/><rect x="31" y="34" width="42" height="5" rx="2.5" fill="#121115" opacity=".8"/><rect x="36" y="42" width="32" height="4" rx="2" fill="#121115" opacity=".35"/><circle cx="52" cy="78" r="13" fill="none" stroke="#f2362b" stroke-width="6.5"/></g>
+<g transform="rotate(14 148 72)"><rect x="120" y="26" width="56" height="84" rx="8" fill="#fbf6ea"/><rect x="127" y="34" width="42" height="5" rx="2.5" fill="#121115" opacity=".8"/><rect x="132" y="42" width="32" height="4" rx="2" fill="#121115" opacity=".35"/><circle cx="148" cy="78" r="13" fill="none" stroke="#2457ff" stroke-width="6.5"/></g>
+<g><rect x="72" y="18" width="56" height="84" rx="8" fill="#fbf6ea" stroke="#121115" stroke-width="2"/><rect x="79" y="26" width="42" height="5" rx="2.5" fill="#121115" opacity=".8"/><rect x="84" y="34" width="32" height="4" rx="2" fill="#121115" opacity=".35"/><path d="M103 50 89 70h9l-4 17 15-21h-9z" fill="#0d9e5f"/></g>
+<g fill="#ffd23f"><path d="M100 104l4 9 10-3-6 8 8 6-10 1 1 10-7-7-7 7 1-10-10-1 8-6-6-8 10 3z"/></g><g stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M18 18l7 6M182 18l-7 6M14 112l8-4M186 112l-8-4"/></g></svg>`;
+GAMES.push({id:'blank',name:'Blank Out',min:3,max:10,tag:'Match the shape. Blurt the answer. Don\'t blank.',
+ how:['Sit in a circle. Every phone is that person\'s card: lay it face up in front of you. Take turns tapping your card to flip a new one, in seat order.','When the shape on your card matches the shape on someone else\'s, you two face off. First to shout an example of the OTHER person\'s category wins. Colors don\'t count, only shapes.','The winner taps I won and picks who they beat. If the cards really match, they get a point and the loser\'s top card disappears, which can set off a new face-off. A wild card in the middle links two shapes. Most points when the deck runs out wins.']});
 
 /* ---------- Imposter ---------- */
 function impPlay(){
@@ -2951,10 +3405,10 @@ $('#exit').addEventListener('click',()=>{const ex=$('#exit');
   if(!ex.classList.contains('sure')){ex.classList.add('sure');ex.textContent='Tap again to exit';clearTimeout(exitT);exitT=setTimeout(()=>{ex.classList.remove('sure');ex.textContent='✕ Exit'},3000);return}
   clearTimeout(exitT);const g=document.documentElement.dataset.g;
   if(liveES){liveES.close();liveES=null}
-  if(/^#[rjmkdsgc]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(/^#[rjmkdsgcb]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   G(g)?gamePage(g):home()});
 window.PTP={DATA,deal};
-window.addEventListener('hashchange',()=>{openCode()||openLink()||openJoin()||openMystery()||openGhost()||openKey()||openDraw()||openSignup()});
+window.addEventListener('hashchange',()=>{openCode()||openLink()||openJoin()||openMystery()||openGhost()||openBlank()||openKey()||openDraw()||openSignup()});
 /* themed background patterns */
 (()=>{const P=(w,h,b)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${b}</svg>`)}")`;
 const D={
@@ -2978,8 +3432,9 @@ mystery:'radial-gradient(70% 40% at 50% 0,#f1e5c9,transparent 70%),'+P(36,36,"<p
 };
 D.home='radial-gradient(90% 50% at 80% -10%,rgba(159,199,184,.18) 0,transparent 60%),radial-gradient(70% 40% at 0% 30%,rgba(255,210,63,.07) 0,transparent 70%),'+P(200,200,"<g fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(159,199,184,.16)' transform='rotate(-14 40 40)'><rect x='24' y='24' width='32' height='32' rx='7'/></g><g fill='rgba(159,199,184,.16)' stroke='none' transform='rotate(-14 40 40)'><circle cx='33' cy='33' r='2.6'/><circle cx='40' cy='40' r='2.6'/><circle cx='47' cy='47' r='2.6'/></g><g stroke='rgba(255,210,63,.15)' transform='rotate(12 145 120)'><rect x='130' y='98' width='30' height='42' rx='5'/><path d='M145 112l5 7-5 7-5-7z'/></g><path d='M120 34q8-10 16 0t16 0' stroke='rgba(255,126,150,.16)'/><path d='M40 150q8-10 16 0t16 0' stroke='rgba(110,180,255,.15)'/><path d='M160 172l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' stroke='rgba(255,210,63,.15)'/><path d='M96 100l3 3m0-3l-3 3' stroke='rgba(227,226,218,.14)'/></g><g stroke='none'><rect x='84' y='160' width='7' height='7' rx='1.5' fill='rgba(255,126,150,.16)' transform='rotate(25 87 163)'/><rect x='178' y='60' width='7' height='7' rx='1.5' fill='rgba(110,180,255,.15)' transform='rotate(-20 181 63)'/><circle cx='12' cy='110' r='3.5' fill='rgba(255,210,63,.14)'/><circle cx='100' cy='70' r='2.5' fill='rgba(159,199,184,.18)'/></g>");
 D.ghost='radial-gradient(80% 40% at 50% 0,rgba(125,255,196,.12),transparent 70%),radial-gradient(60% 30% at 0 100%,rgba(160,120,255,.12),transparent 70%),'+P(170,170,"<g fill='rgba(238,233,255,.06)'><path d='M30 70V44a16 16 0 0 1 32 0v26l-5-5-5 5-6-5-5 5-6-5z'/><path d='M118 150v-18a11 11 0 0 1 22 0v18l-4-4-3 4-4-4-4 4-4-4z'/></g><g fill='rgba(125,255,196,.14)'><circle cx='40' cy='46' r='2.2'/><circle cx='52' cy='46' r='2.2'/><circle cx='125' cy='134' r='1.6'/><circle cx='133' cy='134' r='1.6'/><circle cx='130' cy='30' r='1.5'/><circle cx='20' cy='130' r='1.2'/><circle cx='90' cy='95' r='1'/></g>");
+D.blank='radial-gradient(70% 35% at 50% 0,rgba(255,210,63,.13),transparent 70%),'+P(120,120,"<g fill='none' stroke-width='2' stroke-linejoin='round'><rect x='14' y='12' width='30' height='40' rx='5' stroke='rgba(247,242,232,.07)' transform='rotate(-10 29 32)'/><rect x='76' y='66' width='30' height='40' rx='5' stroke='rgba(255,210,63,.10)' transform='rotate(12 91 86)'/></g><g fill='rgba(247,242,232,.08)' font-family='Arial Black,Arial' font-weight='900' font-size='18'><text x='82' y='36'>!</text><text x='18' y='100'>?</text></g>");
 for(const k in D)if(THEMES[k])THEMES[k].deco=D[k];})();
-if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openKey()&&!openDraw()&&!openSignup())home();
+if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openKey()&&!openDraw()&&!openSignup())home();
 setTimeout(()=>{if(ONSITE&&store.get('ptp.signup',null))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
 if(ONSITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 /* Home Screen app: check for a newer version on open and whenever it comes back to the front */
