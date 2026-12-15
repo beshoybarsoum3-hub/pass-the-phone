@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797317458">
+<meta name="ptp-version" content="1797318040">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -364,20 +364,36 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 .gh-cv{width:100%;border-radius:16px;background:#fff}
 @media (prefers-reduced-motion:reduce){.gh-new{animation:none}}
 /* notes sheet */
-body:not(.ghd) #ghn,body:not(.ghd) #ghfab,body[data-ghn=half] #ghfab,body[data-ghn=full] #ghfab,body[data-ghn=off] #ghn,body:not([data-ghn]) #ghn{display:none}
+body:not(.ghd) #ghn,body:not(.ghd) #ghfab,body.ghd:not([data-ghn=off]) #ghfab,body[data-ghn=off] #ghn,body:not([data-ghn]) #ghn{display:none}
 .ghfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;min-height:52px;padding:0 20px;border-radius:999px;background:#f3ead6;color:#23305e;font:700 17px "Caveat","Figtree",cursive;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(125,255,196,.5);display:flex;align-items:center;gap:8px}
 .ghfab span{font-size:20px}
-.ghn{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;flex-direction:column;background:#1a1830;box-shadow:0 -14px 40px rgba(0,0,0,.5);animation:ghup .32s cubic-bezier(.2,1,.3,1)}
-body[data-ghn=half] .ghn{height:50svh;border-radius:22px 22px 0 0}
-body[data-ghn=full] .ghn{top:0;height:auto}
-body.ghd[data-ghn=half]{padding-bottom:50svh}
+.ghn{position:fixed;left:0;right:0;bottom:0;top:0;z-index:45;display:flex;flex-direction:column;background:#1a1830;box-shadow:0 -14px 40px rgba(0,0,0,.5);animation:ghup .32s cubic-bezier(.2,1,.3,1)}
+body[data-ghn=bottom] .ghn{top:auto;height:50svh;border-radius:22px 22px 0 0}
+body[data-ghn=top] .ghn{bottom:auto;height:50svh;border-radius:0 0 22px 22px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+body[data-ghn=left] .ghn{right:auto;width:50vw;border-radius:0 22px 22px 0;box-shadow:14px 0 40px rgba(0,0,0,.5)}
+body[data-ghn=right] .ghn{left:auto;width:50vw;border-radius:22px 0 0 22px;box-shadow:-14px 0 40px rgba(0,0,0,.5)}
+body.ghd[data-ghn=bottom]{padding-bottom:50svh}body.ghd[data-ghn=top]{padding-top:50svh}
+body.ghd[data-ghn=left]{padding-left:50vw}body.ghd[data-ghn=right]{padding-right:50vw}
+body.ghd[data-ghn=top] #exit{display:none}
+body[data-ghn=left] .ghn-bar,body[data-ghn=right] .ghn-bar{flex-direction:column;align-items:stretch;padding:max(8px,env(safe-area-inset-top)) 8px 8px}
+body[data-ghn=left] .ghn-btns,body[data-ghn=right] .ghn-btns{flex-wrap:wrap;justify-content:center}
+body[data-ghn=left] .ghn-paper,body[data-ghn=right] .ghn-paper{margin:0 6px;padding:22px 10px 40px 34px}
+body[data-ghn=left] .ghn-h svg,body[data-ghn=right] .ghn-h svg{width:24px;height:24px;margin-left:-30px}
+body[data-ghn=left] .ghn-paper h3,body[data-ghn=right] .ghn-paper h3{font-size:21px}
 body.ghd[data-ghn=full]{overflow:hidden}
 @keyframes ghup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
 .ghn-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 18px;color:#eee9ff;padding-top:max(8px,env(safe-area-inset-top))}
-body[data-ghn=half] .ghn-bar{padding-top:8px}
+body[data-ghn=bottom] .ghn-bar{padding-top:8px}
 .ghn-bar>b{font-family:"Special Elite","Courier New",monospace;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:#7dffc4}
-.ghn-btns{display:flex;gap:6px}.ghn-btns button{min-width:0;min-height:40px;padding:0 12px;border-radius:999px;background:#2a2648;color:#eee9ff;font-size:14px}
-body[data-ghn=half] .ghn-btns [data-n=half],body[data-ghn=full] .ghn-btns [data-n=full]{background:#7dffc4;color:#0c0b16}
+.ghn-btns{display:flex;gap:4px}.ghn-btns button{min-width:0;min-height:40px;width:40px;padding:0;border-radius:12px;background:#2a2648;color:#eee9ff;font-size:15px;display:grid;place-items:center}
+.ghn-btns svg{width:16px;height:22px}
+body[data-ghn=bottom] [data-n=bottom],body[data-ghn=top] [data-n=top],body[data-ghn=left] [data-n=left],body[data-ghn=right] [data-n=right],body[data-ghn=full] [data-n=full]{background:#7dffc4;color:#0c0b16}
+.ghn-evb{all:unset;cursor:pointer;display:inline;color:inherit;font:inherit}.ghn-evb i{font-style:normal;font-family:"Figtree",sans-serif;font-size:13px;font-weight:700;color:#9b1c1c;border:1.5px solid #9b1c1c;border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap;vertical-align:2px}
+.ghn-evb:focus-visible{outline:2px solid #9b1c1c;outline-offset:2px}
+.ghv{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,6,18,.7);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:mmfade .2s ease-out}
+.ghv-box{background:#1a1830;color:#eee9ff;border:1px solid rgba(125,255,196,.45);border-radius:22px;padding:20px 16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;box-shadow:0 0 50px rgba(125,255,196,.15)}
+.ghv-box button{width:100%}
+@media (prefers-reduced-motion:reduce){.ghv{animation:none}}
 .ghn-paper{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;position:relative;margin:0 10px;padding:26px 18px 40px 44px;border-radius:6px 6px 0 0;color:#23305e;
   background:linear-gradient(90deg,transparent 30px,rgba(196,58,58,.45) 30px 32px,transparent 32px),repeating-linear-gradient(0deg,transparent 0 31px,rgba(35,48,94,.16) 31px 32px),radial-gradient(120% 80% at 80% 0,#fbf5e6,#efe3c8);
   background-attachment:local;box-shadow:inset 0 0 60px rgba(120,90,40,.18)}
@@ -398,6 +414,11 @@ body[data-ghn=half] .ghn-btns [data-n=half],body[data-ghn=full] .ghn-btns [data-
 .ghn-gen textarea{min-height:160px}
 .ghn-ev{margin:4px 0 0;padding-left:20px;font:600 21px/32px "Caveat",cursive;color:#23305e}.ghn-ev b{font-weight:700}.ghn-none{list-style:none;margin-left:-20px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.ghn{animation:none}}
+.gh-word{flex-wrap:wrap}
+body.ghd[data-ghn=left] .gh-word span,body.ghd[data-ghn=right] .gh-word span{width:34px;height:44px;font-size:24px}
+body.ghd[data-ghn=left] .gh-emo span,body.ghd[data-ghn=right] .gh-emo span{width:44px;height:44px;font-size:28px}
+body.ghd[data-ghn=left] .top,body.ghd[data-ghn=right] .top{flex-wrap:wrap}
+body[data-ghn=left] .ghn-h b,body[data-ghn=right] .ghn-h b{font-size:14px;letter-spacing:.08em;padding:1px 6px}
 .gcode{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 12px;border-radius:24px;background:var(--card);text-align:center}
 .gcode span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .gcode b{font-family:var(--disp),Gabarito,sans-serif;font-size:clamp(56px,19vw,92px);line-height:1;letter-spacing:.16em;padding-left:.16em;color:var(--acc)}
@@ -858,6 +879,47 @@ XG.rather={label:()=>'Start Would You Rather',
   start:()=>{WR={n:0};wrRound()}};
 
 /* ---------- Spy Grid (team word grid) ---------- */
+/* ---------- shared game codes: 4 letters, same code in the link (#c-CODE[-x]) and the text ---------- */
+const GC={h:{},AB:'ABCDEFGHJKLMNPQRSTUVWXYZ',
+  topic:c=>'pgc-q7x2-'+c,
+  url:(c,x)=>JOIN_BASE+'#c-'+c+(x!=null&&x!==''?'-'+x:''),
+  register(id,fn){GC.h[id]=fn},
+  newCode(){const b=crypto.getRandomValues(new Uint8Array(4));return Array.from(b,x=>GC.AB[x%GC.AB.length]).join('')},
+  clean:s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4),
+  async key(c){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pg-gc|'+c));return crypto.subtle.importKey('raw',d,'AES-GCM',false,['encrypt','decrypt'])},
+  b64:u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},
+  unb64:s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0)),
+  /* host: store a game's join data under a code. Same code again = update. Resolves {code,url,ok} */
+  async make(id,payload,code){code=GC.clean(code)||GC.newCode();const url=GC.url(code);
+    try{if(!crypto.subtle)throw 0;const iv=crypto.getRandomValues(new Uint8Array(12)),k=await GC.key(code);
+      const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({g:id,p:payload}))));
+      const body=GC.b64(iv)+'.'+GC.b64(ct),N=Math.ceil(body.length/3000),nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      let ok=true;for(let i=0;i<N;i++){const r=await fetch(LIVE+GC.topic(code),{method:'POST',body:nonce+'|'+i+'|'+N+'|'+body.slice(i*3000,(i+1)*3000)}).catch(()=>null);if(!r||!r.ok)ok=false}
+      const mine=store.get('ptp.codes',{});mine[code]={g:id,at:Date.now()};store.set('ptp.codes',Object.fromEntries(Object.entries(mine).slice(-20)));
+      return {code,url,ok}}catch(e){return {code,url,ok:false}}},
+  /* joiner: fetch the latest complete data for a code. Resolves {g,p} or null */
+  async get(code){code=GC.clean(code);if(code.length!==4||!crypto.subtle)return null;
+    try{const r=await fetch(LIVE+GC.topic(code)+'/json?poll=1&since=all');if(!r.ok)return null;const sets={},order=[];
+      for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message'||!m.message)continue;
+        const [n,i,N,...rest]=m.message.split('|');if(!sets[n]){sets[n]={N:+N,c:{}};order.push(n)}sets[n].c[+i]=rest.join('|')}
+      const k=await GC.key(code);
+      for(const n of order.reverse()){const s=sets[n];if(Object.keys(s.c).length!==s.N)continue;
+        try{const [iv,ct]=Array.from({length:s.N},(_,i)=>s.c[i]).join('').split('.');
+          return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:GC.unb64(iv)},k,GC.unb64(ct))))}catch(e){}}
+    }catch(e){}return null},
+  badge:c=>`<div class="gcode" aria-label="Game code ${c}"><span>Game code</span><b>${c}</b><small>Friends can tap Join with code in Party Games and type it</small></div>`,
+  async join(code,x){code=GC.clean(code);menu=true;
+    show(`<div class="full"><p class="mute">Joining</p><div class="gcode"><b>${esc(code)}</b></div><p class="note">Finding the game…</p></div>`,'home');
+    let d=null;for(let a=0;a<3&&!d;a++){d=await GC.get(code);if(!d&&a<2)await new Promise(r=>setTimeout(r,1500))}
+    if(d&&GC.h[d.g]){try{store.set('ptp.lastjoin',code);GC.h[d.g](d.p,x,code);return true}catch(e){}}
+    GC.ask(code,d?'That game needs a newer version of the app. Pull down to refresh, then try again.':`No game found for ${code}. Check the letters with the host. Codes last about 12 hours.`);return false},
+  ask(pre,err){menu=true;
+    show(`<div class="top"><button class="back" data-a="home">‹ All games</button></div><h1 class="jh">Join a game</h1><p class="mute">Type the 4-letter code from the host's screen or text.</p>
+      <form id="jcf" onsubmit="return false"><input id="jc" class="jcode" value="${esc(GC.clean(pre))}" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text" aria-label="Game code" placeholder="ABCD">
+      ${err?`<p class="note jerr">${esc(err)}</p>`:''}<button data-a="jgo" style="min-height:60px;font-size:19px">Join</button></form>`,'home');
+    const i=$('#jc');i.addEventListener('input',()=>{const v=GC.clean(i.value);if(i.value!==v)i.value=v});setTimeout(()=>i.focus(),50);
+    acts={home:()=>home(),jgo:()=>{const v=GC.clean(i.value);if(v.length!==4){i.focus();return}try{history.replaceState(null,'',location.pathname+location.search+'#c-'+v)}catch(e){}GC.join(v)}}}
+};
 const SGC=['Red','Blue'];
 let SG=null;
 function sgNew(){
@@ -885,8 +947,10 @@ function sgIntro(){
    <div class="score">${[0,1].map(i=>`<div class="t${i}"><b>${SGC[i]}</b>${SG.sm[i]?`Spymaster: ${esc(SG.sm[i])}`:'Pick a spymaster'}<small>${ensureTeams()[i].m.map(esc).join(', ')||'Anyone'}</small></div>`).join('')}</div>
    <div class="card"><p class="lab">Send everyone the link</p><p>AirDrop or text it to the group. Each person opens it and taps their role: Red spymaster, Blue spymaster, Red team or Blue team. Spymasters see the key, teams see the board, and reveals update on every phone.</p><button data-a="share">${navigator.share?'Share the link':'Copy the link'}</button><div id="lm"></div><p class="note">No second phone? During play, a spymaster can press and hold 🔑 on this phone while everyone else looks away.</p></div>
    <button class="go" data-a="go">Start guessing</button>`,id);
-  const url=sgUrl(),copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="note">✓ Key link copied.</p>'},fb)}catch(e){fb()}},fb=()=>{$('#lm').innerHTML=`<textarea class="copybox" readonly>${esc(url)}</textarea>`};
-  acts={...navActs,go:sgBoard,share:()=>{if(navigator.share)navigator.share({title:'Spy Grid',text:'Spy Grid: open this and pick your role.',url}).catch(()=>{});else copy()}};
+  let url=SG.cok?GC.url(SG.code):sgUrl();const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="note">✓ Key link copied.</p>'},fb)}catch(e){fb()}},fb=()=>{$('#lm').innerHTML=`<textarea class="copybox" readonly>${esc(url)}</textarea>`};
+  $('#lm').insertAdjacentHTML('beforebegin','<div id="gcwrap">'+(SG.cok?GC.badge(SG.code):'')+'</div>');
+  if(!SG.code){const s=SG;s.code=GC.newCode();GC.make('spygrid',{w:s.w,k:s.k,t:s.t,f:s.f},s.code).then(r=>{if(r.ok&&SG===s){s.cok=1;url=r.url;const c=$('#gcwrap');if(c)c.innerHTML=GC.badge(r.code)}})}
+  acts={...navActs,go:sgBoard,share:()=>{if(navigator.share)navigator.share({title:'Spy Grid',text:`Spy Grid: open this and pick your role.${SG.cok?` Or join with code ${SG.code} in the app.`:''}`,url}).catch(()=>{});else copy()}};
 }
 function sgBoard(){
   const id='spygrid',s=SG,cur=s.turn,selW=s.sel>=0?s.w[s.sel]:'';if(s.over)return sgEnd(s.over.w,s.over.why);
@@ -911,6 +975,9 @@ function sgKey(){
 function openKey(){
   const m=location.hash.match(/^#k-([0-9a-f]+)$/);if(!m)return false;
   let K;try{K=JSON.parse(dec(m[1]))}catch(e){return false}
+  return keyView(K)}
+GC.register('spygrid',K=>{if(!keyView(K))throw 0});
+function keyView(K){
   if(!K||!Array.isArray(K.w)||typeof K.k!=='string')return false;
   const f=K.f!=null?K.f:+([...K.k].filter(x=>x==='0').length===9?0:1);
   SG={w:K.w,k:K.k,r:Array(25).fill(false),turn:f,f,sel:-1,sm:['',''],t:K.t||'',seen:{},role:'',over:null};sgListen();
@@ -1004,9 +1071,10 @@ function tmStart(){
 }
 const tmUrl=g=>JOIN_BASE+'#d-'+enc(JSON.stringify(g));
 function tmHost(g){
-  const id='telephone',url=tmUrl(g);
+  const id='telephone';let url=g.cok?GC.url(g.code):tmUrl(g);
   show(`<p class="mute">Draw Telephone · everyone's phone</p><h1>Send the link</h1>
     <p>Everyone opens it on their own phone and taps their name. ${g.p.length} drawings go around at once, ${g.r} rounds each.</p>
+    <div id="gcwrap">${g.cok?GC.badge(g.code):''}</div>
     <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button><div id="lm"></div>
     <p class="note" id="live">Checking the live connection…</p>
     <button data-a="me" style="min-height:60px">Open my own page</button>
@@ -1014,7 +1082,8 @@ function tmHost(g){
   try{fetch(LIVE+g.t,{method:'POST',body:JSON.stringify({k:'hi'})}).then(r=>{const e=$('#live');if(e)e.textContent=r.ok?'● Live connection works.':'The live connection failed. Open the app from the website and try again.'},()=>{const e=$('#live');if(e)e.textContent='This needs the website version of the app (Claude\'s viewer blocks the live connection). Open it from the website and start again.'})}catch(e){}
   const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`;$('#lm textarea').select()};
   const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="card">✓ Link copied. Paste it in your group chat.</p>'},fb)}catch(e){fb()}};
-  acts={quit:()=>gamePage(id),share:()=>{if(navigator.share)navigator.share({title:'Party Games',text:'Draw Telephone: tap your name to play.',url}).catch(()=>{});else copy()},
+  if(!g.code){g.code=GC.newCode();store.set('ptp.tmhost',g);const {cok,code,...data}=g;GC.make('telephone',data,g.code).then(r=>{if(r.ok){g.cok=1;store.set('ptp.tmhost',g);url=r.url;const c=$('#gcwrap');if(c)c.innerHTML=GC.badge(r.code)}})}
+  acts={quit:()=>gamePage(id),share:()=>{if(navigator.share)navigator.share({title:'Party Games',text:`Draw Telephone: tap your name to play.${g.cok?` Or join with code ${g.code} in the app.`:''}`,url}).catch(()=>{});else copy()},
     me:()=>tmView(g,()=>tmHost(g)),new:tmStart};
 }
 function tmView(g,back){
@@ -1075,6 +1144,7 @@ function tmView(g,back){
   }
   render();
 }
+GC.register('telephone',g=>{if(!g||!g.t||!Array.isArray(g.p))throw 0;tmView(g)});
 function openDraw(){const m=location.hash.match(/^#d-([0-9a-f]+)$/);if(!m)return false;let g;try{g=JSON.parse(dec(m[1]))}catch(e){return false}
   if(!g||!g.t||!Array.isArray(g.p))return false;tmView(g);return true}
 XG.telephone={label:()=>cfg.telephone.where==='pass'?'Start a chain':'Make the link',
@@ -1329,7 +1399,11 @@ async function suPull(){const i=store.get('ptp.signup',null);if(!i||!crypto.subt
         const nm=String(d.n||'').trim().slice(0,24),ph=String(d.p||'').replace(/[^\d+]/g,'').slice(0,16);if(!nm)continue;
         const ex=players.find(x=>x.name.toLowerCase()===nm.toLowerCase());if(ex){if(ph)ex.phone=ph}else{players.push({name:nm,phone:ph,in:true});n++}}catch(e){}}
     store.set('ptp.signup.seen',seen.slice(-500));if(n)savePlayers()}catch(e){}return n}
-function openSignup(){const m=location.hash.match(/^#s-([0-9a-f]{52})$/);if(!m)return false;const t='ptp-'+m[1].slice(0,20),k=m[1].slice(20);
+GC.register('signup',d=>{if(!d||!/^[0-9a-f]{52}$/.test(d.s))throw 0;suView('ptp-'+d.s.slice(0,20),d.s.slice(20))});
+function openSignup(){const m=location.hash.match(/^#s-([0-9a-f]{52})$/);if(!m)return false;return suView('ptp-'+m[1].slice(0,20),m[1].slice(20))}
+const suCode=()=>{const sc=store.get('ptp.signup.code',null);return sc&&Date.now()-sc.at<10*3600e3?sc:null};
+async function suWarm(){if(suCode()||suWarm.busy)return;suWarm.busy=1;const i=suInfo(),r=await GC.make('signup',{s:i.t.slice(4)+i.k});suWarm.busy=0;if(r.ok){store.set('ptp.signup.code',{c:r.code,at:Date.now()});const m=$('#sumsg');if(m&&!m.innerHTML)m.innerHTML=GC.badge(r.code)}}
+function suView(t,k){
   menu=true;show(`<p class="mute">Party Games</p><h1>Add yourself</h1><p>Your friend is setting up games. Add your name, plus your number if you want your secret roles texted to you.</p>
     <form id="sf"><input id="snm" placeholder="Your name" maxlength="24" autocomplete="name" aria-label="Your name"><input id="sph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="tel" aria-label="Phone number"><button type="submit" style="flex:1 1 100%">Add me</button></form><p class="note" id="smsg"></p>`,'home');
   $('#sf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#snm').value.trim();if(!n){$('#smsg').textContent='Add your name first.';return}
@@ -1368,8 +1442,10 @@ function editPlayers(back_to){
   acts={nav:v=>go(v),
     del:v=>{players.splice(+v,1);if(!players.length)store.set('ptp.players.bak',[]);savePlayers();editPlayers(back_to)},
     gdel:v=>{groups.splice(+v,1);saveGroups();editPlayers(back_to)},
-    sushare:()=>{const url=suLink(),ok=()=>{$('#sumsg').innerHTML='<p class="note">✓ Link copied. Paste it in your group chat.</p>'},fb=()=>{$('#sumsg').innerHTML=`<textarea class="copybox" readonly>${esc(url)}</textarea>`;$('#sumsg textarea').select()};
-      if(navigator.share)navigator.share({title:'Party Games',text:'Add yourself to my Party Games players:',url}).catch(()=>{});else try{navigator.clipboard.writeText(url).then(ok,fb)}catch(e){fb()}},
+    sushare:()=>{let url=suLink(),sc=suCode();
+      if(sc){url=GC.url(sc.c);$('#sumsg').innerHTML=GC.badge(sc.c)}
+      const ok=()=>{$('#sumsg').insertAdjacentHTML('beforeend','<p class="note">✓ Link copied. Paste it in your group chat.</p>')},fb=()=>{$('#sumsg').insertAdjacentHTML('beforeend',`<textarea class="copybox" readonly>${esc(url)}</textarea>`);$('#sumsg textarea').select()};
+      if(navigator.share)navigator.share({title:'Party Games',text:`Add yourself to my Party Games players${sc?` (or type code ${sc.c} under Join with code)`:''}:`,url}).catch(()=>{});else try{navigator.clipboard.writeText(url).then(ok,fb)}catch(e){fb()}},
     bkcopy:()=>{const code='PG1-'+enc(JSON.stringify({p:players,g:groups,c:cfg.custom||[]}));const ok=()=>{$('#bkmsg').innerHTML='<p class="note">✓ Copied. Paste it into the other copy of the app, or save it in your Notes.</p>'};
       const fb=()=>{$('#bkmsg').innerHTML=`<textarea class="copybox" readonly>${esc(code)}</textarea><p class="note">Press and hold to copy.</p>`;$('#bkmsg textarea').select()};
       try{navigator.clipboard.writeText(code).then(ok,fb)}catch(e){fb()}},
@@ -1385,6 +1461,7 @@ function editPlayers(back_to){
       savePlayers();editPlayers(back_to);const m=$('#impmsg');$('#imp').open=true;m.textContent=`Added or updated ${n} player${n>1?'s':''}.`},
     edit:v=>{const p=players[+v];$('#nm').value=p.name;$('#ph').value=p.phone||'';players.splice(+v,1);savePlayers();$('#nm').focus()}};
   $('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value.trim(),m=playing().map(p=>p.name);if(!n||!m.length)return;const ex=groups.find(g=>g.name.toLowerCase()===n.toLowerCase());if(ex)ex.m=m;else groups.push({name:n,m});saveGroups();editPlayers(back_to)});
+  {const d=$('#su');if(d)d.addEventListener('toggle',()=>{if(d.open)suWarm()})}
   $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim(),ph=$('#ph').value.trim();if(!n){$('#nm').focus();return}const dg=ph.replace(/\D/g,'');if(ph&&(dg.length<7||dg.length>15)){const f=$('#ph');f.style.borderColor='#ff5d6c';f.value='';f.placeholder='Check the number';f.focus();return}const ex=players.find(p=>p.name.toLowerCase()===n.toLowerCase());if(ex)ex.phone=ph||ex.phone;else players.push({name:n,phone:ph,in:true});savePlayers();editPlayers(back_to);$('#nm').focus()});
 }
 
@@ -1557,47 +1634,6 @@ function dealX(id,ps,c){
 }
 const joinUrl=()=>JOIN_BASE+'#j-'+enc(JSON.stringify({g:LK.g,p:LK.p,h:LK.h?1:0,r:LK.r,t:LK.t}));
 const LIVE='https://ntfy.sh/';
-/* ---------- shared game codes: 4 letters, same code in the link (#c-CODE[-x]) and the text ---------- */
-const GC={h:{},AB:'ABCDEFGHJKLMNPQRSTUVWXYZ',
-  topic:c=>'pgc-q7x2-'+c,
-  url:(c,x)=>JOIN_BASE+'#c-'+c+(x!=null&&x!==''?'-'+x:''),
-  register(id,fn){GC.h[id]=fn},
-  newCode(){const b=crypto.getRandomValues(new Uint8Array(4));return Array.from(b,x=>GC.AB[x%GC.AB.length]).join('')},
-  clean:s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4),
-  async key(c){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pg-gc|'+c));return crypto.subtle.importKey('raw',d,'AES-GCM',false,['encrypt','decrypt'])},
-  b64:u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},
-  unb64:s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0)),
-  /* host: store a game's join data under a code. Same code again = update. Resolves {code,url,ok} */
-  async make(id,payload,code){code=GC.clean(code)||GC.newCode();const url=GC.url(code);
-    try{if(!crypto.subtle)throw 0;const iv=crypto.getRandomValues(new Uint8Array(12)),k=await GC.key(code);
-      const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({g:id,p:payload}))));
-      const body=GC.b64(iv)+'.'+GC.b64(ct),N=Math.ceil(body.length/3000),nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      let ok=true;for(let i=0;i<N;i++){const r=await fetch(LIVE+GC.topic(code),{method:'POST',body:nonce+'|'+i+'|'+N+'|'+body.slice(i*3000,(i+1)*3000)}).catch(()=>null);if(!r||!r.ok)ok=false}
-      const mine=store.get('ptp.codes',{});mine[code]={g:id,at:Date.now()};store.set('ptp.codes',Object.fromEntries(Object.entries(mine).slice(-20)));
-      return {code,url,ok}}catch(e){return {code,url,ok:false}}},
-  /* joiner: fetch the latest complete data for a code. Resolves {g,p} or null */
-  async get(code){code=GC.clean(code);if(code.length!==4||!crypto.subtle)return null;
-    try{const r=await fetch(LIVE+GC.topic(code)+'/json?poll=1&since=all');if(!r.ok)return null;const sets={},order=[];
-      for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message'||!m.message)continue;
-        const [n,i,N,...rest]=m.message.split('|');if(!sets[n]){sets[n]={N:+N,c:{}};order.push(n)}sets[n].c[+i]=rest.join('|')}
-      const k=await GC.key(code);
-      for(const n of order.reverse()){const s=sets[n];if(Object.keys(s.c).length!==s.N)continue;
-        try{const [iv,ct]=Array.from({length:s.N},(_,i)=>s.c[i]).join('').split('.');
-          return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:GC.unb64(iv)},k,GC.unb64(ct))))}catch(e){}}
-    }catch(e){}return null},
-  badge:c=>`<div class="gcode" aria-label="Game code ${c}"><span>Game code</span><b>${c}</b><small>Friends can tap Join with code in Party Games and type it</small></div>`,
-  async join(code,x){code=GC.clean(code);menu=true;
-    show(`<div class="full"><p class="mute">Joining</p><div class="gcode"><b>${esc(code)}</b></div><p class="note">Finding the game…</p></div>`,'home');
-    let d=null;for(let a=0;a<3&&!d;a++){d=await GC.get(code);if(!d&&a<2)await new Promise(r=>setTimeout(r,1500))}
-    if(d&&GC.h[d.g]){try{store.set('ptp.lastjoin',code);GC.h[d.g](d.p,x,code);return true}catch(e){}}
-    GC.ask(code,d?'That game needs a newer version of the app. Pull down to refresh, then try again.':`No game found for ${code}. Check the letters with the host. Codes last about 12 hours.`);return false},
-  ask(pre,err){menu=true;
-    show(`<div class="top"><button class="back" data-a="home">‹ All games</button></div><h1 class="jh">Join a game</h1><p class="mute">Type the 4-letter code from the host's screen or text.</p>
-      <form id="jcf" onsubmit="return false"><input id="jc" class="jcode" value="${esc(GC.clean(pre))}" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" inputmode="text" aria-label="Game code" placeholder="ABCD">
-      ${err?`<p class="note jerr">${esc(err)}</p>`:''}<button data-a="jgo" style="min-height:60px;font-size:19px">Join</button></form>`,'home');
-    const i=$('#jc');i.addEventListener('input',()=>{const v=GC.clean(i.value);if(i.value!==v)i.value=v});setTimeout(()=>i.focus(),50);
-    acts={home:()=>home(),jgo:()=>{const v=GC.clean(i.value);if(v.length!==4){i.focus();return}try{history.replaceState(null,'',location.pathname+location.search+'#c-'+v)}catch(e){}GC.join(v)}}}
-};
 function openCode(){const m=location.hash.match(/^#c-([A-Za-z]{4})(?:-([\w.~]+))?$/);if(!m)return false;GC.join(m[1],m[2]);return true}
 function liveSend(){if(!LK||!LK.t)return Promise.resolve(false);try{return fetch(LIVE+LK.t,{method:'POST',body:String(LK.n)}).then(r=>r.ok,()=>false)}catch(e){return Promise.resolve(false)}}
 let liveES=null;
@@ -2323,14 +2359,19 @@ function mmPlay(){
   MM={s:c.story,a:mmAssign(S,ps),act:1,step:'cast',mode:c.mode};mmSave();
   const go=()=>mmHost('cast');
   if(c.mode==='pass')return reveal(MM.a.map(([p,cid])=>({name:p,html:mmBook(S,mmC(S,cid),1)})),go,id);
-  if(c.mode==='link')return mmShare(go);
-  sendRoles(MM.a.map(([p,cid])=>{const ch=mmC(S,cid),u=mmUrl({s:MM.s,a:MM.a,me:p});
-    return {player:p,role:cid,text:`You're playing ${ch.name}. Open your private booklet: ${u}`,msg:`Murder Mystery (Party Games): you're playing ${ch.name}. Open your private character booklet and don't show anyone: ${u}`}}),id,go);
+  show(`<div class="full"><span class="stamp">Case file</span><p class="mute">Making your game code…</p></div>`,id);
+  GC.make('mystery',{s:MM.s,a:MM.a}).then(r=>{MM.code=r.ok?r.code:null;mmSave();
+    if(c.mode==='link')return mmShare(go);
+    const C=MM.code,hint=C?` Or open Party Games, tap Join with code and type ${C}.`:'';
+    sendRoles(MM.a.map(([p,cid],i)=>{const ch=mmC(S,cid),u=C?GC.url(C,i):mmUrl({s:MM.s,a:MM.a,me:p});
+      return {player:p,role:cid,text:`You're playing ${ch.name}. Open your private booklet: ${u}`,msg:`Murder Mystery (Party Games): you're playing ${ch.name}. Open your private character booklet and don't show anyone: ${u}${hint}`}}),id,go);
+  });
 }
 function mmShare(after){
-  const url=mmUrl({s:MM.s,a:MM.a});
-  show(`<p class="mute">Murder Mystery · shared link</p><h1>Send the case file</h1>
-    <p>Send this one link to everyone: AirDrop it, text it or drop it in the group chat. Each person taps their name to open their own character booklet. New acts unlock in the booklet when the narrator says so.</p>
+  const C=MM.code,url=C?GC.url(C):mmUrl({s:MM.s,a:MM.a});
+  show(`<p class="mute">Murder Mystery · shared link</p><h1>Send the case file</h1>${C?GC.badge(C):''}
+    <p>${C?`Friends can type <b>${C}</b> under Join with code on the home screen, or open the link.`:'Send this one link to everyone: AirDrop it, text it or drop it in the group chat.'} Each person taps their name to open their own character booklet. New acts unlock in the booklet when the narrator says so.</p>
+    ${C?'':'<p class="note">Couldn\'t make a game code (no connection), so everyone gets a long link instead.</p>'}
     <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>
     ${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
     <button class="ghost" data-a="mine">Open my own booklet</button>
@@ -2339,7 +2380,7 @@ function mmShare(after){
   const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`;const t=$('#lm textarea');t.focus();t.select()};
   const copy=()=>{try{navigator.clipboard.writeText(url).then(copied,fb)}catch(e){fb()}};
   acts={copy,next:after,
-    share:()=>{if(navigator.share)navigator.share({title:'Party Games',text:'Murder Mystery: tap your name to open your character booklet.',url}).catch(()=>{});else copy()},
+    share:()=>{if(navigator.share)navigator.share({title:'Party Games',text:`Murder Mystery: tap your name to open your character booklet.${C?' Game code '+C+'.':''}`,url}).catch(()=>{});else copy()},
     mine:()=>mmGuest({s:MM.s,a:MM.a},'ptp.mm.host',()=>mmShare(after))};
 }
 
@@ -2351,7 +2392,7 @@ function mmHost(step){
   const tmr=`<div class="timer" id="t">${fmt(cfg.mystery.mins*60)}</div><button class="ghost" data-a="tm">Start ${cfg.mystery.mins}:00 timer</button>`;
   const ev=n=>S.ev[n].map(e=>`<div class="ev"><p class="k">Evidence</p><b>${esc(e.t)}</b><p>${esc(e.d)}</p></div>`).join('');
   const T={
-   cast:()=>`<div class="top"><span class="stamp">Case file</span></div><h1>The cast</h1><p class="mute">Everyone knows who everyone is playing. Only the secrets are private.</p>
+   cast:()=>`<div class="top"><span class="stamp">Case file</span></div>${MM.code&&MM.mode!=='pass'?GC.badge(MM.code):''}<h1>The cast</h1><p class="mute">Everyone knows who everyone is playing. Only the secrets are private.</p>
      <ul class="plist mm-cast">${cast.map(([p,c])=>`<li><div><b>${esc(c.name)}</b><small>${esc(p)} · ${esc(c.who)}</small></div></li>`).join('')}</ul>
      <button data-a="to" data-v="pro" style="min-height:60px">Read the opening out loud</button>`,
    pro:()=>`<p class="mute">Prologue · read this out loud</p><h1>${esc(S.title)}</h1><div class="read">${S.prologue.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
@@ -2422,6 +2463,8 @@ function mmGuest(J,key,back){
         acts={y:()=>{st.open=k;save();book(k)},n:()=>book()}}}};
   list();
 }
+GC.register('mystery',(p,x,code)=>{if(!p||!MYST[p.s]||!Array.isArray(p.a))throw new Error('bad game');const J={s:p.s,a:p.a};
+  if(x!=null&&/^\d+$/.test(String(x))&&p.a[+x])J.me=p.a[+x][0];mmGuest(J,'ptp.mm.c.'+code+(J.me?'.'+x:''))});
 const mmHome=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()};
 function openMystery(){
   const m=location.hash.match(/^#m-([0-9a-f]+)$/);if(!m)return false;
@@ -2818,21 +2861,34 @@ const GHICON={
 const GHNL={who:['Who','the killer'],where:['Where','the place'],how:['How','how they died'],what:['With what','the weapon'],why:['Why','the motive']};
 function ghNotes(S,st){
   const key='ptp.ghn.'+(S.t||S.key),N=store.get(key,{});let el=$('#ghn');
-  const ev=st.log.filter(e=>e.k==='ans').map(e=>{const P=GHPOW[e.p];const v=e.p==='board'?(e.v||[]).join(''):e.p==='emoji'?(e.v||[]).join(' '):e.p==='meter'?(e.v||[]).map(([i,x])=>(GHMET[i]||[])[x<50?0:1]+' '+(x<50?100-x:x)+'%').join(', '):e.p==='sketch'?'a drawing':'in person';return `<li><b>${P.e} ${esc(e.b?'Free clue':e.w)}:</b> ${esc(v)}</li>`}).join('');
+  const evs=st.log.filter(e=>e.k==='ans');
+  const ev=evs.map((e,n)=>{const P=GHPOW[e.p];const v=e.p==='board'?(e.v||[]).join(''):e.p==='emoji'?(e.v||[]).join(' '):e.p==='meter'?(e.v||[]).map(([i,x])=>(GHMET[i]||[])[x<50?0:1]+' '+(x<50?100-x:x)+'%').join(', '):e.p==='sketch'?'a drawing':P.n+', in person';
+    return `<li>${P.app?`<button class="ghn-evb" data-ev="${n}"><b>${P.e} ${esc(e.b?'Free clue':e.w)}:</b> ${esc(v)} <i>see it</i></button>`:`<b>${P.e} ${esc(e.b?'Free clue':e.w)}:</b> ${esc(v)}`}</li>`}).join('');
   if(!el){el=document.createElement('div');el.id='ghn';el.className='ghn';el.dataset.mode='off';document.body.appendChild(el);
     const fab=document.createElement('button');fab.id='ghfab';fab.className='ghfab';fab.innerHTML='<span aria-hidden="true">✎</span> Notes';document.body.appendChild(fab);
-    fab.addEventListener('click',()=>{el.dataset.mode=store.get('ptp.ghn.mode','half');ghNotesMode()});
-    el.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const m=b.dataset.n;if(m!=='off')store.set('ptp.ghn.mode',m);el.dataset.mode=m;ghNotesMode()});
+    fab.addEventListener('click',()=>{el.dataset.mode=ghDock();ghNotesMode()});
+    el.addEventListener('click',e=>{const v=e.target.closest('[data-ev]');if(v){const x=(el._ev||[])[+v.dataset.ev];if(x)ghView(x);return}
+      const b=e.target.closest('[data-n]');if(!b)return;const m=b.dataset.n;if(m!=='off')store.set('ptp.ghn.mode',m);el.dataset.mode=m;ghNotesMode()});
     el.addEventListener('input',e=>{const t=e.target.closest('[data-f]');if(!t)return;const N2=store.get(el.dataset.key,{});N2[t.dataset.f]=t.value;store.set(el.dataset.key,N2)});
   }
   if(el.dataset.key!==key){el.dataset.key=key;
-    el.innerHTML=`<div class="ghn-bar"><b>Case notes</b><div class="ghn-btns"><button data-n="half">Half screen</button><button data-n="full">Full</button><button data-n="off" aria-label="Close notes">✕</button></div></div>
+    el.innerHTML=`<div class="ghn-bar"><b>Case notes</b><div class="ghn-btns">${[['bottom','Dock to the bottom half','M3 13h12v8H3z'],['top','Dock to the top half','M3 3h12v8H3z'],['left','Dock to the left half','M3 3h6v18H3z'],['right','Dock to the right half','M9 3h6v18H9z'],['full','Full screen','M3 3h12v18H3z']].map(([m,l,d])=>`<button data-n="${m}" aria-label="${l}" title="${l}"><svg viewBox="0 0 18 24" aria-hidden="true"><rect x="2" y="2" width="14" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="${d}" fill="currentColor" opacity=".85"/></svg></button>`).join('')}<button data-n="off" aria-label="Close notes">✕</button></div></div>
     <div class="ghn-paper"><div class="ghn-tape" aria-hidden="true"></div><header><p class="ghn-file">Case file · Dead Giveaway</p><h3>The death of <u>${esc(S.gh)}</u></h3><p class="ghn-det">Detective on the case: ${esc(S.me)}</p></header>
     ${GHKEYS.map(([k,l])=>`<section class="ghn-sec"><div class="ghn-h">${GHICON[k]}<b>${GHNL[k][0]}</b><small>${GHNL[k][1]}</small></div><textarea data-f="${k}" rows="2" aria-label="${l} notes">${esc(N[k]||'')}</textarea></section>`).join('')}
     <section class="ghn-sec ghn-gen"><div class="ghn-h"><b>Everything else</b><small>hunches, theories</small></div><textarea data-f="gen" rows="5" aria-label="General notes">${esc(N.gen||'')}</textarea></section>
     <section class="ghn-sec"><div class="ghn-h"><b>Evidence log</b><small>fills in by itself</small></div><ol class="ghn-ev" id="ghnev"></ol></section></div>`}
-  const evl=$('#ghnev');if(evl)evl.innerHTML=ev||'<li class="ghn-none">No clues yet.</li>';
+  el._ev=evs;const evl=$('#ghnev');if(evl)evl.innerHTML=ev||'<li class="ghn-none">No clues yet.</li>';
   ghNotesMode();
+}
+const ghDock=()=>{const m=store.get('ptp.ghn.mode','bottom');return m==='half'?'bottom':m};
+/* look at an old clue again (drawing, letters, emoji, dials) */
+function ghView(e){
+  const old=document.querySelector('.ghv');if(old)old.remove();
+  const d=document.createElement('div');d.className='ghv';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Clue');
+  const P=GHPOW[e.p];
+  d.innerHTML=`<div class="ghv-box"><p class="k gh-k">${esc(e.b?'Free clue':e.w+' asked')} · ${P.e} ${P.n}</p>${ghAnsHTML(e)}<button data-x="1">Close</button></div>`;
+  d.addEventListener('click',x=>{if(x.target===d||x.target.closest('[data-x]'))d.remove()});
+  document.body.appendChild(d);paintVecs();const c=d.querySelector('[data-x]');c&&c.focus();
 }
 function ghNotesMode(){const el=$('#ghn');if(!el)return;document.body.dataset.ghn=el.dataset.mode}
 
