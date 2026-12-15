@@ -1,1 +1,656 @@
-<!DOCTYPE html><title>Pass the Phone</title><p>Loading…
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pass the Phone</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Pass the Phone is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Forehead guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e0c12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bowlby+One&family=Playfair+Display:wght@900&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0c12;--card:#1c1923;--ink:#f6f1e9;--mute:#b5adbd;--acc:#ffd23f;--on:#15121a;--disp:"Bowlby One";--deco:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100svh;background:var(--deco),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;transition:background-color .3s}
+#app{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 28px) calc(env(safe-area-inset-left) + 16px);display:flex;flex-direction:column;gap:16px;min-height:100svh}
+h1,h2,.disp{font-family:var(--disp),Impact,"Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0}
+:root[data-g=mafia] h1,:root[data-g=mafia] h2,:root[data-g=mafia] .disp{font-weight:900}
+h1{font-size:clamp(36px,11vw,54px)}
+h2{font-size:clamp(26px,7.5vw,38px)}
+p{margin:0}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;gap:8px;min-height:44px}
+.top .grow{flex:1}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:54px;padding:12px 18px;cursor:pointer;background:var(--acc);color:var(--on);font-size:18px;touch-action:manipulation;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ghost{background:var(--card);color:var(--ink)}
+.small{min-height:44px;font-size:15px;padding:8px 14px;border-radius:12px}
+.back{background:transparent;color:var(--ink);min-height:44px;padding:8px 12px 8px 0;font-size:16px;font-weight:500}
+button:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>button,.row>.btn{flex:1 1 130px}
+.sec{display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:700;font-size:15px;color:var(--mute)}
+.card{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* home */
+.brand{display:flex;flex-direction:column;gap:6px;padding:8px 2px 4px}
+.brand h1{font-size:clamp(40px,13vw,64px);color:var(--acc)}
+.brand p{font-size:17px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{all:unset;cursor:pointer;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:var(--tb);color:var(--ti);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tile svg{display:block;width:100%;height:auto;aspect-ratio:200/130}
+.tile div{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:var(--tf),Impact,sans-serif;font-weight:400;font-size:clamp(20px,5.8vw,27px);line-height:1.05}
+.tile.maf b{font-weight:900}
+.tile span{font-size:13px;opacity:.8;line-height:1.3}
+.who{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 12px 12px 16px}
+.who p{flex:1;font-size:15px;overflow-wrap:anywhere}
+/* game page */
+.poster{position:relative}
+.poster svg{display:block;width:100%;height:auto;aspect-ratio:200/130;max-height:40svh}
+.poster .cap{padding:14px 4px 0;display:flex;flex-direction:column;gap:6px}
+.poster svg{border-radius:26px}
+.poster .cap p{font-size:16px;color:var(--ink);opacity:.9}
+details{background:var(--card);border-radius:18px;padding:4px 16px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--acc)}
+details[open] summary::after{content:"−"}
+details ol{margin:0 0 14px;padding-left:20px;color:var(--mute)}
+details li{margin-bottom:6px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode{all:unset;cursor:pointer;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
+.mode b{font-size:17px}
+.mode span{font-size:13px;color:var(--mute);line-height:1.35}
+.mode.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card))}
+.mode:focus-visible{outline:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;min-height:44px;font-size:15px;font-weight:500}
+.chip.on{background:var(--acc);color:var(--on);font-weight:700}
+.card .chip:not(.on),.card .ghost{background:var(--bg)}
+.chip.add{background:transparent;border:2px dashed var(--mute);color:var(--mute)}
+.step{display:flex;align-items:center;gap:14px}
+.step b{font-size:28px;min-width:2ch;text-align:center}
+.step button{width:54px;padding:0;font-size:24px}
+.go{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:20px;min-height:60px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+input{font:inherit;font-size:17px;flex:1 1 140px;min-height:52px;border-radius:14px;border:2px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--bg);color:var(--ink);padding:0 14px}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.plist li{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:16px;padding:6px 6px 6px 16px}
+.plist li div{flex:1}
+.plist li b{display:block;font-size:17px;overflow-wrap:anywhere}
+.plist li small{color:var(--mute)}
+.plist li button{min-height:44px;width:44px;padding:0;background:transparent;color:var(--mute);font-size:20px}
+/* play screens */
+.full{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:12px 4px}
+.full .btn,.full button{min-width:min(280px,100%)}
+.big{font-size:clamp(40px,13vw,72px);overflow-wrap:anywhere;color:var(--acc)}
+.secret{background:var(--card);border-radius:24px;padding:26px 20px;width:100%;display:flex;flex-direction:column;gap:10px;border:2px solid var(--acc)}
+.secret .k{font-weight:700;font-size:14px;color:var(--mute)}
+.secret h2{overflow-wrap:anywhere;color:var(--acc)}
+.timer{font-family:var(--disp),Impact,sans-serif;font-size:clamp(52px,17vw,88px);line-height:1;color:var(--acc)}
+.timer.low{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.word{font-family:var(--disp),Impact,sans-serif;font-size:clamp(36px,12vw,70px);line-height:1.05;overflow-wrap:anywhere}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.score div{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+.score b{display:block;font-family:var(--disp),Impact,sans-serif;font-size:42px;line-height:1.1;color:var(--acc)}
+.score small{display:block;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.zones{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:5;background:var(--bg);color:var(--ink);transition:background-color .15s}
+.zones button{all:unset;cursor:pointer}
+.zones .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none;gap:14px}
+.zones .hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);left:0;right:0;display:flex;justify-content:space-between;padding:0 22px;font-weight:700;font-size:15px;pointer-events:none;opacity:.7}
+.zones .word{font-size:clamp(44px,13vw,110px)}
+.zones.ok{background:#14b37d}.zones.no{background:#f08a24}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pick button{background:var(--card);color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.pick button.on{background:var(--acc);color:var(--on)}
+.script{font-size:clamp(21px,5.8vw,27px);font-weight:700;line-height:1.3}
+.tag{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:700;font-size:14px}
+.send li{flex-wrap:wrap;padding:12px 14px}
+.send li>div:first-child{flex:1 1 100%}
+.plist.send li .acts{flex:1 1 100%;display:flex;gap:6px}
+.plist.send li .acts button{width:auto;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+#exit{position:fixed;z-index:20;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 12px);min-height:44px;padding:8px 16px;font-size:15px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#exit.sure{background:var(--acc);color:var(--on)}
+body.ingame #app{padding-top:calc(env(safe-area-inset-top) + 62px)}
+.send .acts{display:flex;gap:6px;width:100%}
+.send .acts>*{flex:1;min-height:46px;font-size:15px;border-radius:12px;padding:6px 8px;width:auto}
+.send li.done b::after{content:"  ✓ sent";color:var(--acc);font-size:14px}
+.copybox{width:100%;min-height:90px;font:inherit;font-size:15px;border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);border:2px solid var(--acc)}
+.note{font-size:14px;color:var(--mute)}
+.res{text-align:left;width:100%}
+@media (prefers-reduced-motion:reduce){.timer.low{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<button id="exit" hidden aria-label="Exit this game">✕ Exit</button>
+<div id="app"><p style="padding:20px">Loading games…</p></div>
+<script>
+{
+/* ================= data ================= */
+const L=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
+const CATS={
+"Food & Drinks":L("pizza,sushi,tacos,pancakes,popcorn,spaghetti,burrito,ice cream,donut,cheeseburger,cereal,waffles,nachos,cheesecake,ramen,hot dog,french fries,grilled cheese,fried chicken,birthday cake,smoothie,boba tea,avocado toast,iced coffee,energy drink,mac and cheese,chicken nuggets,s'mores,charcuterie board,pumpkin spice latte,hot Cheetos,lemonade,cotton candy,quesadilla,salad,peanut butter and jelly,wings,pho,acai bowl,protein bar"),
+"Places":L("beach,airport,hospital,library,gym,zoo,movie theater,Las Vegas,school,bowling alley,museum,farm,haunted house,wedding,cruise ship,campsite,dentist's office,mall,water park,jail,circus,ski resort,bank,nightclub,church,car wash,amusement park,desert island,Disney World,New York City,Paris,Hawaii,gas station,DMV,Costco,IKEA,laundromat,rooftop bar,festival,hot tub"),
+"Animals":L("penguin,giraffe,shark,kangaroo,octopus,elephant,owl,crocodile,panda,flamingo,raccoon,dolphin,camel,bat,squirrel,lion,peacock,sloth,horse,goldfish,gorilla,snake,turtle,bee,koala,zebra,parrot,wolf,frog,hamster,golden retriever,cat,llama,jellyfish,pigeon,capybara,chicken,cow,pig,bunny"),
+"Jobs":L("firefighter,teacher,chef,pilot,dentist,magician,lifeguard,astronaut,plumber,barber,DJ,nurse,farmer,detective,mail carrier,lawyer,clown,coach,photographer,mechanic,police officer,scientist,influencer,waiter,barista,judge,construction worker,vet,flight attendant,personal trainer,Uber driver,real estate agent,TikToker,news anchor,surgeon,tattoo artist,wedding planner,bartender,YouTuber,lifeguard"),
+"Everyday Things":L("umbrella,toothbrush,guitar,skateboard,candle,backpack,mirror,ladder,headphones,sunglasses,pillow,camera,scissors,balloon,TV remote,wallet,trampoline,microwave,bicycle,tent,phone charger,alarm clock,hammer,toilet paper,shopping cart,car keys,sock,lamp,passport,AirPods,water bottle,hair dryer,air fryer,ring light,selfie stick,fidget spinner,flip-flops,hoodie,beanie,laptop"),
+"Activities":L("karaoke,road trip,fishing,yoga,bowling,sleepover,snowball fight,job interview,first date,laundry,surfing,skydiving,baking,camping,painting,studying,moving out,grocery shopping,hide and seek,birthday party,wedding toast,haircut,dance battle,video games,gardening,hiking,jury duty,doing taxes,speed dating,brunch,thrifting,binge-watching,going to the gym,pickleball,escape room,concert,tailgating,paint and sip,bonfire,meal prep"),
+"School & College":L("homework,pop quiz,cafeteria,locker,prom,graduation,detention,finals week,dorm room,roommate,group project,all-nighter,professor,syllabus,spring break,frat party,student loans,school bus,yearbook,valedictorian,field trip,report card,hall pass,science fair,gym class,substitute teacher,cheat sheet,class clown,homecoming,textbook,office hours,freshman,college application,cap and gown,lab partner,SAT,lunch money,pep rally,recess,student ID"),
+"Movies":L("Titanic,Frozen,Shrek,Avatar,The Avengers,Harry Potter,Star Wars,Jurassic Park,The Lion King,Barbie,Oppenheimer,Toy Story,Finding Nemo,Mean Girls,Home Alone,Spider-Man,The Dark Knight,The Hunger Games,Top Gun,Fast and Furious,Black Panther,Inside Out,Despicable Me,Twilight,The Notebook,Pirates of the Caribbean,Back to the Future,Jaws,Wicked,Moana,Encanto,Coco,Up,Cars,Ratatouille,Grease,Mamma Mia,The Hangover,Pitch Perfect,Kung Fu Panda,Madagascar,Ghostbusters,The Little Mermaid,High School Musical,Elf,Rocky,Forrest Gump,The Matrix,Minecraft Movie,Deadpool"),
+"TV Shows":L("Stranger Things,The Office,Friends,Squid Game,Wednesday,Bridgerton,Euphoria,Breaking Bad,Game of Thrones,The Last of Us,Ted Lasso,Love Island,Grey's Anatomy,SpongeBob,The Bear,Outer Banks,Ginny and Georgia,Severance,Abbott Elementary,Brooklyn Nine-Nine,Modern Family,The Big Bang Theory,Avatar: The Last Airbender,Shark Tank,Survivor,The Bachelor,Money Heist,Emily in Paris,Selling Sunset,The Mandalorian,House of the Dragon,Yellowstone,Rick and Morty,Family Guy,The Simpsons,Gilmore Girls,Gossip Girl,Suits,The White Lotus,Love Is Blind,Saturday Night Live,Hannah Montana,iCarly,Glee,Vampire Diaries,One Piece,Peaky Blinders,The Summer I Turned Pretty"),
+"Famous People":L("Taylor Swift,Beyoncé,Drake,Rihanna,Kim Kardashian,Ariana Grande,Billie Eilish,Bad Bunny,Zendaya,Tom Holland,The Rock,Elon Musk,LeBron James,Cristiano Ronaldo,Lionel Messi,Oprah,Kanye West,Justin Bieber,Selena Gomez,Harry Styles,Lady Gaga,Snoop Dogg,Ryan Reynolds,Leonardo DiCaprio,MrBeast,Gordon Ramsay,Kylie Jenner,Travis Kelce,Serena Williams,Michael Jordan,Keanu Reeves,Timothée Chalamet,Sabrina Carpenter,Olivia Rodrigo,SZA,Post Malone,Ed Sheeran,Shakira,Jennifer Lopez,Barack Obama,Steph Curry,Simone Biles,Kevin Hart,Will Smith,Margot Robbie,Pedro Pascal,Dua Lipa,Chappell Roan,Mark Zuckerberg,Bruno Mars"),
+"Characters":L("SpongeBob,Mickey Mouse,Shrek,Elsa,Darth Vader,Harry Potter,Spider-Man,Batman,Mario,Pikachu,Barbie,Homer Simpson,Scooby-Doo,Buzz Lightyear,the Grinch,Santa Claus,Hulk,Iron Man,Wonder Woman,Superman,Yoda,the Minions,Olaf,Stitch,Simba,Nemo,Winnie the Pooh,Kermit the Frog,Cookie Monster,Sonic,Dora,Cinderella,Willy Wonka,Jack Sparrow,Hermione,Michael Scott,Eleven,Wednesday Addams,Patrick Star,Peppa Pig,Bluey,Luigi,Shaggy,Woody,Ken,Joker,Gollum,Rapunzel,Captain America,Puss in Boots"),
+"Pop Culture & Internet":L("TikTok,meme,rizz,situationship,ghosting,main character energy,NPC,touch grass,delulu,the ick,red flag,gatekeeping,FOMO,slay,vibe check,rent free,cringe,sus,no cap,bestie,girl dinner,doomscrolling,soft launch,glow up,plot twist,going viral,left on read,group chat,close friends story,finsta,Spotify Wrapped,Wordle,dating app,swipe right,FaceTime,DoorDash,Venmo,unboxing video,livestream,podcast,Stanley cup,Crocs,AirDrop,screenshot,selfie,emoji,hashtag,influencer,Labubu,brain rot"),
+"Brands & Apps":L("Instagram,Snapchat,Netflix,Amazon,Starbucks,McDonald's,Chick-fil-A,Taco Bell,Target,Costco,Walmart,Apple,Nike,Uber,Spotify,YouTube,Google,Tesla,IKEA,Coca-Cola,Red Bull,Chipotle,Subway,Lululemon,PlayStation,Nintendo Switch,Airbnb,LinkedIn,Pinterest,Trader Joe's,Sephora,Dunkin',Domino's,Wendy's,Disney+,ChatGPT,Minecraft,Fortnite,Mario Kart,Pokémon"),
+"Sports":L("basketball,soccer,football,baseball,tennis,golf,swimming,boxing,volleyball,hockey,skateboarding,surfing,snowboarding,gymnastics,wrestling,Super Bowl,World Cup,Olympics,March Madness,touchdown,slam dunk,home run,referee,cheerleader,mascot,tailgate,pickleball,marathon,bowling,darts,ping pong,fantasy football,halftime show,penalty kick,buzzer beater,protein shake,trophy,locker room,water boy,Hail Mary"),
+"Holidays & Parties":L("Christmas,Halloween,Thanksgiving,New Year's Eve,Fourth of July,Valentine's Day,Easter,birthday,bachelorette party,baby shower,wedding,gender reveal,Secret Santa,ugly sweater,costume party,fireworks,countdown,turkey,pumpkin carving,trick-or-treat,mistletoe,gingerbread house,piñata,game night,potluck,surprise party,graduation party,beach day,house party,white elephant,candy cane,Easter egg hunt,St. Patrick's Day,New Year's resolution,Black Friday,Super Bowl party,Friendsgiving,photo booth,champagne toast,party bus"),
+"Bible & Faith":L("Noah's Ark,Moses,David and Goliath,Adam and Eve,Garden of Eden,Jonah and the whale,Daniel in the lions' den,burning bush,Ten Commandments,parting of the Red Sea,the Last Supper,walking on water,feeding the 5,000,Good Samaritan,Prodigal Son,Tower of Babel,Samson,Abraham,Isaac,Jacob,Joseph's colorful coat,Esther,Ruth,Mary,Peter,Paul,John the Baptist,Judas,Zacchaeus,Lazarus,the Nativity,the wise men,Star of Bethlehem,manger,angel Gabriel,Psalms,Proverbs,Genesis,Revelation,baptism,communion,youth group,Sunday school,Bible study,mission trip,worship night,Palm Sunday,Pentecost,the cross,empty tomb,resurrection,Holy Spirit,dove,manna,walls of Jericho,Elijah,armor of God,fruit of the Spirit,mustard seed,lost sheep,fishers of men,water into wine,the Lord's Prayer,John 3:16,hallelujah,pastor,hymn,choir,Bethlehem,Jerusalem,Nazareth,Mount Sinai,Cain and Abel,Lot's wife,King Solomon,Goliath")
+};
+const ACT={
+"Actions":L("brushing teeth,riding a horse,swimming,playing guitar,fishing,surfing,baking a cake,walking a dog,changing a diaper,climbing a mountain,juggling,skydiving,karate,bowling,playing golf,ice skating,sneezing,taking a selfie,building a snowman,rowing a boat,walking a tightrope,washing dishes,robot dance,zombie,mime stuck in a box,eating spaghetti,hot sauce challenge,walking on ice,stepping in gum,doing a TikTok dance,parallel parking,assembling IKEA furniture,losing your phone,first date,job interview,proposing,sneaking in late,getting a haircut,falling asleep in class,sunburn,hiccups,popcorn popping,flying a kite,roller coaster,stuck in traffic,hula hoop,jump rope,cartwheel,sumo wrestling,texting while walking,vacuuming,ironing,mowing the lawn,scarecrow,vampire,ghost,dinosaur,bodybuilder,carrying all the groceries in one trip,doing a plank,waiting for a text back,opening a pickle jar,walking in heels,airport security"),
+"Bible acted":L("Noah building the ark,David and Goliath,parting the Red Sea,Jonah swallowed by a whale,walking on water,the Last Supper,Daniel in the lions' den,Samson pushing the pillars,Moses carrying the tablets,Adam and Eve eating the fruit,Zacchaeus climbing a tree,feeding the 5,000,getting baptized,walls of Jericho falling,finding the lost sheep,Prodigal Son coming home,building the Tower of Babel,wise men following the star,shepherds watching their flock,an angel appearing,worship with hands up,choir singing,Peter denying Jesus three times,the rooster crowing,Lot's wife turning to salt,Joseph's colorful coat,Elijah's chariot of fire,Goliath falling down,turning water into wine,healing a blind man,Jesus calming the storm,Mary riding a donkey")
+};
+const FAKER=[
+["hands","Raise your hand if you've ever been on a plane."],["hands","Raise your hand if you've ever broken a bone."],["hands","Raise your hand if you've fallen asleep in class or at work."],["hands","Raise your hand if you'd eat a bug for $100."],["hands","Raise your hand if you've ever sung karaoke."],["hands","Raise your hand if you think pineapple belongs on pizza."],["hands","Raise your hand if you've ever ghosted someone."],["hands","Raise your hand if you've ever been on a dating app."],["hands","Raise your hand if you've ever texted the wrong person."],["hands","Raise your hand if you've checked an ex's profile this month."],["hands","Raise your hand if you could go a week without your phone."],["hands","Raise your hand if you've cried at a movie this year."],["hands","Raise your hand if you've ever been kicked out of somewhere."],["hands","Raise your hand if you've pretended to be sick to skip something."],["hands","Raise your hand if you've ever eaten something off the floor."],
+["fingers","Hold up fingers: how many hours did you sleep last night?"],["fingers","Hold up fingers: rate pizza from 0 to 10."],["fingers","Hold up fingers: rate your cooking skills from 0 to 10."],["fingers","Hold up fingers: how many alarms do you set in the morning? (max 10)"],["fingers","Hold up fingers: how brave are you, 0 to 10?"],["fingers","Hold up fingers: how many countries have you been to? (max 10)"],["fingers","Hold up fingers: rate your dance moves, 0 to 10."],["fingers","Hold up fingers: how many unread texts do you have? (max 10)"],["fingers","Hold up fingers: rate your current love life, 0 to 10."],["fingers","Hold up fingers: how many times a week do you eat fast food?"],["fingers","Hold up fingers: rate your driving, 0 to 10."],["fingers","Hold up fingers: how many cups of coffee a day?"],
+["point","Point at the person most likely to become famous."],["point","Point at the person most likely to survive a zombie outbreak."],["point","Point at the person most likely to forget your birthday."],["point","Point at the person most likely to win a dance-off."],["point","Point at the person most likely to be late to their own wedding."],["point","Point at the person most likely to text their ex tonight."],["point","Point at the person most likely to talk their way out of a ticket."],["point","Point at the person most likely to start a podcast."],["point","Point at the person most likely to go viral."],["point","Point at the person most likely to become a millionaire."],["point","Point at the person most likely to get lost in their own city."],["point","Point at the person most likely to cry at a wedding."],
+["face","Make the face you'd make if you won the lottery."],["face","Make the face you'd make biting into a lemon."],["face","Make the face you'd make seeing a spider on your pillow."],["face","Make the face you'd make hearing a terrible joke."],["face","Make the face you'd make on the first drop of a roller coaster."],["face","Make the face you'd make when your food finally arrives."],["face","Make the face you'd make when your crush texts back."],["face","Make the face you'd make when your card gets declined."],["face","Make the face you'd make when someone spoils your show."],["face","Make the face you'd make stepping on a toy brick barefoot."]
+].map(([type,text])=>({type,text}));
+const GIB=[
+["bray kale egg", "break a leg", "good luck", "e"],["lawn tie mono sea", "long time no see", "reunion", "e"],["yo nolly liv wants", "you only live once", "YOLO", "p"],["hit iz wad dittoes", "it is what it is", "shrug", "e"],["fay kit tilly ooh may kit", "fake it till you make it", "confidence", "e"],["aim sew tie urd", "I'm so tired", "Monday mood", "p"],["on dirt the wet her", "under the weather", "feeling sick", "e"],["yuck and half yore cay can deed it two", "you can't have your cake and eat it too", "can't have both", "e"],["axe shuns peek lout her then whirreds", "actions speak louder than words", "show, don't tell", "e"],["ike ant heaven", "I can't even", "speechless", "p"],["them or them airier", "the more the merrier", "invite everyone", "e"],["it sous mall whirled", "it's a small world", "running into someone", "e"],["thee hell la fan tin thor oom", "the elephant in the room", "what nobody mentions", "e"],["spee cove thud evil", "speak of the devil", "they just walked in", "e"],["the bawl is sinner court", "the ball is in your court", "your move", "e"],["win nin roam dew as thor roam ends dew", "when in Rome do as the Romans do", "travel advice", "e"],["doan pew tall yore ex sin won bass kit", "don't put all your eggs in one basket", "spread it out", "e"],["loft err is thebes med a sin", "laughter is the best medicine", "lol", "e"],["thus quee key weal guests thug reese", "the squeaky wheel gets the grease", "complain loudly", "e"],["it tay skew tutting go", "it takes two to tango", "both are to blame", "e"],["beg ur scant bee chews hers", "beggars can't be choosers", "take what you get", "e"],["eve reek loud as a sill fur lie ning", "every cloud has a silver lining", "bright side", "e"],["hoe miss wear the hearties", "home is where the heart is", "family", "e"],["a pick sure is whirr thud thou sand wards", "a picture is worth a thousand words", "photo", "e"],["ewer wad chew wheat", "you are what you eat", "diet", "e"],["roam was sand bill tin a day", "Rome wasn't built in a day", "be patient", "e"],["hits ray nink at sand dogs", "it's raining cats and dogs", "weather", "e"],["the lore dismay shep herd", "the Lord is my shepherd", "Psalm 23", "b"],["thug hood sam air it tin", "the Good Samaritan", "helped a stranger", "b"],["prawd a gull sun", "the prodigal son", "came home", "b"],["dan yule in the lie hence den", "Daniel in the lions' den", "big cats", "b"],["mosey spar ted thread sea", "Moses parted the Red Sea", "walls of water", "b"],["tern thee udder chic", "turn the other cheek", "forgive", "b"],["thief root ov thus pier it", "the fruit of the Spirit", "love, joy, peace", "b"],["wall sov jerry coe", "walls of Jericho", "trumpets", "b"],["tank comb and mints", "the Ten Commandments", "stone tablets", "b"],["joan nan the wail", "Jonah and the whale", "swallowed", "b"],["lets leap ing dog sly", "Let sleeping dogs lie", "leave trouble alone", "e"],["a bless sin gin diss guys", "A blessing in disguise", "luck hidden in bad news", "e"],["add inn sull too inn jury", "Add insult to injury", "make a bad thing worse", "e"],["luke bee four yule eep", "Look before you leap", "think first", "e"],["its knot rock it sigh ents", "It's not rocket science", "really not hard", "e"],["donut get yore hoe psup", "Don't get your hopes up", "stay realistic", "e"],["tie miz mun knee", "Time is money", "don't waste it", "e"],["tung inch eek", "Tongue in cheek", "said jokingly", "e"],["donut hole dyore breth", "Don't hold your breath", "", "e"],["ike ant bee lee vit", "I Can't Believe It", "total disbelief", "p"],["thus trug gull is reel", "The Struggle Is Real", "life is tough, apparently", "p"],["eye fee la tacked", "I Feel Attacked", "when a joke hits home", "p"],["pump kin spy slot ay", "Pumpkin Spice Latte", "fall coffee order", "p"],["mane care ick ter inner jee", "Main Character Energy", "acting like the star", "p"],["it snot yoo it smee", "It's Not You It's Me", "classic breakup line", "p"],["can sull cull chur", "Cancel Culture", "public shunning", "p"],["purr my lass tea male", "Per My Last Email", "passive aggressive work phrase", "p"],["spoil her a lurt", "Spoiler Alert", "plot reveal warning", "p"],["not my sir cuss not my mung keys", "Not My Circus Not My Monkeys", "not my problem proverb", "p"],["ack sih dent lee on purr pus", "Accidentally on Purpose", "oops, not really", "p"],["chal in jack sep tid", "Challenge Accepted", "dare response", "p"],["ike ant han dull thiss", "I Can't Handle This", "totally overwhelmed", "p"],["ow dove off iss", "Out of Office", "auto email reply", "p"],["lie fizz lie cub ox of chalk lits", "Life is like a box of chocolates", "Forrest Gump's mom wisdom", "p"],["whelk um tooth a jung gull", "Welcome to the jungle", "Guns N' Roses opener", "p"],["breck fussed of sham pea ons", "Breakfast of champions", "Wheaties cereal slogan", "p"],["got a cat chum all", "Gotta catch em all", "Pokemon trainer motto", "p"],["shiv a me tim burrs", "Shiver me timbers", "Pirate exclamation", "p"],["wee arthur sham pea ons", "We are the champions", "Queen stadium anthem", "p"],["wut sin yore wall it", "What's in your wallet", "Credit card tagline", "p"],["ike ant be leave it snot but her", "I can't believe it's not butter", "Margarine brand's famous disbelief", "p"],["is thad yore fine all ann sir", "Is that your final answer", "Millionaire host's question", "p"],["emma let chew finnish", "Imma let you finish", "Kanye's VMA interruption", "p"],["pea nub utter an gel lee", "Peanut Butter and Jelly", "classic lunchbox sandwich", "e"],["din her nana moo vee", "Dinner and a Movie", "classic date plan", "e"],["pete's a dell ivory guy", "Pizza Delivery Guy", "brings your pie", "e"],["tock oat ooze day", "Taco Tuesday", "weekly cheap meal night", "e"],["air kin dish in her", "Air Conditioner", "cools the room", "e"],["a leck trick blank it", "Electric Blanket", "warms your bed", "e"],["garb edge diss pose all", "Garbage Disposal", "sink grinder", "e"],["wok in clause it", "Walk-In Closet", "huge wardrobe room", "e"],["chip sin wok a moley", "Chips and Guacamole", "party dip combo", "e"],["hole thud pick culls", "Hold the Pickles", "burger order request", "e"],["pep a roe knee peat sa", "Pepperoni Pizza", "popular topping slice", "e"],["emerge in see eggs it", "Emergency Exit", "lit door for fires", "e"],["crews kin troll", "Cruise Control", "set the speed", "e"],["freak went fly her", "Frequent Flyer", "airline rewards member", "e"],["bah tull oh pin her", "Bottle Opener", "pops caps off", "e"],["pa lease off a sir", "Police Officer", "cop", "e"],["stan ding oh vay shun", "Standing Ovation", "crowd on its feet clapping", "e"],["ex truck red it", "Extra Credit", "bonus points for a grade", "e"],["mine dover madder", "Mind Over Matter", "brain beats body", "e"],["nigh stew me chew", "Nice to Meet You", "first-introduction greeting", "e"],["pom pend sir come stance", "Pomp and Circumstance", "graduation march song", "e"],["biz niss cash you all", "Business Casual", "relaxed office dress code", "e"],["prin sip pulls off us", "Principal's Office", "where misbehaving kids get sent", "e"],["may dove on err", "Maid of Honor", "bride's best friend at the wedding", "e"],["in dip pen dunce day", "Independence Day", "July fourth holiday", "e"],["inn the big inning god cree ate id", "In the beginning God created", "Genesis opening line", "b"],["ay men inn hal a lou ya", "Amen and hallelujah", "Church shout of joy", "b"],["guard in a vee din", "Garden of Eden", "First paradise home", "b"],["add a man eve", "Adam and Eve", "First couple", "b"],["rue thin nay oh me", "Ruth and Naomi", "Loyal in-laws", "b"],["dow ting tom us", "Doubting Thomas", "Apostle who needed proof", "b"],["lee duss not in two temp tay shun", "Lead us not into temptation", "Prayer plea about trials", "b"],["luff thigh nay burr", "Love thy neighbor", "Be kind to those next door", "b"],["hal a lou ya core us", "Hallelujah chorus", "Famous Handel finale", "b"],["on word kris chin sole jers", "Onward Christian soldiers", "Marching hymn", "b"],["al fan oh may gah", "Alpha and Omega", "Beginning and end", "b"],["or ridge in all sin", "Original sin", "Doctrine about humanity's fall", "b"],["pall in sigh less", "Paul and Silas", "Prison hymn singers", "b"],["shad rack me shack and a bed nee go", "Shadrach, Meshach and Abednego", "Furnace survivors", "b"],["cane in ay bull", "Cain and Abel", "First brothers' tragedy", "b"],["jude us is carry it", "Judas Iscariot", "Betrayer of Jesus", "b"],["pawn shuss pie lit", "Pontius Pilate", "Roman governor at the trial", "b"],["im mack you let con sep shun", "Immaculate Conception", "Doctrine about Mary", "b"],["how eye met cher mud her", "How I Met Your Mother", "sitcom told in flashbacks", "p"],["two killer mock in burred", "To Kill a Mockingbird", "Atticus Finch novel", "p"],["fine ding knee moe", "Finding Nemo", "lost clownfish movie", "p"],["pass if ick oh shun", "Pacific Ocean", "biggest body of water", "p"],["add lan tick oh shun", "Atlantic Ocean", "water between US and Europe", "p"],["loss an jell us lay curs", "Los Angeles Lakers", "purple and gold hoops team", "p"],["new ing gland pay tree its", "New England Patriots", "Brady's old team", "p"],["dun jin zan drag inz", "Dungeons and Dragons", "tabletop role-playing game", "p"],["hoe mim prove mint", "Home Improvement", "Tim Allen sitcom", "p"],["we luv for chin", "Wheel of Fortune", "spin and buy a vowel", "p"],["miss tur rod jurs nay bur hood", "Mister Rogers' Neighborhood", "cardigan and sneakers kids show", "p"],["pen sill vane yuh av in new", "Pennsylvania Avenue", "road to the White House", "p"],["oh shun zih lev in", "Ocean's Eleven", "Vegas heist movie", "p"],["caw luv doo tea", "Call of Duty", "shooter video game series", "p"],["wash ing tun mon you mint", "Washington Monument", "giant obelisk in D.C.", "p"],["gray tex peck tay shuns", "Great Expectations", "Pip's Dickens novel", "p"],["uke an leader hoar stew wad her", "You can lead a horse to water", "can't force someone to act", "e"],["thee earl lee burt catch is a whirr um", "The early bird catches the worm", "rise first, win first", "e"],["butte tea is in thy of the be hold her", "Beauty is in the eye of the beholder", "looks are subjective", "e"],["four chin fave ers the bowled", "Fortune favors the bold", "daring pays off", "e"],["hid a nay lawn ahead", "Hit the nail on the head", "say exactly the right thing", "e"],["anne armand a leg", "An arm and a leg", "very expensive", "e"],["too head czar bed her dan won", "Two heads are better than one", "teamwork helps", "e"],["gopher it", "Go for it", "Cheering someone on to try", "e"],["key pit up", "Keep it up", "Praise for steady effort", "e"],["noah fence", "No offense", "Softening a blunt remark", "e"],["nope rob limb a doll", "No problem at all", "Cheerful reply when thanked", "e"],["node out a bowed it", "No doubt about it", "Totally certain agreement", "e"],["wade ago", "Way to go", "Cheer for a job well done", "e"],["nah con would", "Knock on wood", "Touch lumber for luck", "e"],["let mean owe", "Let me know", "Ask to be informed", "e"],["well kim a bored", "Welcome aboard", "Greeting a new crew member", "e"],["knee die same ore", "Need I say more", "The point is obvious", "e"],["this kai is the limb it", "The sky is the limit", "No cap on achievement", "e"],["you can twin the mall", "You can't win them all", "Consoling after a loss", "e"],["ike ant come plane", "I can't complain", "Doing pretty well", "e"],["ike ant bill eve my ayes", "I can't believe my eyes", "Amazed by the sight", "e"],["aisle may kit up two ewe", "I'll make it up to you", "Promise to repay a favor", "e"],["knot touche abbey", "Not too shabby", "Pretty decent", "e"],["ease eek um ease ego", "Easy come, easy go", "carefree shrug at losses", "e"],["its pasture bed thyme", "It's past your bedtime", "nightly kid curfew", "e"],["weir nada hoe tell", "We're not a hotel", "guest-overstaying complaint", "e"],["wear dew ewe thing cure go wing", "Where do you think you're going", "caught sneaking out", "e"],["their arno stoop id quest chins", "There are no stupid questions", "teacher's reassurance", "e"],["yule poker eye out", "You'll poke your eye out", "warning about sharp play", "e"],["weigh chore tern", "Wait your turn", "line-cutting reminder", "e"],["hoodoo ewe thing cure taw king two", "Who do you think you're talking to", "angry reply to sass", "e"],["wad whirr ewe thing king", "What were you thinking", "after a bad decision", "e"],["hugh stun we halve a prob lamb", "Houston we have a problem", "Space mission distress call", "p"],["ella men tree my deer watt sun", "Elementary, my dear Watson", "Sherlock Holmes catchphrase", "p"],["two in fin it tea and bee yawned", "To infinity and beyond", "Buzz Lightyear's battle cry", "p"],["ava tar the lass stair bend her", "Avatar the Last Airbender", "Nickelodeon bending adventure series", "p"],["guard ian's of the gal axe sea", "Guardians of the Galaxy", "Marvel team with a raccoon", "p"],["cap tin a merrick a", "Captain America", "Marvel soldier with a shield", "p"],["graze anna tommy", "Grey's Anatomy", "Seattle hospital drama", "p"],["mist chief man edged", "Mischief managed", "Marauder's Map sign-off", "p"],["iamb yore farther", "I am your father", "Darth Vader's big reveal", "p"],["won dozen ought sim plea wok in two more door", "One does not simply walk into Mordor", "Boromir's meme-famous warning", "p"],["isle halve watch ease halving", "I'll have what she's having", "Deli scene punchline", "p"],["wee whirr ana brake", "We were on a break", "Ross and Rachel's argument", "p"],["pie writs of the carry be an", "Pirates of the Caribbean", "Jack Sparrow movie series", "p"],["hoe cuss poke us", "Hocus Pocus", "Sanderson sisters Halloween movie", "p"],["writ urn of the jed eye", "Return of the Jedi", "Third original space saga film", "p"],["the fan tom men us", "The Phantom Menace", "Episode one prequel", "p"],["along tie ma go in a gal axe sea far far a weigh", "A long time ago in a galaxy far, far away", "Space saga opening crawl", "p"],["rim ember the tie tans", "Remember the Titans", "Football movie with Denzel", "p"],["a merrick an eye doll", "American Idol", "Singing competition with judges", "p"],["the pole her ex press", "The Polar Express", "Train to the North Pole film", "p"],["hoe tell cal if four knee a", "Hotel California", "Eagles' desert lodge song", "p"],["hock ooh nah ma tot a", "Hakuna Matata", "Lion King worry-free motto", "p"],["hit me bay bee won mort i'm", "Hit Me Baby One More Time", "Britney's 1998 debut", "p"],["frost tea thus no man", "Frosty the Snowman", "Corncob-pipe winter legend", "p"],["its see bits see spied her", "Itsy Bitsy Spider", "Climbs the waterspout", "p"],["fell ease nah vee dad", "Feliz Navidad", "Spanish holiday wish song", "p"],["sum wear oh vera the rain beau", "Somewhere Over the Rainbow", "Dorothy's bluebird song", "p"],["ann tie hear oh", "Anti-Hero", "Taylor Swift: it's me, hi", "p"],["stain a live", "Stayin' Alive", "Bee Gees disco strut", "p"],["cal if four knee a dream in", "California Dreamin'", "Mamas and Papas winter wish", "p"],["fetter chi knee al fray doe", "Fettuccine Alfredo", "creamy Italian noodle dish", "e"],["jenner all sews chick in", "General Tso's chicken", "sweet takeout classic", "e"],["me tan pot ate owes", "Meat and potatoes", "hearty basic dinner", "e"],["pie nap pull on pits a", "Pineapple on pizza", "controversial slice topping", "e"],["lack toe sin toll rent", "Lactose intolerant", "dairy makes you sick", "e"],["catch up in must turd", "Ketchup and mustard", "hot dog condiments", "e"],["say vroom for desert", "Save room for dessert", "leave space for sweets", "e"],["pleas way tubby sea ted", "Please wait to be seated", "host stand sign", "e"],["new trish an fax", "Nutrition facts", "label on the box", "e"],["gee zus wok sawn wad her", "Jesus walks on water", "miracle on the lake", "b"],["pita din eyed gee zus", "Peter denied Jesus", "rooster crowed after", "b"],["fah there sun and hole lee spear it", "Father, Son and Holy Spirit", "the Trinity", "b"],["wed ding at cane a", "Wedding at Cana", "first miracle party", "b"],["mill can hun knee", "Milk and honey", "promised land's bounty", "b"],["go for thin mull tea ply", "Go forth and multiply", "Genesis command", "b"],["jay cubs lad her", "Jacob's ladder", "dream stairway to heaven", "b"],["abe ra ham an eye zack", "Abraham and Isaac", "father tested on mountain", "b"],["lie toff the whirled", "Light of the world", "what Jesus called himself", "b"],["pass sing the off her ring plait", "Passing the offering plate", "Sunday collection moment", "b"],["hal owed bee thine aim", "Hallowed be thy name", "Lord's Prayer line", "b"],["hole lee come mew knee on", "Holy Communion", "bread and cup at church", "b"],["guard ian ain jell", "Guardian angel", "heavenly protector", "b"],["the pair a bull of the loss cheap", "The parable of the lost sheep", "shepherd searches for one", "b"],["the pair a bull of the tall ants", "The parable of the talents", "servants and entrusted coins", "b"],["gas pull quire", "Gospel choir", "Sunday singers", "b"],["marry mag dull lean", "Mary Magdalene", "first at the empty tomb", "b"],["oh penning sarah mow knee", "Opening Ceremony", "Olympics kickoff event", "e"],["thee oh limb pick gaines", "The Olympic Games", "Every four years athletes compete", "e"],["champ eon ship pa raid", "Championship Parade", "City celebrates title winners", "e"],["pen all tea shoe tout", "Penalty Shootout", "Soccer tiebreaker", "e"],["wed ding annie verse airy", "Wedding Anniversary", "Yearly marriage milestone", "e"],["sink oh day my oh", "Cinco de Mayo", "May fifth fiesta", "e"],["grad jew ay shun par tea", "Graduation Party", "Celebrating a diploma", "e"],["val in tines day din her", "Valentine's Day Dinner", "Romantic February meal", "e"],["strait a stew dent", "Straight A Student", "Top grades all around", "e"],["vic tory sell a bray shun", "Victory Celebration", "Party after winning", "e"],["lib her tea and just is for all", "Liberty and Justice for All", "End of the pledge", "e"],["buzz her beet her", "Buzzer Beater", "Last-second basketball shot", "e"],["par tea hat sand bah loons", "Party Hats and Balloons", "Birthday decorations", "e"],["kay can eye scream", "Cake and Ice Cream", "Birthday dessert duo", "e"],["foe toe finnish", "Photo Finish", "Razor-close race ending", "e"]
+].map(([q,a,h,k])=>({q,a,h,k}));
+const GIBCATS={"Sayings":'e',"Slang":'p',"Bible & Faith":'b'};
+const DATA={cats:CATS,act:ACT,faker:FAKER,gib:GIB};
+const WORDCATS=Object.keys(CATS);
+const IMPCATS=WORDCATS.filter(c=>c!=="Bible & Faith");
+const CHCATS=["Actions","Movies","TV Shows","Characters","Famous People","Animals","Jobs","Sports","Bible acted"];
+const chList=c=>ACT[c]||CATS[c];
+
+/* ================= utils ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let players=store.get('ptp.players',[]).map(p=>typeof p==='string'?{name:p,phone:'',in:true}:p);
+let groups=store.get('ptp.groups',[]);
+const savePlayers=()=>{store.set('ptp.players',players);syncUp()};
+const saveGroups=()=>{store.set('ptp.groups',groups);syncUp()};
+const playing=()=>players.filter(p=>p.in!==false);
+const used=store.get('ptp.used',{});
+function draw(key,list){let u=used[key]||[];let left=list.filter(w=>!u.includes(w));if(!left.length){u=[];left=list.slice()}const w=rnd(left);u.push(w);used[key]=u.slice(-600);store.set('ptp.used',used);return w}
+let timers=[],acts={},wake=null;
+function clearTimers(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=acts[b.dataset.a];if(f){unlockAudio();f(b.dataset.v,b,e)}});
+let ac=null;
+function unlockAudio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function tone(f=880,d=.12,v=.18,type='sine'){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.02)}catch(e){}}
+const buzz=()=>{tone(140,.9,.35,'sawtooth');tone(110,.9,.25,'square');try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}};
+async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function countdown(sec,el,onEnd){let left=sec;el.textContent=fmt(left);const t=setInterval(()=>{left--;el.textContent=fmt(Math.max(left,0));if(left<=5&&left>0){tone(1000,.08);el.classList.add('low')}if(left<=0){clearInterval(t);buzz();onEnd&&onEnd()}},1000);timers.push(t)}
+
+/* ================= themes & art ================= */
+const ART={
+imposter:`<svg viewBox="0 0 200 130" role="img" aria-label="A hooded figure under a street lamp in a dark alley"><rect width="200" height="130" fill="#0a0e13"/><g stroke="#18202a" stroke-width="1.2">${[12,24,36,48,60,72,84,96,108,120].map((y,i)=>`<line x1="0" y1="${y}" x2="200" y2="${y}"/>${[0,1,2,3,4,5,6,7].map(k=>`<line x1="${k*26+(i%2?13:0)}" y1="${y-12}" x2="${k*26+(i%2?13:0)}" y2="${y}"/>`).join('')}`).join('')}</g><path d="M150 26 L118 130 H196 L164 26Z" fill="#ffe7a3" opacity=".10"/><rect x="155" y="18" width="3.5" height="112" fill="#273240"/><path d="M146 20h22l-4 8h-14z" fill="#273240"/><circle cx="157" cy="28" r="3" fill="#ffe7a3"/><text x="22" y="52" font-family="Anton,Impact" font-size="34" fill="none" stroke="#ff2e4d" stroke-width="1.6">?</text><text x="22" y="52" font-family="Anton,Impact" font-size="34" fill="#ff2e4d" opacity=".25">?</text><path d="M62 130 C62 100 70 84 80 76 C70 66 70 44 88 36 C106 44 106 66 96 76 C108 84 116 100 116 130Z" fill="#030507"/><ellipse cx="83" cy="60" rx="3" ry="1.6" fill="#ff2e4d"/><ellipse cx="93" cy="60" rx="3" ry="1.6" fill="#ff2e4d"/><rect y="124" width="200" height="6" fill="#06080b"/><ellipse cx="135" cy="126" rx="26" ry="2" fill="#ff2e4d" opacity=".3"/></svg>`,
+faker:`<svg viewBox="0 0 200 130" role="img" aria-label="Five people, four with hands up and one confused"><rect width="200" height="130" fill="#f6c445"/><circle cx="170" cy="22" r="40" fill="#f9d56e"/>${[24,62,138,176].map((x,i)=>`<g fill="${['#e4572e','#3b5bdb','#1f8a70','#b5179e'][i]}"><circle cx="${x}" cy="78" r="11"/><path d="M${x-14} 130 v-28 a14 14 0 0 1 28 0 v28z"/><path d="M${x+9} 96 l10 -40" stroke="${['#e4572e','#3b5bdb','#1f8a70','#b5179e'][i]}" stroke-width="7" stroke-linecap="round"/></g>`).join('')}<g fill="#1d1a14"><circle cx="100" cy="74" r="12"/><path d="M85 130 v-30 a15 15 0 0 1 30 0 v30z"/></g><text x="94" y="52" font-family="Bowlby One,Impact" font-size="24" fill="#1d1a14">?</text></svg>`,
+charades:`<svg viewBox="0 0 200 130" role="img" aria-label="A stage with red curtains and a spotlight on an actor"><rect width="200" height="130" fill="#2a0509"/><ellipse cx="100" cy="118" rx="52" ry="10" fill="#ffd166" opacity=".35"/><path d="M78 0 L58 118 H142 L122 0Z" fill="#ffd166" opacity=".10"/><path d="M0 0h64c-6 30 -4 70 -22 130H0z" fill="#a4161a"/><path d="M200 0h-64c6 30 4 70 22 130H200z" fill="#a4161a"/><path d="M14 0c-2 40 0 90 -6 130M34 0c-2 40 0 90 -10 130M186 0c2 40 0 90 6 130M166 0c2 40 0 90 10 130" stroke="#7d0f14" stroke-width="3" fill="none"/><path d="M0 0h200v12c-20 8 -40 8 -50 0c-14 8 -36 8 -50 0c-14 8 -36 8 -50 0c-10 8 -30 8 -50 0z" fill="#c1121f"/><g stroke="#fff4e6" stroke-width="4" stroke-linecap="round" fill="none"><circle cx="100" cy="58" r="8" fill="#fff4e6"/><path d="M100 66 v26 M100 74 l-18 -12 M100 74 l20 -16 M100 92 l-12 22 M100 92 l16 14"/></g></svg>`,
+potato:`<svg viewBox="0 0 200 130" role="img" aria-label="A potato with a lit fuse like a bomb"><rect width="200" height="130" fill="#ff6b1a"/><circle cx="100" cy="78" r="70" fill="#ff8a45"/><ellipse cx="96" cy="82" rx="46" ry="34" transform="rotate(-14 96 82)" fill="#c88a4f"/><ellipse cx="92" cy="76" rx="38" ry="25" transform="rotate(-14 92 76)" fill="#d9a066"/>${[[78,74],[104,92],[112,66],[86,98]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#8a5a2b"/>`).join('')}<path d="M126 56 C138 40 146 44 152 30" stroke="#2a0f00" stroke-width="3" fill="none"/><path d="M152 30 l6 -10 l2 8 l9 -4 l-6 9 l8 4 l-10 1 l1 9 l-6 -7 l-6 6 l1 -9z" fill="#fff3b0"/><path d="M40 112 q8 -6 16 0 M150 108 q8 -6 16 0" stroke="#2a0f00" stroke-width="2.5" fill="none" opacity=".5"/></svg>`,
+mafia:`<svg viewBox="0 0 200 130" role="img" aria-label="A fedora over a night city skyline with a crescent moon"><rect width="200" height="130" fill="#1a0710"/><circle cx="156" cy="30" r="15" fill="#f1d6b8"/><circle cx="163" cy="25" r="14" fill="#1a0710"/><g fill="#2c0d18">${[[0,70,22],[20,56,18],[38,78,20],[58,62,16],[118,66,18],[136,50,20],[156,74,16],[172,60,28]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${130-y}"/>`).join('')}</g><g fill="#f1d6b8" opacity=".55">${[[6,80],[26,66],[44,88],[142,60],[176,70],[178,84],[124,78]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="4"/>`).join('')}</g><ellipse cx="96" cy="100" rx="60" ry="12" fill="#0b0307"/><path d="M58 98 C60 70 66 54 96 54 C126 54 132 70 134 98Z" fill="#0b0307"/><path d="M60 88 C80 94 112 94 132 88 L133 96 C112 102 80 102 59 96Z" fill="#9d0b28"/><path d="M90 56 q6 8 12 0" stroke="#2c0d18" stroke-width="3" fill="none"/></svg>`,
+forehead:`<svg viewBox="0 0 200 130" role="img" aria-label="A person holding a phone to their forehead while friends shout clues"><rect width="200" height="130" fill="#ff3f8e"/><circle cx="100" cy="150" r="80" fill="#ff6aa8"/><circle cx="100" cy="74" r="26" fill="#23001a"/><path d="M62 130 C62 108 78 98 100 98 C122 98 138 108 138 130Z" fill="#23001a"/><rect x="82" y="34" width="36" height="22" rx="4" fill="#fff"/><text x="100" y="51" text-anchor="middle" font-family="Bowlby One,Impact" font-size="14" fill="#ff3f8e">?</text><g fill="#fff"><path d="M14 20 h44 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-30 l-10 8 v-8 h-4 a8 8 0 0 1 -8 -8 v-14 a8 8 0 0 1 8 -8z"/><path d="M142 60 h44 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-4 v8 l-10 -8 h-30 a8 8 0 0 1 -8 -8 v-14 a8 8 0 0 1 8 -8z"/></g><g fill="#23001a"><rect x="20" y="30" width="34" height="4" rx="2"/><rect x="20" y="38" width="22" height="4" rx="2"/><rect x="148" y="70" width="34" height="4" rx="2"/><rect x="148" y="78" width="26" height="4" rx="2"/></g></svg>`
+};
+ART.gibberish=`<svg viewBox="0 0 200 130" role="img" aria-label="A big comic speech bubble full of scrambled words"><rect width="200" height="130" fill="#2ab7f0"/>${[[20,20,6],[176,26,9],[30,108,8],[182,104,5],[150,8,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe14d"/>`).join('')}<path d="M38 22 h124 a18 18 0 0 1 18 18 v38 a18 18 0 0 1 -18 18 h-74 l-26 22 l6 -22 h-30 a18 18 0 0 1 -18 -18 v-38 a18 18 0 0 1 18 -18z" fill="#fff" stroke="#08243a" stroke-width="4"/><text x="100" y="56" text-anchor="middle" font-family="Bowlby One,Impact" font-size="17" fill="#08243a">lawn tie</text><text x="100" y="80" text-anchor="middle" font-family="Bowlby One,Impact" font-size="17" fill="#ff4f9a">mono sea?!</text></svg>`;
+const THEMES={
+home:{bg:'#0e0c12',card:'#1c1923',ink:'#f6f1e9',mute:'#b5adbd',acc:'#ffd23f',on:'#15121a',disp:'Bowlby One',deco:'radial-gradient(120% 60% at 50% -10%,#2a1f3a 0,transparent 60%)'},
+imposter:{bg:'#0a0e13',card:'#141b23',ink:'#e8eef4',mute:'#8d9aa8',acc:'#ff2e4d',on:'#fff',disp:'Anton',deco:'radial-gradient(80% 40% at 85% 0,rgba(255,46,77,.16),transparent 70%),repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.025) 23px 24px)'},
+faker:{bg:'#f6c445',card:'#ffe28f',ink:'#1d1a14',mute:'#5b4d22',acc:'#1d1a14',on:'#f6c445',disp:'Bowlby One',deco:'radial-gradient(60% 30% at 100% 0,#f9d56e,transparent 70%)'},
+charades:{bg:'#2a0509',card:'#43101a',ink:'#fff4e6',mute:'#e0b9b0',acc:'#ffd166',on:'#2a0509',disp:'Bowlby One',deco:'radial-gradient(50% 45% at 50% 0,rgba(255,209,102,.18),transparent 75%)'},
+potato:{bg:'#ff6b1a',card:'#ff8a45',ink:'#2a0f00',mute:'#5c2a0c',acc:'#2a0f00',on:'#ffd8bd',disp:'Bowlby One',deco:'radial-gradient(70% 40% at 50% 0,#ff8f4d,transparent 70%)'},
+mafia:{bg:'#1a0710',card:'#2c0d18',ink:'#f6e6d6',mute:'#c3a493',acc:'#f1d6b8',on:'#1a0710',disp:'Playfair Display',deco:'radial-gradient(60% 35% at 80% 0,rgba(241,214,184,.12),transparent 70%)'},
+gibberish:{bg:'#2ab7f0',card:'#6fd0f7',ink:'#08243a',mute:'#0d4466',acc:'#08243a',on:'#ffe14d',disp:'Bowlby One',deco:'radial-gradient(70% 40% at 50% 0,#5fd0ff,transparent 70%)'},
+forehead:{bg:'#ff3f8e',card:'#ff6aa8',ink:'#23001a',mute:'#5e0b3a',acc:'#23001a',on:'#ffe0ee',disp:'Bowlby One',deco:'radial-gradient(70% 40% at 50% 0,#ff76b2,transparent 70%)'}
+};
+function theme(id){const t=THEMES[id]||THEMES.home,r=document.documentElement;r.dataset.g=id;for(const k of ['bg','card','ink','mute','acc','on'])r.style.setProperty('--'+k,t[k]);r.style.setProperty('--disp',`"${t.disp}"`);r.style.setProperty('--deco',t.deco);r.style.colorScheme=['faker','potato','forehead','gibberish'].includes(id)?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg}
+let menu=false;
+function show(html,id,keep){clearTimers();acts={};const ex=$('#exit');ex.hidden=menu;document.body.classList.toggle('ingame',!menu);ex.classList.remove('sure');ex.textContent='✕ Exit';menu=false;const y=window.scrollY;if(id)theme(id);app.innerHTML=html;window.scrollTo(0,keep?y:0)}
+
+/* ================= games ================= */
+const GAMES=[
+{id:'imposter',name:'Imposter',secret:true,min:3,tag:'Everyone knows the word. Except one of you.',
+ how:['Everyone secretly gets the same word. The imposter only gets the category.','Go around the circle. Each person says one word linked to the secret word.','After two laps, vote. The imposter wins by escaping, or by guessing the word once caught.']},
+{id:'faker',name:'Odd One Out',secret:true,min:3,tag:'Act on the prompt. One of you is faking it.',
+ how:['Everyone gets the same instruction, like "raise your hand if...". The faker gets nothing.','Count down together, then everyone acts at the same moment.','Read the prompt out, argue, and vote for the faker.']},
+{id:'charades',name:'Charades',min:0,tag:'Act it out. No words. Beat the clock.',
+ how:['Split into two teams. The actor sees a word and acts it out without talking.','Tap Got it when your team guesses, Skip if you are stuck.','Teams swap after each turn. Most points wins.']},
+{id:'potato',name:'Hot Potato',min:0,tag:'Describe it. Pass it. Don\'t get caught holding it.',
+ how:['Sit in a circle with teams alternating.','Describe the word without saying it, rhyming it or spelling it. When your team gets it, tap Next and pass the phone on.','A hidden timer ticks faster and faster. Whoever holds the phone at the buzzer gives the other team a point.']},
+{id:'gibberish',name:'Gibberish',min:0,tag:'Say it out loud. Hear the real phrase.',
+ how:['Split into two teams. The reader reads the nonsense phrase out loud, over and over.','Your team shouts guesses until they hear the real phrase hiding in it. Say it fast and blur the words together: "lawn tie mono sea" = long time no see.','Tap Got it or Skip. The reader can tap Hint, then tap again for the answer. Teams swap when time is up.']},
+{id:'mafia',name:'Mafia',secret:true,min:5,tag:'Close your eyes. Someone in this room is lying.',
+ how:['One player narrates and sits out. Everyone else gets a secret role.','At night everyone closes their eyes and the narrator reads from this phone: Mafia pick a target, the Doctor saves, the Detective investigates.','By day, talk and vote someone out. Town wins when the Mafia are gone. Mafia win once they match the town.']},
+{id:'forehead',name:'Forehead',min:0,tag:'Phone on your head. Friends yell clues.',
+ how:['Hold the phone on your forehead, screen facing out.','Friends give clues. Tap the right half when you get it, the left half to pass.','Hand the phone to the next guesser when time runs out.']}
+];
+const G=id=>GAMES.find(g=>g.id===id);
+const defaults={gibberish:{time:60,cats:[]},imposter:{mode:'pass',n:1,cats:[],hint:true},faker:{mode:'pass',n:1,types:['hands','fingers','point','face']},charades:{time:60,cats:[]},potato:{target:7,cats:[]},mafia:{mode:'pass',mafia:0,doctor:true,detective:true,narr:''},forehead:{time:60,cats:[]},hide:true};
+const cfg=Object.assign({},defaults,store.get('ptp.cfg',{}));
+for(const k in defaults)if(typeof defaults[k]==='object')cfg[k]=Object.assign({},defaults[k],cfg[k]);
+const saveCfg=()=>{store.set('ptp.cfg',cfg);syncUp()};
+/* cloud copy of players, groups and settings (same account on any device) */
+let cloud=null,syncT=null,gdb=null;
+function syncUp(){store.set('ptp.t',Date.now());if(!cloud)return;clearTimeout(syncT);syncT=setTimeout(()=>{cloud.set({players,groups,cfg,t:Date.now()}).catch(()=>{})},600)}
+function redrawMenu(){const g=document.documentElement.dataset.g;if($('#exit')&&!$('#exit').hidden)return;if($('.brand'))home();else if($('#f')&&$('#nm'))editPlayers();else if($('.poster')&&G(g))gamePage(g)}
+function applyRemote(r){
+  const localNewer=store.get('ptp.t',0)>(r.t||0);
+  const rp=(r.players||[]).map(x=>({...x}));
+  if(localNewer){ // keep anything added on this device before the account copy loaded
+    const m=new Map(rp.map(x=>[x.name.toLowerCase(),x]));
+    for(const x of players){const k=x.name.toLowerCase();if(!m.has(k))m.set(k,{...x});else if(!m.get(k).phone&&x.phone)m.get(k).phone=x.phone}
+    players=[...m.values()];
+    const gm=new Map((r.groups||[]).map(g=>[g.name.toLowerCase(),{...g,m:[...(g.m||[])]}]));for(const g of groups)if(!gm.has(g.name.toLowerCase()))gm.set(g.name.toLowerCase(),g);groups=[...gm.values()];
+  }else{players=rp;groups=(r.groups||[]).map(g=>({...g,m:[...(g.m||[])]}));
+    const rc=JSON.parse(JSON.stringify(r.cfg||{}));for(const k in rc){if(rc[k]&&typeof rc[k]==='object'&&cfg[k])Object.assign(cfg[k],rc[k]);else cfg[k]=rc[k]}}
+  store.set('ptp.players',players);store.set('ptp.groups',groups);store.set('ptp.cfg',cfg);
+  return localNewer;
+}
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const id=await user.id();if(!id)return;
+  gdb=db;const doc=db.doc('data/users/'+id+'/prefs/state');
+  // only write after a real (not cached) read, so an empty phone never wipes the saved list
+  let done=false;const unsub=doc.onSnapshot(snap=>{
+    if(done||(snap.metadata&&snap.metadata.fromCache))return;done=true;try{unsub&&unsub()}catch(e){}
+    cloud=doc;
+    if(snap.exists){if(applyRemote(snap.data()))syncUp();redrawMenu()}
+    else if(players.length||groups.length)syncUp();
+  },()=>{});
+}catch(e){}})();
+const pool=(cats,all,get)=>{const c=cats.filter(x=>all.includes(x));return (c.length?c:all).flatMap(get)};
+
+/* role dealing, shared by pass-and-play and texting. Returns [{player, role, text, ...}] */
+function deal(game,ps,o={}){
+  if(game==='imposter'){
+    const cs=o.cats&&o.cats.length?o.cats.filter(c=>IMPCATS.includes(c)):IMPCATS;const cat=rnd(cs.length?cs:IMPCATS);
+    const word=draw('imp-'+cat,CATS[cat]);const imps=shuffle(ps).slice(0,o.n||1);
+    return ps.map(p=>imps.includes(p)
+      ?{player:p,role:'imposter',cat,word,text:`You're the IMPOSTER. ${o.hint?'Category: '+cat+'. ':''}Blend in and figure out the word.`}
+      :{player:p,role:'crew',cat,word,text:`Secret word: ${word} (category: ${cat}). One person doesn't know it. Find them.`});
+  }
+  if(game==='faker'){
+    const pl=FAKER.filter(q=>!o.types||o.types.includes(q.type));const q=draw('fak',(pl.length?pl:FAKER).map(x=>x.text));
+    const fk=shuffle(ps).slice(0,o.n||1);
+    return ps.map(p=>fk.includes(p)
+      ?{player:p,role:'faker',prompt:q,text:"You're the FAKER. You don't get the prompt. When the countdown ends, watch everyone and blend in."}
+      :{player:p,role:'honest',prompt:q,text:q+' Wait for the countdown, then do it.'});
+  }
+  if(game==='mafia'){
+    const s=shuffle(ps);let i=0;const role={};
+    for(let k=0;k<(o.mafia||1);k++)role[s[i++]]='Mafia';
+    if(o.doctor&&i<s.length)role[s[i++]]='Doctor';
+    if(o.detective&&i<s.length)role[s[i++]]='Detective';
+    while(i<s.length)role[s[i++]]='Villager';
+    const mafs=ps.filter(p=>role[p]==='Mafia');
+    const txt={Mafia:'You are MAFIA. Each night, silently pick someone to eliminate. Don\'t get caught.',Doctor:'You are the DOCTOR. Each night, pick one person to save. You can pick yourself.',Detective:'You are the DETECTIVE. Each night, point at someone and learn if they are Mafia.',Villager:'You are a VILLAGER. Find the Mafia and vote them out.'};
+    return ps.map(p=>({player:p,role:role[p],text:txt[role[p]]+(role[p]==='Mafia'&&mafs.length>1?' Your partners: '+mafs.filter(x=>x!==p).join(', ')+'.':'')}));
+  }
+  return [];
+}
+
+/* ================= navigation ================= */
+function go(where){
+  if(where==='home')return home();
+  if(where==='players')return editPlayers();
+  if(G(where))return gamePage(where);
+  home();
+}
+const back=(to='home',label='Back')=>`<div class="top"><button class="back" data-a="nav" data-v="${to}">‹ ${label}</button><div class="grow"></div></div>`;
+const navActs={nav:v=>go(v)};
+
+function home(){
+  const ps=players;
+  menu=true;show(`
+  <div class="brand"><h1>Pass the Phone</h1><p>Seven party games. One phone, or a text to everyone.</p></div>
+  <div class="tiles">${GAMES.map(g=>{const t=THEMES[g.id];return `<button class="tile ${g.id==='mafia'?'maf':''}" style="--tb:${t.bg};--ti:${t.ink};--tf:'${t.disp}'" data-a="nav" data-v="${g.id}"><svg viewBox="0 0 200 130" aria-hidden="true">${ART[g.id].replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg><div><b>${g.name}</b><span>${esc(g.tag)}</span></div></button>`}).join('')}</div>
+  <div class="who"><p>${ps.length?`<b>${ps.length} saved players</b><br><span class="mute">${ps.map(p=>esc(p.name)).join(', ')}</span>`:'<b>No players yet</b><br><span class="mute">Save your friends once, with phone numbers if you want to text roles.</span>'}</p><button class="small" data-a="nav" data-v="players">${ps.length?'Edit':'Add'}</button></div>
+  <p class="note">On iPhone: tap Share, then Add to Home Screen to keep it like an app. Players and settings stay on this phone.</p>`,'home');
+  acts={...navActs};
+}
+
+function editPlayers(back_to){
+  back_to=back_to||'home';
+  menu=true;show(`${back(back_to,'Done')}<h1>Players</h1>
+  <p class="mute">Add everyone once. A phone number is only needed if you want to text roles.</p>
+  <p class="note">${cloud?'✓ Saved to your Claude account, private to you, on any device.':'Saved on this device.'}</p>
+  <form id="f"><input id="nm" placeholder="Name" maxlength="24" autocomplete="off" aria-label="Name"><input id="ph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="off" aria-label="Phone number"><button type="submit" style="flex:1 1 100%">Add player</button></form>
+  <ul class="plist">${players.map((p,i)=>`<li><div><b>${esc(p.name)}</b><small>${p.phone?esc(p.phone):'No phone'}</small></div><button data-a="edit" data-v="${i}" aria-label="Edit ${esc(p.name)}">✎</button><button data-a="del" data-v="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')}</ul>
+  ${players.length>1?'<p class="note">Tip: add people in the order you sit. Hot Potato and Charades use it for turns.</p>':''}
+  <details id="imp"><summary>Add from your contacts</summary><div class="sec" style="padding-bottom:14px">
+    <p class="note">Run the "Pick Players" Shortcut, choose people from your contacts, then paste here. Your phone copies the list for you.</p>
+    <a class="btn ghost" href="shortcuts://run-shortcut?name=Pick%20Players" target="_blank" rel="noopener">Open Pick Players</a>
+    <textarea id="paste" class="copybox" placeholder="Paste here" aria-label="Pasted contacts"></textarea>
+    <button data-a="import">Import players</button><p class="note" id="impmsg"></p></div></details>
+  <div class="sec"><p class="lab">Groups</p>
+    <p class="note">Save a crew like "Roommates" or "Small group" and pick everyone in one tap on any game.</p>
+    ${groups.length?`<ul class="plist">${groups.map((g,i)=>`<li><div><b>${esc(g.name)}</b><small>${g.m.map(esc).join(', ')}</small></div><button data-a="gdel" data-v="${i}" aria-label="Delete group ${esc(g.name)}">×</button></li>`).join('')}</ul>`:''}
+    <form id="gf"><input id="gn" placeholder="Group name" maxlength="24" aria-label="Group name"><button type="submit">Save group</button></form>
+    <p class="note">Saves the players who are ticked right now (${playing().length}: ${playing().map(p=>esc(p.name)).join(', ')||'none'}). Tick people on any game page.</p></div>`,null,true);
+  acts={nav:v=>go(v),
+    del:v=>{players.splice(+v,1);savePlayers();editPlayers(back_to)},
+    gdel:v=>{groups.splice(+v,1);saveGroups();editPlayers(back_to)},
+    import:()=>{const raw=$('#paste').value;let n=0;
+      raw.split('|||').forEach(rec=>{const [nm,ph]=rec.split(':::').map(x=>(x||'').trim());if(!nm)return;const d=(ph||'').replace(/[^\d+]/g,'');const ex=players.find(p=>p.name.toLowerCase()===nm.toLowerCase());if(ex){if(d)ex.phone=d;ex.in=true}else players.push({name:nm.slice(0,24),phone:d,in:true});n++});
+      if(!n){$('#impmsg').textContent='Nothing to import. Paste the text the Shortcut copied.';return}
+      savePlayers();editPlayers(back_to);const m=$('#impmsg');$('#imp').open=true;m.textContent=`Added or updated ${n} player${n>1?'s':''}.`},
+    edit:v=>{const p=players[+v];$('#nm').value=p.name;$('#ph').value=p.phone||'';players.splice(+v,1);savePlayers();$('#nm').focus()}};
+  $('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value.trim(),m=playing().map(p=>p.name);if(!n||!m.length)return;const ex=groups.find(g=>g.name.toLowerCase()===n.toLowerCase());if(ex)ex.m=m;else groups.push({name:n,m});saveGroups();editPlayers(back_to)});
+  $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim(),ph=$('#ph').value.trim();if(!n)return;const ex=players.find(p=>p.name.toLowerCase()===n.toLowerCase());if(ex)ex.phone=ph||ex.phone;else players.push({name:n,phone:ph,in:true});savePlayers();editPlayers(back_to);$('#nm').focus()});
+}
+
+/* ---------- game page (mode, who's playing, settings) ---------- */
+function gamePage(id){
+  const g=G(id),c=cfg[id],keep=document.documentElement.dataset.g===id&&!!$('.poster');
+  const ps=playing(),secret=g.secret;
+  let s=`<div class="top"><button class="back" data-a="nav" data-v="home">‹ All games</button></div>
+  <div class="poster">${ART[id]}<div class="cap"><h1>${g.name}</h1><p>${esc(g.tag)}</p></div></div>
+  <details><summary>How to play</summary><ol>${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></details>`;
+  if(secret)s+=`<div class="sec"><p class="lab">How should everyone get their role?</p><div class="modes">
+    <button class="mode ${c.mode==='pass'?'on':''}" data-a="mode" data-v="pass"><b>Pass and play</b><span>One phone goes around. Each person peeks, then hides it.</span></button>
+    <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button></div></div>`;
+  if(id!=='forehead'){
+    if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length===ps.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip" data-a="grp" data-v="all">Everyone</button></div></div>`;
+    s+=`<div class="sec"><p class="lab">Who's playing? ${ps.length} selected${id==='mafia'?' (including the narrator)':''}</p><div class="chips">${players.map((p,i)=>`<button class="chip ${p.in!==false?'on':''}" data-a="tp" data-v="${i}" aria-pressed="${p.in!==false}">${esc(p.name)}</button>`).join('')}<button class="chip add" data-a="addp">+ Add or edit players</button></div>
+    ${c.mode==='text'&&secret&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their message or show it on this phone.</p>`:''}</div>`;
+  }
+  if(id==='imposter'){const max=Math.max(1,Math.floor((ps.length-1)/2));c.n=Math.min(Math.max(c.n,1),max);
+    s+=catPicker(c.cats,IMPCATS)+`<div class="card"><p class="lab">Imposters</p>${stepper('n',c.n,1,max)}<p class="lab">Tell the imposter the category?</p><div class="chips">${['Yes','No'].map(v=>`<button class="chip ${(c.hint?'Yes':'No')===v?'on':''}" data-a="hint" data-v="${v}">${v}</button>`).join('')}</div></div>`}
+  if(id==='faker'){const T={hands:'Raise hands',fingers:'Hold up fingers',point:'Point at someone',face:'Make a face'};
+    s+=`<div class="sec"><p class="lab">Prompt types</p><div class="chips">${Object.keys(T).map(k=>`<button class="chip ${c.types.includes(k)?'on':''}" data-a="type" data-v="${k}">${T[k]}</button>`).join('')}</div></div>`}
+  if(id==='charades'||id==='potato'){s+=catPicker(c.cats,id==='charades'?CHCATS:WORDCATS);
+    s+=`<div class="card"><p class="lab">Teams</p>${teamCard(ensureTeams())}<button class="ghost small" data-a="mix">Shuffle teams</button></div>`;
+    s+=id==='charades'?`<div class="card"><p class="lab">Seconds per turn</p>${opts('time',[45,60,90],c.time)}</div>`:`<div class="card"><p class="lab">Play to</p>${stepper('target',c.target,3,15)}</div>`}
+  if(id==='gibberish'){s+=catPicker(c.cats,Object.keys(GIBCATS))+`<div class="card"><p class="lab">Teams</p>${teamCard(ensureTeams())}<button class="ghost small" data-a="mix">Shuffle teams</button></div><div class="card"><p class="lab">Seconds per turn</p>${opts('time',[45,60,90],c.time)}</div>`}
+  if(id==='forehead'){s+=catPicker(c.cats,WORDCATS.concat('Actions'))+`<div class="card"><p class="lab">Seconds</p>${opts('time',[45,60,90],c.time)}</div>`}
+  if(id==='mafia'){
+    if(!ps.some(p=>p.name===c.narr))c.narr=ps[0]?ps[0].name:'';
+    const n=ps.length-1,auto=Math.max(1,Math.floor(n/4)),maxM=Math.max(1,Math.floor((n-1)/2));if(!c.mafia||c.mafia>maxM)c.mafia=Math.min(auto,maxM);
+    s+=`<div class="sec"><p class="lab">Narrator (sits out and runs the night)</p><div class="pick">${ps.map((p,i)=>`<button class="${p.name===c.narr?'on':''}" data-a="narr" data-v="${players.indexOf(p)}">${esc(p.name)}</button>`).join('')}</div></div>
+    <div class="card"><p class="lab">Mafia (suggested for ${Math.max(n,0)} players: ${auto})</p>${stepper('mafia',c.mafia,1,maxM)}<p class="lab">Special roles</p><div class="chips"><button class="chip ${c.doctor?'on':''}" data-a="flag" data-v="doctor">Doctor</button><button class="chip ${c.detective?'on':''}" data-a="flag" data-v="detective">Detective</button></div></div>`}
+  if(id==='gibberish')s+=`<button class="ghost" data-a="rate">Rate cards (testing mode)</button>`;
+  const need=g.min&&ps.length<g.min;
+  s+=`<button class="go" data-a="start" ${need?'disabled':''}>${need?`Select at least ${g.min} players`:startLabel(id)}</button>`;
+  menu=true;show(s,id,keep);
+  acts={...navActs,
+    mode:v=>{c.mode=v;saveCfg();gamePage(id)},
+    tp:v=>{const p=players[+v];p.in=p.in===false;savePlayers();gamePage(id)},
+    addp:()=>editPlayers(id),rate:()=>gbRate(),
+    grp:v=>{const m=v==='all'?null:groups[+v].m;players.forEach(p=>p.in=!m||m.includes(p.name));savePlayers();gamePage(id)},
+    cat:v=>{const all=v==='__all';c.cats=all?[]:(c.cats.includes(v)?c.cats.filter(x=>x!==v):[...c.cats,v]);saveCfg();gamePage(id)},
+    dec:k=>{c[k]--;saveCfg();gamePage(id)},inc:k=>{c[k]++;saveCfg();gamePage(id)},
+    opt:v=>{const [k,val]=v.split('|');c[k]=+val;saveCfg();gamePage(id)},
+    hint:v=>{c.hint=v==='Yes';saveCfg();gamePage(id)},
+    type:k=>{c.types=c.types.includes(k)?c.types.filter(x=>x!==k):[...c.types,k];if(!c.types.length)c.types=[k];saveCfg();gamePage(id)},
+    narr:v=>{c.narr=players[+v].name;saveCfg();gamePage(id)},
+    flag:k=>{c[k]=!c[k];saveCfg();gamePage(id)},
+    mix:()=>{makeTeams();gamePage(id)},
+    start:()=>({imposter:impPlay,faker:fakPlay,charades:()=>{teams.forEach(t=>{t.score=0;t.turn=0});chTurn=0;chNext()},potato:()=>{teams.forEach(t=>t.score=0);hpRound()},gibberish:()=>{teams.forEach(t=>{t.score=0;t.turn=0});gbTurn=0;gbNext()},mafia:mafPlay,forehead:fhRun})[id]()};
+}
+const startLabel=id=>({imposter:cfg.imposter.mode==='text'?'Text the roles':'Deal the roles',faker:cfg.faker.mode==='text'?'Text the prompts':'Deal the prompts',mafia:cfg.mafia.mode==='text'?'Text the roles':'Deal the roles',charades:'Start Charades',gibberish:'Start Gibberish',potato:'Start Hot Potato',forehead:'Start Forehead'})[id];
+const stepper=(k,v,min,max)=>`<div class="step"><button class="ghost" data-a="dec" data-v="${k}" ${v<=min?'disabled':''} aria-label="Fewer">−</button><b>${v}</b><button class="ghost" data-a="inc" data-v="${k}" ${v>=max?'disabled':''} aria-label="More">+</button></div>`;
+const opts=(k,list,cur)=>`<div class="chips">${list.map(v=>`<button class="chip ${v===cur?'on':''}" data-a="opt" data-v="${k}|${v}">${v}</button>`).join('')}</div>`;
+const catPicker=(sel,all)=>{sel=sel.filter(c=>all.includes(c));return `<div class="sec"><p class="lab">Categories ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${all.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c==='Bible acted'?'Bible & Faith':c)}</button>`).join('')}</div></div>`};
+
+/* ---------- pass-and-play reveal ---------- */
+function reveal(list,done,id){
+  let i=0;
+  const pass=()=>{const p=list[i];
+    show(`<div class="top"><span class="tag">${i+1} of ${list.length}</span></div><div class="full"><p class="mute">Pass the phone to</p><p class="disp big">${esc(p.name)}</p><p class="mute">Only ${esc(p.name)} looks.</p><button data-a="see">I'm ${esc(p.name)}. Show me</button></div>`,id);
+    acts={see:secret,quit:()=>gamePage(id)}};
+  const secret=()=>{const p=list[i];
+    show(`<div class="full"><div class="secret">${p.html}</div><p class="mute">Got it? Hide it before you pass.</p><button data-a="hide">${i<list.length-1?'Hide and pass':'Hide. Everyone has seen it'}</button></div>`,id);
+    acts={hide:()=>{i++;i<list.length?pass():done()}}};
+  pass();
+}
+
+/* ---------- text-roles mode ---------- */
+const ONSITE=location.hostname.endsWith('github.io');
+const APP_URL=ONSITE?location.origin+location.pathname:'https://claude.ai/artifact/X9pagsRb4k499KWm3HTz48';
+const KEY=[112,116,112,45,50,54];
+const enc=s=>Array.from(new TextEncoder().encode(s),(b,i)=>(b^KEY[i%KEY.length]).toString(16).padStart(2,'0')).join('');
+const dec=h=>new TextDecoder().decode(new Uint8Array(h.match(/../g).map((x,i)=>parseInt(x,16)^KEY[i%KEY.length])));
+const digits=p=>String(p||'').replace(/[^\d+]/g,'');
+function sendRoles(rows,id,after){
+  const g=G(id);
+  let roundNo=(store.get('ptp.round',0)||0)+1;store.set('ptp.round',roundNo);
+  const wall=r=>`\u{1F92B} Round ${roundNo} \u00B7 ${g.name}\nFor ${r.player}'s eyes only. Scroll down when nobody's looking \u2193\n`+Array(32).fill('\u00B7').join('\n')+`\n\n${r.text}`;
+  const msg=r=>cfg.hide?`${g.name} (Pass the Phone): tap for your secret role. Don't show anyone. ${APP_URL}#r-${enc(id+'|'+r.player+'|'+r.text)}`:wall(r);
+  const sent=new Set();
+  const draw_=()=>{
+    const payload=rows.map(r=>{const p=players.find(x=>x.name===r.player)||{};const ph=digits(p.phone);return ph?ph+':::'+msg(r):''}).filter(Boolean).join('|||');
+    const nPh=payload?payload.split('|||').length:0;
+    const allLink=payload?'shortcuts://run-shortcut?name='+encodeURIComponent('Text Roles')+'&input=text&text='+encodeURIComponent(payload):'';
+    show(`<h2>Send the roles</h2>
+    <p class="mute">Tap Text next to each person. Your messages app opens with it ready, then hit send. If texting doesn't open, use Copy and paste it into a chat.</p>
+    <div class="card"><div class="row" style="align-items:center"><p style="flex:3 1 200px"><b>Hide roles from me</b><br><span class="note">${cfg.hide?'Each text holds a private link that shows the role. Your friends need access to this app\'s link.':'The role sits at the bottom of the text, below a long blank wall, so it stays out of sight in your message list.'}</span></p><button class="small ${cfg.hide?'':'ghost'}" data-a="hide" aria-pressed="${cfg.hide}">${cfg.hide?'On':'Off'}</button></div></div>
+    ${allLink?`<button data-a="all" style="min-height:60px;font-size:19px">Send all at once (${nPh} texts)</button><div id="allmsg"></div><p class="note">Uses your "Text Roles" Shortcut to send every text for you. Players without a number are skipped.</p>`:''}
+    <ul class="plist send">${rows.map((r,i)=>{const p=players.find(x=>x.name===r.player)||{};const ph=digits(p.phone);return `<li class="${sent.has(i)?'done':''}"><div><b>${esc(r.player)}</b><small>${ph?esc(p.phone):'No phone saved'}</small></div><div class="acts">${ph?`<a class="btn" data-a="sent" data-v="${i}" href="sms:${esc(ph)}?&body=${encodeURIComponent(msg(r))}" target="_blank" rel="noopener">Text (you tap send)</a>`:''}<button class="ghost" data-a="copy" data-v="${i}">Copy</button><button class="ghost" data-a="here" data-v="${i}">Show here</button></div><div id="cb${i}" style="width:100%"></div></li>`}).join('')}</ul>
+    <button data-a="next" style="min-height:60px">${sent.size>=rows.length?'Everyone has it. Continue':'Continue to the game'}</button>`,id,true);
+    acts={quit:()=>gamePage(id),
+      all:(v,b)=>{const box=$('#allmsg');
+        const okMsg=()=>{box.innerHTML=ONSITE?`<p class="card"><b>Opening Text Roles…</b> It sends all ${nPh} texts. If it didn't open, open the Shortcuts app and run Text Roles: the texts are already copied.</p>`
+          :`<div class="card"><p><b>✓ Copied ${nPh} texts.</b> Now run your <b>Text Roles</b> Shortcut (open the Shortcuts app, or double-tap the back of your phone if you set up Back Tap). It sends them all.</p><a class="btn ghost small" href="${esc(allLink)}" target="_blank" rel="noopener">Try opening it automatically</a></div>`};
+        const fail=()=>{box.innerHTML=`<div class="card"><p>Couldn't copy automatically. Press and hold the box, tap Copy, then run Text Roles.</p><textarea class="copybox" readonly>${esc(payload)}</textarea></div>`;const t=box.querySelector('textarea');t.focus();t.select()};
+        const go=()=>{okMsg();if(ONSITE){rows.forEach((r,i)=>{const p=players.find(x=>x.name===r.player)||{};if(digits(p.phone))sent.add(i)});location.href=allLink}};
+        try{navigator.clipboard.writeText(payload).then(go,()=>{if(ONSITE){location.href=allLink;okMsg()}else fail()})}catch(e){if(ONSITE){location.href=allLink;okMsg()}else fail()}},
+      hide:()=>{cfg.hide=!cfg.hide;saveCfg();draw_()},
+      sent:v=>{sent.add(+v);setTimeout(()=>{const li=app.querySelectorAll('.send li')[+v];li&&li.classList.add('done')},50)},
+      copy:(v,b)=>{const t=msg(rows[+v]);sent.add(+v);const ok=()=>{b.textContent='Copied';b.closest('li').classList.add('done')};
+        try{navigator.clipboard.writeText(t).then(ok,()=>fallback(v,t))}catch(e){fallback(v,t)}},
+      here:v=>{const r=rows[+v];show(`<div class="full"><p class="mute">For ${esc(r.player)} only</p><div class="secret"><h2 style="font-size:clamp(22px,6vw,30px)">${esc(r.text)}</h2></div><button data-a="ok">Hide it</button></div>`,id);acts={ok:()=>{sent.add(+v);draw_()}}},
+      next:after};
+  };
+  const fallback=(v,t)=>{const box=$('#cb'+v);box.innerHTML=`<textarea class="copybox" readonly>${esc(t)}</textarea><p class="note">Press and hold to copy.</p>`;const ta=box.querySelector('textarea');ta.focus();ta.select()};
+  draw_();
+}
+function openLink(){
+  const m=location.hash.match(/^#r-([0-9a-f]+)$/);if(!m)return false;
+  let id='home',who='',text='';try{[id,who,...text]=dec(m[1]).split('|');text=text.join('|')}catch(e){return false}
+  if(!THEMES[id])id='home';
+  show(`<div class="full"><p class="mute">${esc((G(id)||{name:'Pass the Phone'}).name)}</p><p class="disp big">${esc(who)}</p><p class="mute">Make sure nobody is looking.</p><button data-a="rev">Show my secret</button></div>`,id);
+  acts={rev:()=>{show(`<div class="full"><p class="mute">${esc(who)}, your secret</p><div class="secret"><h2 style="font-size:clamp(22px,6vw,30px)">${esc(text)}</h2></div><button data-a="hide">Hide it</button></div>`,id);acts={hide:()=>{show(`<div class="full"><h2>Hidden</h2><p class="mute">Put your phone away and play. Open the link again if you forget.</p><button data-a="re">Show again</button><button class="ghost" data-a="home">Open the games</button></div>`,id);acts={re:openLink,home:()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()}}}}}};
+  return true;
+}
+function deliver(id,d,html,after){
+  if(cfg[id].mode==='text')sendRoles(d,id,after);
+  else reveal(d.map(x=>({name:x.player,html:html(x)})),after,id);
+}
+
+/* ---------- Imposter ---------- */
+function impPlay(){
+  const id='imposter',c=cfg.imposter,ps=playing().map(p=>p.name),d=deal(id,ps,c),imps=d.filter(x=>x.role==='imposter').map(x=>x.player);
+  deliver(id,d,x=>x.role==='imposter'
+    ?`<p class="k">Your role</p><h2>You're the imposter</h2><p>${c.hint?`Category: <b>${esc(x.cat)}</b>. `:''}Blend in. Work out the word.</p>`
+    :`<p class="k">Secret word</p><h2>${esc(x.word)}</h2><p>Category: ${esc(x.cat)}. Someone here doesn't know it.</p>`,()=>{
+    const first=rnd(ps);
+    show(`<div class="full"><h2>Everyone's in</h2><p><b style="color:var(--acc)">${esc(first)}</b> starts. One clue word each, two laps, then vote.</p><div class="timer" id="t">3:00</div><div class="row" style="width:100%"><button class="ghost" data-a="tm">Start 3:00 timer</button><button data-a="rev">Reveal the imposter</button></div></div>`,id);
+    acts={tm:(v,b)=>{b.disabled=true;keepAwake();countdown(180,$('#t'))},rev:()=>{
+      show(`<div class="full"><p class="mute">The imposter${imps.length>1?'s were':' was'}</p><p class="disp big">${imps.map(esc).join(' & ')}</p><p>The word was <b>${esc(d[0].word)}</b>.</p><button data-a="again">Next round</button><button class="ghost" data-a="nav" data-v="imposter">Change settings</button></div>`,id);
+      acts={...navActs,again:impPlay}}}});
+}
+
+/* ---------- Odd One Out ---------- */
+function fakPlay(){
+  const id='faker',d=deal(id,playing().map(p=>p.name),cfg.faker),q=d[0].prompt,fk=d.filter(x=>x.role==='faker').map(x=>x.player);
+  deliver(id,d,x=>x.role==='faker'?`<p class="k">Your role</p><h2>You're the faker</h2><p>No prompt for you. When the countdown ends, watch and copy fast.</p>`:`<p class="k">Your prompt</p><h2 style="font-size:clamp(22px,6.5vw,30px)">${esc(q)}</h2><p>Don't do it yet. Wait for the countdown.</p>`,()=>{
+    show(`<div class="full"><h2>Ready?</h2><p>Phone in the middle. Everyone acts on GO.</p><p class="disp big" id="cd">&nbsp;</p><button data-a="cd">Count down</button></div>`,id);
+    acts={cd:(v,b)=>{b.disabled=true;let n=3;const el=$('#cd');el.textContent=n;tone(660);const t=setInterval(()=>{n--;if(n>0){el.textContent=n;tone(660)}else{clearInterval(t);el.textContent='GO!';tone(1200,.3);
+      timers.push(setTimeout(()=>{show(`<div class="full"><p class="mute">The prompt was</p><h2>${esc(q)}</h2><p>Who looked off? Argue it out, then vote.</p><button data-a="rev">Reveal the faker</button></div>`,id);
+        acts={rev:()=>{show(`<div class="full"><p class="mute">The faker was</p><p class="disp big">${fk.map(esc).join(' & ')}</p><button data-a="again">Next round</button><button class="ghost" data-a="nav" data-v="faker">Change settings</button></div>`,id);acts={...navActs,again:fakPlay}}}},1800))}},800);timers.push(t)}};
+  });
+}
+
+/* ---------- teams ---------- */
+let teams=null,teamKey='';
+function makeTeams(){const s=shuffle(playing().map(p=>p.name));teams=[{name:'Team 1',m:[],score:0,turn:0},{name:'Team 2',m:[],score:0,turn:0}];s.forEach((p,i)=>teams[i%2].m.push(p));teamKey=playing().map(p=>p.name).sort().join('|')}
+function ensureTeams(){if(!teams||teamKey!==playing().map(p=>p.name).sort().join('|'))makeTeams();return teams}
+const teamCard=ts=>`<div class="score">${ts.map(t=>`<div><b>${t.score}</b>${esc(t.name)}<small>${t.m.length?t.m.map(esc).join(', '):'Anyone'}</small></div>`).join('')}</div>`;
+
+/* ---------- Charades ---------- */
+let chTurn=0;
+function chNext(){
+  const id='charades',t=teams[chTurn%2],actor=t.m.length?t.m[t.turn%t.m.length]:'';
+  show(`${back(id,'Settings')}${teamCard(teams)}<div class="full"><p class="mute">${esc(t.name)}'s turn${actor?'. Actor:':''}</p>${actor?`<p class="disp big">${esc(actor)}</p>`:`<p class="disp big">${esc(t.name)}</p>`}<p class="mute">Only the actor looks at the screen.</p><button data-a="go">Start ${cfg.charades.time} seconds</button></div>`,id);
+  acts={...navActs,go:()=>chRun(t)};
+}
+function chRun(t){
+  const id='charades',deck=pool(cfg.charades.cats,CHCATS,chList),got=[],skip=[];let w=draw('ch',deck);keepAwake();
+  show(`<div class="full"><div class="timer" id="t"></div><p class="word" id="w">${esc(w)}</p><div class="row" style="width:100%"><button class="ghost" data-a="skip">Skip</button><button data-a="got">Got it</button></div><p class="mute" id="c">0 points</p></div>`,id);
+  const nx=()=>{w=draw('ch',deck);$('#w').textContent=w;$('#c').textContent=got.length+(got.length===1?' point':' points')};
+  acts={got:()=>{got.push(w);tone(1200,.15);nx()},skip:()=>{skip.push(w);tone(300,.1);nx()}};
+  countdown(cfg.charades.time,$('#t'),()=>{t.score+=got.length;t.turn++;chTurn++;
+    show(`<div class="full"><h2>Time!</h2><p class="disp big">+${got.length}</p><div class="secret res"><p class="k">Got it</p><p>${got.map(esc).join(', ')||'None'}</p><p class="k">Skipped</p><p>${[...skip,w].map(esc).join(', ')}</p></div><button data-a="n">Next team</button><button class="ghost" data-a="nav" data-v="home">End game</button></div>`,id);
+    acts={...navActs,n:chNext}});
+}
+
+/* ---------- Gibberish ---------- */
+let gbTurn=0;
+function gbNext(){
+  const id='gibberish',t=teams[gbTurn%2],rd=t.m.length?t.m[t.turn%t.m.length]:'';
+  show(`${back(id,'Settings')}${teamCard(teams)}<div class="full"><p class="mute">${esc(t.name)}'s turn${rd?'. Reader:':''}</p><p class="disp big">${esc(rd||t.name)}</p><p class="mute">Read each phrase out loud. Your team guesses the real phrase.</p><button data-a="go">Start ${cfg.gibberish.time} seconds</button></div>`,id);
+  acts={...navActs,go:()=>gbRun(t)};
+}
+function gbRun(t){
+  const id='gibberish',ks=cfg.gibberish.cats.filter(c=>GIBCATS[c]).map(c=>GIBCATS[c]),deck=GIB.filter(g=>!ks.length||ks.includes(g.k)),got=[],skip=[];
+  const pick=()=>{const q=draw('gb',deck.map(g=>g.q));return deck.find(g=>g.q===q)};let g=pick();keepAwake();
+  show(`<div class="full"><div class="timer" id="t"></div><p class="word" id="w">${esc(g.q)}</p><button class="ghost small" data-a="peek" id="pk">Hint</button><div class="row" style="width:100%"><button class="ghost" data-a="skip">Skip</button><button data-a="got">Got it</button></div><p class="mute" id="c">0 points</p></div>`,id);
+  const nx=()=>{g=pick();$('#w').textContent=g.q;$('#pk').textContent='Hint';$('#pk').dataset.n='0';$('#c').textContent=got.length+(got.length===1?' point':' points')};
+  acts={peek:(v,b)=>{const n=+(b.dataset.n||0);b.textContent=n?'Answer: '+g.a:'Hint: '+g.h+' (tap for answer)';b.dataset.n=n+1},got:()=>{got.push(g);tone(1200,.15);nx()},skip:()=>{skip.push(g);tone(300,.1);nx()}};
+  countdown(cfg.gibberish.time,$('#t'),()=>{t.score+=got.length;t.turn++;gbTurn++;
+    show(`<div class="full"><h2>Time!</h2><p class="disp big">+${got.length}</p><div class="secret res"><p class="k">Got it</p>${got.map(x=>`<p>${esc(x.q)} = <b>${esc(x.a)}</b></p>`).join('')||'<p>None</p>'}<p class="k">Missed</p>${[...skip,g].map(x=>`<p>${esc(x.q)} = <b>${esc(x.a)}</b></p>`).join('')}</div><button data-a="n">Next team</button><button class="ghost" data-a="nav" data-v="home">End game</button></div>`,id);
+    acts={...navActs,n:gbNext}});
+}
+
+/* ---------- Gibberish testing mode ---------- */
+const gkey=g=>g.a.toLowerCase().replace(/[^a-z]/g,'');
+function gbRate(all){
+  const id='gibberish',R=store.get('ptp.gibrate',{});
+  const todo=all?GIB.slice():GIB.filter(g=>!R[gkey(g)]);
+  const done=GIB.filter(g=>R[gkey(g)]).length,up=GIB.filter(g=>(R[gkey(g)]||{}).v==='up').length;
+  if(!todo.length){
+    show(`<div class="full"><h2>All ${GIB.length} cards rated</h2><p>${up} good, ${done-up} bad. Your ratings are saved, so Claude can read them.</p><button data-a="copy">Copy my ratings</button><button class="ghost" data-a="again">Re-rate from the start</button><button class="ghost" data-a="back">Back to Gibberish</button><textarea class="copybox" id="cb" hidden readonly></textarea></div>`,id);
+    acts={copy:(v,b)=>copyR(b),again:()=>gbRate(true),back:()=>gamePage(id)};return}
+  const g=todo[0];
+  show(`<div class="sec"><p class="lab">Testing mode · ${done} of ${GIB.length} rated · ${up} good</p></div>
+  <div class="full" style="flex:1"><p class="word" style="font-size:clamp(32px,10vw,56px)">${esc(g.q)}</p>
+  <p class="mute">Read it out loud. Can you hear the phrase?</p>
+  <button class="ghost small" data-a="ans" id="an">Show answer</button>
+  <div class="row" style="width:100%"><button class="ghost" data-a="v" data-v="down">👎 Bad</button><button data-a="v" data-v="up">👍 Good</button></div>
+  <input id="nt" placeholder="Note (optional): too easy, sounds off..." aria-label="Note" style="width:100%;flex:none">
+  <div class="row" style="width:100%"><button class="ghost small" data-a="skip">Skip for now</button><button class="ghost small" data-a="copy">Copy my ratings</button></div>
+  <textarea class="copybox" id="cb" hidden readonly></textarea></div>`,id);
+  acts={ans:(v,b)=>{b.textContent=g.a+(g.h?' · '+g.h:'')},
+    v:v=>{const r={v,note:$('#nt').value.trim(),q:g.q,a:g.a,t:Date.now()};R[gkey(g)]=r;store.set('ptp.gibrate',R);tone(v==='up'?1100:300,.1);
+      try{gdb&&gdb.doc('gibRatings/'+gkey(g)).set(r).catch(()=>{})}catch(e){}gbRate()},
+    skip:()=>{const k=gkey(g);GIB.push(GIB.splice(GIB.indexOf(g),1)[0]);gbRate(all)},
+    copy:(v,b)=>copyR(b)};
+}
+function copyR(b){const R=store.get('ptp.gibrate',{});const t=Object.values(R).map(r=>`${r.v==='up'?'GOOD':'BAD'} | ${r.q} = ${r.a}${r.note?' | '+r.note:''}`).join('\n')||'No ratings yet';
+  const fb=()=>{const c=$('#cb');c.hidden=false;c.value=t;c.focus();c.select()};
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},fb)}catch(e){fb()}}
+
+/* ---------- Hot Potato ---------- */
+function hpRound(){
+  const id='potato';
+  show(`${back(id,'Settings')}${teamCard(teams)}<div class="full"><h2>Next round</h2><p>First to ${cfg.potato.target}. Whoever starts, tap and begin describing.</p><button data-a="go">Start round</button></div>`,id);
+  acts={...navActs,go:hpRun};
+}
+function hpRun(){
+  const id='potato',deck=pool(cfg.potato.cats,WORDCATS,c=>CATS[c]),total=(35+Math.random()*35)*1000,end=Date.now()+total;keepAwake();
+  show(`<div class="full"><p class="mute">Describe it. Don't say it.</p><p class="word" id="w">${esc(draw('hp',deck))}</p><button data-a="n" style="min-height:110px;font-size:26px;width:100%">Got it. Next</button><p class="mute">Then pass to the next person.</p></div>`,id);
+  acts={n:()=>{$('#w').textContent=draw('hp',deck);tone(900,.06)}};
+  const tick=()=>{const left=end-Date.now();if(left<=0){buzz();return hpEnd()}tone(left<total*.25?1100:left<total*.6?900:700,.05,.12);timers.push(setTimeout(tick,left<total*.25?220:left<total*.6?480:900))};tick();
+}
+function hpEnd(){
+  const id='potato';
+  show(`<div class="full"><h1>BUZZ!</h1><p>Who was holding the phone?</p>${teams.map((t,i)=>`<button data-a="lose" data-v="${i}">${esc(t.name)} had it</button>`).join('')}</div>`,id);
+  acts={lose:v=>{const w=teams[1-v];w.score++;tone(1200,.2);
+    if(w.score>=cfg.potato.target){show(`<div class="full"><p class="mute">Winner</p><p class="disp big">${esc(w.name)}</p><p>${w.m.map(esc).join(', ')}</p><button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="home">All games</button></div>`,id);acts={...navActs,again:()=>{teams.forEach(t=>t.score=0);hpRound()}}}
+    else hpRound()}};
+}
+
+/* ---------- Mafia ---------- */
+let M=null;
+function mafPlay(){
+  const id='mafia',c=cfg.mafia,ps=playing().map(p=>p.name).filter(p=>p!==c.narr),d=deal(id,ps,c);
+  M={roles:Object.fromEntries(d.map(x=>[x.player,x.role])),alive:ps.slice(),night:1};
+  deliver(id,d,x=>`<p class="k">Your role</p><h2>${x.role}</h2><p>${esc(x.text.replace(/^You are (the |a )?[A-Z]+\. /,''))}</p>`,()=>{
+    if(c.mode==='text')return mafStep('sleep');
+    show(`<div class="full"><p class="mute">Everyone has a role. Pass the phone to the narrator</p><p class="disp big">${esc(c.narr)}</p><button data-a="ok">I'm the narrator</button></div>`,id);
+    acts={ok:()=>mafStep('sleep')}});
+}
+function mafWin(){const m=M.alive.filter(p=>M.roles[p]==='Mafia').length,t=M.alive.length-m;return m===0?'Town':m>=t?'Mafia':null}
+function mafStep(s,data={}){
+  const id='mafia',has=r=>M.alive.some(p=>M.roles[p]===r);
+  const list=(act,skip)=>`<div class="pick">${M.alive.map((p,i)=>`<button data-a="${act}" data-v="${i}">${esc(p)}</button>`).join('')}${skip?`<button data-a="${act}" data-v="-1">${skip}</button>`:''}</div>`;
+  const who=v=>+v<0?null:M.alive[+v];
+  const day=['dawn','vote','out'].includes(s);
+  const head=`<div class="top"><span class="tag">${day?'Day':'Night'} ${M.night}</span><div class="grow"></div><button class="ghost small" data-a="roles">Show roles</button></div><div class="card" id="rl" hidden>${Object.keys(M.roles).map(p=>`<p>${M.alive.includes(p)?esc(p):`<s>${esc(p)}</s>`}: <b>${M.roles[p]}</b></p>`).join('')}</div>`;
+  const common={roles:()=>{const b=$('#rl');b.hidden=!b.hidden},quit:()=>gamePage(id)};
+  const page=b=>show(head+b,id);
+  if(s==='sleep'){page(`<p class="script">Read aloud: "Night falls. Everyone close your eyes."</p><button data-a="n">Everyone's eyes are closed</button>`);acts={...common,n:()=>mafStep('mafia')}}
+  if(s==='mafia'){page(`<p class="script">"Mafia, open your eyes. Silently choose who to eliminate."</p><p class="note">Tap who they point at.</p>${list('k')}`);acts={...common,k:v=>{data.kill=who(v);tone(500);mafStep(has('Doctor')?'doctor':has('Detective')?'detective':'dawn',data)}}}
+  if(s==='doctor'){page(`<p class="script">"Mafia, close your eyes. Doctor, open your eyes. Who will you save?"</p>${list('k')}`);acts={...common,k:v=>{data.save=who(v);tone(500);mafStep(has('Detective')?'detective':'dawn',data)}}}
+  if(s==='detective'){page(`<p class="script">"${has('Doctor')?'Doctor':'Mafia'}, close your eyes. Detective, open your eyes. Point at someone you suspect."</p>${list('k')}<p class="script" id="ans" style="color:var(--acc)"></p><button data-a="n" id="nx" hidden>"Detective, close your eyes"</button>`);
+    acts={...common,k:v=>{const p=who(v);$('#ans').textContent=`Nod to the detective: ${p} is ${M.roles[p]==='Mafia'?'MAFIA (thumbs up)':'NOT Mafia (thumbs down)'}.`;$('#nx').hidden=false},n:()=>mafStep('dawn',data)}}
+  if(s==='dawn'){const saved=!data.kill||data.kill===data.save;if(!saved)M.alive=M.alive.filter(p=>p!==data.kill);const w=mafWin();
+    page(`<p class="script">"Everyone, open your eyes."</p><div class="full" style="flex:0"><p class="disp big">${saved?'Nobody died':esc(data.kill)+' is dead'}</p><p>${saved?'The doctor got there in time.':'They are out. No talking from the grave.'}</p></div><button data-a="n">${w?'See who won':'Start the day'}</button>`);
+    acts={...common,n:()=>w?mafEnd(w):mafStep('vote')}}
+  if(s==='vote'){page(`<p class="script">"Talk it out. Who is Mafia? Then vote."</p><div class="timer" id="t">2:00</div><button class="ghost small" data-a="tm">Start 2:00 timer</button><p class="note">Tap who the town voted out.</p>${list('k','No one')}`);
+    acts={...common,tm:(v,b)=>{b.disabled=true;countdown(120,$('#t'))},k:v=>{const p=who(v);if(p)M.alive=M.alive.filter(x=>x!==p);const w=mafWin();
+      page(`<div class="full" style="flex:0">${p?`<p class="disp big">${esc(p)} is out</p><p>They were <b>${M.roles[p]}</b>.</p>`:'<p class="disp big">Nobody voted out</p>'}</div><button data-a="n">${w?'See who won':'Night '+(M.night+1)}</button>`);
+      acts={...common,n:()=>{if(w)return mafEnd(w);M.night++;mafStep('sleep')}}}}}
+}
+function mafEnd(w){
+  show(`<div class="full"><p class="mute">Game over</p><p class="disp big">${w} wins</p><div class="secret res">${Object.keys(M.roles).map(p=>`<p>${esc(p)}: <b>${M.roles[p]}</b></p>`).join('')}</div><button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="home">All games</button></div>`,'mafia');
+  acts={...navActs,again:mafPlay};
+}
+
+/* ---------- Forehead ---------- */
+function fhRun(){
+  const id='forehead',deck=pool(cfg.forehead.cats,WORDCATS.concat('Actions'),c=>CATS[c]||ACT[c]),got=[],pass=[];let w='';keepAwake();
+  show(`<div class="full"><p>Phone on your forehead, screen out</p><p class="disp big" id="cd">3</p></div>`,id);
+  let n=3;tone(660);
+  const t=setInterval(()=>{n--;if(n>0){$('#cd').textContent=n;tone(660)}else{clearInterval(t);play()}},1000);timers.push(t);
+  function play(){
+    w=draw('fh',deck);
+    show(`<div class="zones" id="z"><button data-a="no" aria-label="Pass"></button><button data-a="ok" aria-label="Got it"></button><div class="mid"><div class="timer" id="t"></div><p class="word" id="w">${esc(w)}</p></div><div class="hint"><span>‹ Pass</span><span>Got it ›</span></div></div>`,id);
+    const z=$('#z'),flash=k=>{z.classList.add(k);setTimeout(()=>z.classList.remove(k),250)},nx=()=>{w=draw('fh',deck);$('#w').textContent=w};
+    acts={ok:()=>{got.push(w);flash('ok');tone(1200,.15);nx()},no:()=>{pass.push(w);flash('no');tone(300,.12);nx()}};
+    countdown(cfg.forehead.time,$('#t'),()=>{
+      show(`<div class="full"><h2>Time!</h2><p class="disp big">${got.length} right</p><div class="secret res"><p class="k">Got it</p><p>${got.map(esc).join(', ')||'None'}</p><p class="k">Passed</p><p>${pass.map(esc).join(', ')||'None'}</p></div><button data-a="again">Next player</button><button class="ghost" data-a="nav" data-v="forehead">Change categories</button></div>`,id);
+      acts={...navActs,again:fhRun}});
+  }
+}
+
+let exitT=null;
+$('#exit').addEventListener('click',()=>{const ex=$('#exit');
+  if(!ex.classList.contains('sure')){ex.classList.add('sure');ex.textContent='Tap again to exit';clearTimeout(exitT);exitT=setTimeout(()=>{ex.classList.remove('sure');ex.textContent='✕ Exit'},3000);return}
+  clearTimeout(exitT);const g=document.documentElement.dataset.g;
+  if(/^#r-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  G(g)?gamePage(g):home()});
+window.PTP={DATA,deal};
+window.addEventListener('hashchange',()=>{openLink()});
+if(!openLink())home();
+}
+</script>
+</body>
+</html>
