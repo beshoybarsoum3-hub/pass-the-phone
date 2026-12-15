@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797306078">
+<meta name="ptp-version" content="1797311929">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -2060,6 +2060,28 @@ $('#exit').addEventListener('click',()=>{const ex=$('#exit');
   G(g)?gamePage(g):home()});
 window.PTP={DATA,deal};
 window.addEventListener('hashchange',()=>{openLink()||openJoin()||openMystery()||openKey()||openDraw()||openSignup()});
+/* themed background patterns */
+(()=>{const P=(w,h,b)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${b}</svg>`)}")`;
+const D={
+imposter:'radial-gradient(80% 40% at 85% 0,rgba(255,46,77,.18),transparent 70%),radial-gradient(120% 60% at 50% 110%,rgba(0,0,0,.55),transparent 70%),'+P(64,32,"<g fill='none' stroke='rgba(255,255,255,.07)' stroke-width='2'><path d='M0 1H64M0 17H64M16 1V17M48 1V17M32 17V33'/></g><rect x='18' y='3' width='28' height='12' fill='rgba(255,255,255,.018)'/><rect x='2' y='19' width='28' height='12' fill='rgba(0,0,0,.12)'/>"),
+faker:'radial-gradient(60% 30% at 100% 0,#f9d56e,transparent 70%),'+P(16,16,"<g fill='rgba(29,26,20,.09)'><circle cx='4' cy='4' r='2.2'/><circle cx='12' cy='12' r='2.2'/></g>"),
+charades:'radial-gradient(45% 40% at 50% 0,rgba(255,209,102,.26),transparent 75%),linear-gradient(transparent 70%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(255,110,110,.07) 22px,rgba(0,0,0,.3) 44px)',
+potato:'radial-gradient(40% 25% at 50% 18%,rgba(255,220,150,.35),transparent 70%),repeating-conic-gradient(from 0deg at 50% 18%,rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg)',
+mafia:'radial-gradient(60% 35% at 80% 0,rgba(241,214,184,.14),transparent 70%),repeating-linear-gradient(90deg,transparent 0 17px,rgba(241,214,184,.07) 17px 18px)',
+gibberish:'radial-gradient(70% 40% at 50% 0,#5fd0ff,transparent 70%),'+P(140,140,"<g fill='rgba(255,255,255,.16)'><path d='M16 14h44a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9H34l-10 9v-9h-8a9 9 0 0 1-9-9V23a9 9 0 0 1 9-9z'/><path d='M86 78h34a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-6v8l-9-8H86a8 8 0 0 1-8-8V86a8 8 0 0 1 8-8z'/></g><g fill='rgba(8,36,58,.10)' font-family='Arial Black,Arial' font-weight='900' font-size='22'><text x='96' y='40'>?!</text><text x='18' y='118'>…</text></g>"),
+forehead:'radial-gradient(70% 40% at 50% 0,#ff76b2,transparent 70%),'+P(120,120,"<g fill='rgba(255,255,255,.17)'><path d='M24 8l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/><path d='M90 66l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z'/><circle cx='86' cy='22' r='4'/><circle cx='30' cy='86' r='3'/><circle cx='60' cy='52' r='2.5'/></g><text x='52' y='110' fill='rgba(35,0,26,.09)' font-family='Arial Black,Arial' font-size='30' font-weight='900'>?</text>"),
+dial:'radial-gradient(90% 45% at 50% 0,rgba(255,94,138,.22),transparent 70%),radial-gradient(60% 30% at 0 100%,rgba(47,212,196,.14),transparent 70%),repeating-radial-gradient(circle at 50% 115%,transparent 0 30px,rgba(255,247,232,.045) 30px 33px)',
+likely:'radial-gradient(70% 35% at 50% 0,rgba(242,193,78,.18),transparent 70%),'+P(160,160,"<g fill='rgba(253,246,227,.45)'><circle cx='12' cy='20' r='1.2'/><circle cx='70' cy='12' r='.9'/><circle cx='132' cy='40' r='1.4'/><circle cx='40' cy='78' r='.8'/><circle cx='100' cy='96' r='1.1'/><circle cx='18' cy='138' r='1'/><circle cx='146' cy='130' r='.8'/><circle cx='80' cy='148' r='1.3'/></g><path d='M110 52l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z' fill='rgba(242,193,78,.4)'/><path d='M44 114l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' fill='rgba(253,246,227,.35)'/>"),
+rather:'linear-gradient(100deg,rgba(255,93,143,.24) 0 50%,rgba(61,214,208,.2) 50% 100%),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 12px,transparent 12px 24px)',
+spygrid:'radial-gradient(70% 35% at 50% 0,rgba(255,200,87,.12),transparent 70%),'+P(60,44,"<rect x='4' y='4' width='52' height='36' rx='7' fill='rgba(159,180,196,.04)' stroke='rgba(159,180,196,.11)' stroke-width='1.5'/>"),
+telephone:'linear-gradient(90deg,transparent 0 30px,rgba(225,6,0,.2) 30px 32px,transparent 32px),repeating-linear-gradient(0deg,transparent 0 31px,rgba(58,111,247,.13) 31px 32px),'+P(220,220,"<g fill='none' stroke='rgba(27,27,27,.07)' stroke-width='2.5' stroke-linecap='round'><path d='M170 30c8-10 18 4 26-6'/><circle cx='60' cy='170' r='10'/><path d='M150 160l8 8m0-8l-8 8'/></g>"),
+offlimits:'radial-gradient(60% 30% at 100% 0,rgba(225,6,0,.12),transparent 70%),repeating-linear-gradient(-45deg,rgba(225,6,0,.055) 0 14px,transparent 14px 28px)',
+agenda:'conic-gradient(from 180deg at 50% -10%,transparent 150deg,rgba(255,207,63,.13) 172deg,transparent 180deg,rgba(255,207,63,.13) 188deg,transparent 210deg),'+P(30,30,"<circle cx='15' cy='15' r='2.6' fill='rgba(255,207,63,.13)'/>"),
+said:'radial-gradient(70% 40% at 50% 0,#d9cbff,transparent 70%),'+P(150,150,"<g transform='rotate(-8 40 40)'><rect x='18' y='20' width='44' height='40' rx='3' fill='rgba(255,255,255,.22)'/></g><g transform='rotate(7 110 105)'><rect x='90' y='86' width='40' height='36' rx='3' fill='rgba(255,225,77,.22)'/></g><g fill='rgba(34,18,77,.10)' font-family='Georgia,serif' font-size='54'><text x='96' y='56'>“</text><text x='22' y='132'>”</text></g>"),
+undercover:'repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,176,0,.035) 3px 4px),'+P(90,90,"<g stroke='rgba(255,176,0,.10)' stroke-width='1.5' fill='none'><path d='M45 37v16M37 45h16'/><circle cx='45' cy='45' r='5'/></g>"),
+mystery:'radial-gradient(70% 40% at 50% 0,#f1e5c9,transparent 70%),'+P(36,36,"<path d='M18 2L34 18 18 34 2 18z' fill='none' stroke='rgba(42,29,20,.08)' stroke-width='1.2'/><circle cx='18' cy='18' r='2' fill='rgba(155,28,28,.10)'/>")
+};
+for(const k in D)if(THEMES[k])THEMES[k].deco=D[k];})();
 if(!openLink()&&!openJoin()&&!openMystery()&&!openKey()&&!openDraw()&&!openSignup())home();
 setTimeout(()=>{if(ONSITE&&store.get('ptp.signup',null))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
 if(ONSITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
