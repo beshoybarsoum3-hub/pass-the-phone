@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pass the Phone</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="claude:search" content="Pass the Phone is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Forehead guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
+<meta name="claude:search" content="Pass the Phone is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Heads Up guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0e0c12">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -63,7 +63,7 @@ summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--acc)}
 details[open] summary::after{content:"−"}
 details ol{margin:0 0 14px;padding-left:20px;color:var(--mute)}
 details li{margin-bottom:6px}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.modes .mode:nth-child(3){grid-column:1/-1}.jnames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}.jnames button{min-height:64px;font-size:19px}.rnd{display:flex;align-items:center;justify-content:center;gap:14px}.rnd b{font-size:22px}
 .mode{all:unset;cursor:pointer;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
 .mode b{font-size:17px}
 .mode span{font-size:13px;color:var(--mute);line-height:1.35}
@@ -237,8 +237,8 @@ const GAMES=[
  how:['Split into two teams. The reader reads the nonsense phrase out loud, over and over.','Your team shouts guesses until they hear the real phrase hiding in it. Say it fast and blur the words together: "lawn tie mono sea" = long time no see.','Tap Got it or Skip. The reader can tap Hint, then tap again for the answer. Teams swap when time is up.']},
 {id:'mafia',name:'Mafia',secret:true,min:5,tag:'Close your eyes. Someone in this room is lying.',
  how:['One player narrates and sits out. Everyone else gets a secret role.','At night everyone closes their eyes and the narrator reads from this phone: Mafia pick a target, the Doctor saves, the Detective investigates.','By day, talk and vote someone out. Town wins when the Mafia are gone. Mafia win once they match the town.']},
-{id:'forehead',name:'Forehead',min:0,tag:'Phone on your head. Friends yell clues.',
- how:['Hold the phone on your forehead, screen facing out.','Friends give clues. Tap the right half when you get it, the left half to pass.','Hand the phone to the next guesser when time runs out.']}
+{id:'forehead',name:'Heads Up',min:0,tag:'Phone on your head. Friends yell clues.',
+ how:['Hold the phone on your forehead, screen facing out.','Friends give clues. Tilt the phone down when you get it, tilt it up to pass. Tapping the right or left half works too.','Hand the phone to the next guesser when time runs out.']}
 ];
 const G=id=>GAMES.find(g=>g.id===id);
 const defaults={gibberish:{time:60,cats:[]},imposter:{mode:'pass',n:1,cats:[],hint:true},faker:{mode:'pass',n:1,types:['hands','fingers','point','face']},charades:{time:60,cats:[]},potato:{target:7,cats:[]},mafia:{mode:'pass',mafia:0,doctor:true,detective:true,narr:''},forehead:{time:60,cats:[]},hide:true};
@@ -278,30 +278,31 @@ function applyRemote(r){
 const pool=(cats,all,get)=>{const c=cats.filter(x=>all.includes(x));return (c.length?c:all).flatMap(get)};
 
 /* role dealing, shared by pass-and-play and texting. Returns [{player, role, text, ...}] */
+const impRow=(p,imp,cat,word,hint)=>imp?{player:p,role:'imposter',cat,word,text:`You're the IMPOSTER. ${hint?'Category: '+cat+'. ':''}Blend in and figure out the word.`}
+  :{player:p,role:'crew',cat,word,text:`Secret word: ${word} (category: ${cat}). One person doesn't know it. Find them.`};
+const fakRow=(p,fk,q)=>fk?{player:p,role:'faker',prompt:q,text:"You're the FAKER. You don't get the prompt. When the countdown ends, watch everyone and blend in."}
+  :{player:p,role:'honest',prompt:q,text:q+' Wait for the countdown, then do it.'};
+const MAFTXT={Mafia:'You are MAFIA. Each night, silently pick someone to eliminate. Don\'t get caught.',Doctor:'You are the DOCTOR. Each night, pick one person to save. You can pick yourself.',Detective:'You are the DETECTIVE. Each night, point at someone and learn if they are Mafia.',Villager:'You are a VILLAGER. Find the Mafia and vote them out.',Jester:'You are the JESTER. Act suspicious. If the town votes you out, you win alone. You do nothing at night.'};
+const mafRows=(ps,role)=>{const mafs=ps.filter(p=>role[p]==='Mafia');return ps.map(p=>({player:p,role:role[p],text:MAFTXT[role[p]]+(role[p]==='Mafia'&&mafs.length>1?' Your partners: '+mafs.filter(x=>x!==p).join(', ')+'.':'')}))};
 function deal(game,ps,o={}){
   if(game==='imposter'){
     const cs=o.cats&&o.cats.length?o.cats.filter(c=>IMPCATS.includes(c)):IMPCATS;const cat=rnd(cs.length?cs:IMPCATS);
     const word=draw('imp-'+cat,CATS[cat]);const imps=shuffle(ps).slice(0,o.n||1);
-    return ps.map(p=>imps.includes(p)
-      ?{player:p,role:'imposter',cat,word,text:`You're the IMPOSTER. ${o.hint?'Category: '+cat+'. ':''}Blend in and figure out the word.`}
-      :{player:p,role:'crew',cat,word,text:`Secret word: ${word} (category: ${cat}). One person doesn't know it. Find them.`});
+    return ps.map(p=>impRow(p,imps.includes(p),cat,word,o.hint));
   }
   if(game==='faker'){
     const pl=FAKER.filter(q=>!o.types||o.types.includes(q.type));const q=draw('fak',(pl.length?pl:FAKER).map(x=>x.text));
     const fk=shuffle(ps).slice(0,o.n||1);
-    return ps.map(p=>fk.includes(p)
-      ?{player:p,role:'faker',prompt:q,text:"You're the FAKER. You don't get the prompt. When the countdown ends, watch everyone and blend in."}
-      :{player:p,role:'honest',prompt:q,text:q+' Wait for the countdown, then do it.'});
+    return ps.map(p=>fakRow(p,fk.includes(p),q));
   }
   if(game==='mafia'){
     const s=shuffle(ps);let i=0;const role={};
     for(let k=0;k<(o.mafia||1);k++)role[s[i++]]='Mafia';
     if(o.doctor&&i<s.length)role[s[i++]]='Doctor';
     if(o.detective&&i<s.length)role[s[i++]]='Detective';
+    if(o.jester&&i<s.length)role[s[i++]]='Jester';
     while(i<s.length)role[s[i++]]='Villager';
-    const mafs=ps.filter(p=>role[p]==='Mafia');
-    const txt={Mafia:'You are MAFIA. Each night, silently pick someone to eliminate. Don\'t get caught.',Doctor:'You are the DOCTOR. Each night, pick one person to save. You can pick yourself.',Detective:'You are the DETECTIVE. Each night, point at someone and learn if they are Mafia.',Villager:'You are a VILLAGER. Find the Mafia and vote them out.'};
-    return ps.map(p=>({player:p,role:role[p],text:txt[role[p]]+(role[p]==='Mafia'&&mafs.length>1?' Your partners: '+mafs.filter(x=>x!==p).join(', ')+'.':'')}));
+    return mafRows(ps,role);
   }
   return [];
 }
@@ -365,7 +366,8 @@ function gamePage(id){
   <details><summary>How to play</summary><ol>${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></details>`;
   if(secret)s+=`<div class="sec"><p class="lab">How should everyone get their role?</p><div class="modes">
     <button class="mode ${c.mode==='pass'?'on':''}" data-a="mode" data-v="pass"><b>Pass and play</b><span>One phone goes around. Each person peeks, then hides it.</span></button>
-    <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button></div></div>`;
+    <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button>
+    <button class="mode ${c.mode==='link'?'on':''}" data-a="mode" data-v="link"><b>Share a link (AirDrop)</b><span>Send one link once. Everyone taps their name to see their own role, round after round.</span></button></div></div>`;
   if(id!=='forehead'){
     if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length===ps.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip" data-a="grp" data-v="all">Everyone</button></div></div>`;
     s+=`<div class="sec"><p class="lab">Who's playing? ${ps.length} selected${id==='mafia'?' (including the narrator)':''}</p><div class="chips">${players.map((p,i)=>`<button class="chip ${p.in!==false?'on':''}" data-a="tp" data-v="${i}" aria-pressed="${p.in!==false}">${esc(p.name)}</button>`).join('')}<button class="chip add" data-a="addp">+ Add or edit players</button></div>
@@ -384,7 +386,7 @@ function gamePage(id){
     if(!ps.some(p=>p.name===c.narr))c.narr=ps[0]?ps[0].name:'';
     const n=ps.length-1,auto=Math.max(1,Math.floor(n/4)),maxM=Math.max(1,Math.floor((n-1)/2));if(!c.mafia||c.mafia>maxM)c.mafia=Math.min(auto,maxM);
     s+=`<div class="sec"><p class="lab">Narrator (sits out and runs the night)</p><div class="pick">${ps.map((p,i)=>`<button class="${p.name===c.narr?'on':''}" data-a="narr" data-v="${players.indexOf(p)}">${esc(p.name)}</button>`).join('')}</div></div>
-    <div class="card"><p class="lab">Mafia (suggested for ${Math.max(n,0)} players: ${auto})</p>${stepper('mafia',c.mafia,1,maxM)}<p class="lab">Special roles</p><div class="chips"><button class="chip ${c.doctor?'on':''}" data-a="flag" data-v="doctor">Doctor</button><button class="chip ${c.detective?'on':''}" data-a="flag" data-v="detective">Detective</button></div></div>`}
+    <div class="card"><p class="lab">Mafia (suggested for ${Math.max(n,0)} players: ${auto})</p>${stepper('mafia',c.mafia,1,maxM)}<p class="lab">Special roles</p><div class="chips"><button class="chip ${c.doctor?'on':''}" data-a="flag" data-v="doctor">Doctor</button><button class="chip ${c.detective?'on':''}" data-a="flag" data-v="detective">Detective</button><button class="chip ${c.jester?'on':''}" data-a="flag" data-v="jester">Jester</button></div>${c.jester?'<p class="note">The Jester wins alone if the town votes them out.</p>':''}</div>`}
   if(id==='gibberish')s+=`<button class="ghost" data-a="rate">Rate cards (testing mode)</button>`;
   const need=g.min&&ps.length<g.min;
   s+=`<button class="go" data-a="start" ${need?'disabled':''}>${need?`Select at least ${g.min} players`:startLabel(id)}</button>`;
@@ -404,7 +406,7 @@ function gamePage(id){
     mix:()=>{makeTeams();gamePage(id)},
     start:()=>({imposter:impPlay,faker:fakPlay,charades:()=>{teams.forEach(t=>{t.score=0;t.turn=0});chTurn=0;chNext()},potato:()=>{teams.forEach(t=>t.score=0);hpRound()},gibberish:()=>{teams.forEach(t=>{t.score=0;t.turn=0});gbTurn=0;gbNext()},mafia:mafPlay,forehead:fhRun})[id]()};
 }
-const startLabel=id=>({imposter:cfg.imposter.mode==='text'?'Text the roles':'Deal the roles',faker:cfg.faker.mode==='text'?'Text the prompts':'Deal the prompts',mafia:cfg.mafia.mode==='text'?'Text the roles':'Deal the roles',charades:'Start Charades',gibberish:'Start Gibberish',potato:'Start Hot Potato',forehead:'Start Forehead'})[id];
+const startLabel=id=>({imposter:cfg.imposter.mode==='text'?'Text the roles':cfg.imposter.mode==='link'?'Make the link':'Deal the roles',faker:cfg.faker.mode==='text'?'Text the prompts':cfg.faker.mode==='link'?'Make the link':'Deal the prompts',mafia:cfg.mafia.mode==='text'?'Text the roles':cfg.mafia.mode==='link'?'Make the link':'Deal the roles',charades:'Start Charades',gibberish:'Start Gibberish',potato:'Start Hot Potato',forehead:'Start Heads Up'})[id];
 const stepper=(k,v,min,max)=>`<div class="step"><button class="ghost" data-a="dec" data-v="${k}" ${v<=min?'disabled':''} aria-label="Fewer">−</button><b>${v}</b><button class="ghost" data-a="inc" data-v="${k}" ${v>=max?'disabled':''} aria-label="More">+</button></div>`;
 const opts=(k,list,cur)=>`<div class="chips">${list.map(v=>`<button class="chip ${v===cur?'on':''}" data-a="opt" data-v="${k}|${v}">${v}</button>`).join('')}</div>`;
 const catPicker=(sel,all)=>{sel=sel.filter(c=>all.includes(c));return `<div class="sec"><p class="lab">Categories ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${all.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c==='Bible acted'?'Bible & Faith':c)}</button>`).join('')}</div></div>`};
@@ -471,12 +473,79 @@ function openLink(){
 }
 function deliver(id,d,html,after){
   if(cfg[id].mode==='text')sendRoles(d,id,after);
+  else if(cfg[id].mode==='link')shareRoles(d,id,after);
   else reveal(d.map(x=>({name:x.player,html:html(x)})),after,id);
+}
+
+/* ---------- share-a-link mode ---------- */
+const SITE='https://beshoybarsoum3-hub.github.io/pass-the-phone/';
+const JOIN_BASE=ONSITE?APP_URL:SITE;
+let LK=store.get('ptp.link',null);
+const MAFL={Mafia:'M',Villager:'V',Doctor:'H',Detective:'C',Jester:'J'},MAFR=Object.fromEntries(Object.entries(MAFL).map(([a,b])=>[b,a]));
+const idx=(d,role)=>d.map((x,i)=>x.role===role?i:-1).filter(i=>i>=0);
+const pack=(id,d)=>id==='imposter'?[d[0].word,d[0].cat,idx(d,'imposter')]:id==='faker'?[d[0].prompt,idx(d,'faker')]:d.map(x=>MAFL[x.role]).join('');
+function unpack(id,ps,e,hint){
+  if(id==='imposter')return ps.map((p,i)=>impRow(p,e[2].includes(i),e[1],e[0],hint));
+  if(id==='faker')return ps.map((p,i)=>fakRow(p,e[1].includes(i),e[0]));
+  return mafRows(ps,Object.fromEntries(ps.map((p,i)=>[p,MAFR[e[i]]])));
+}
+const hstr=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+function dealX(id,ps,c){
+  if(c.mode!=='link')return deal(id,ps,c);
+  const o={...c};delete o.mode;const sig=id+'|'+ps.join(',')+'|'+JSON.stringify(o);
+  if(LK&&LK.sig===sig&&LK.n<LK.r.length)LK.n++;
+  else LK={sig,g:id,p:ps,h:!!c.hint,n:1,r:Array.from({length:id==='mafia'?12:30},()=>pack(id,deal(id,ps,c)))};
+  store.set('ptp.link',LK);
+  return unpack(id,ps,LK.r[LK.n-1],LK.h);
+}
+const joinUrl=()=>JOIN_BASE+'#j-'+enc(JSON.stringify({g:LK.g,p:LK.p,h:LK.h?1:0,r:LK.r}));
+function shareRoles(d,id,after){
+  const url=joinUrl(),first=LK.n===1,maf=id==='mafia';
+  show(`<p class="mute">${esc(G(id).name)} · shared link</p><h1>Round ${LK.n}</h1>
+    ${first?`<p>Send this link to everyone once: AirDrop it, text it, or drop it in the group chat. Each person opens it, taps their name and sees only their own role.</p>`
+      :`<div class="card"><p><b>No new link needed.</b> Tell everyone to tap <b>Next round</b> on their screen until it shows <b>Round ${LK.n}</b>.</p></div>`}
+    <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>
+    ${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
+    ${maf?'<p class="note">You\'re the narrator, so you don\'t get a role. Keep this phone for the night script.</p>':'<button class="ghost" data-a="mine">See my own role</button>'}
+    <button data-a="next" style="min-height:60px">Everyone has their role. Continue</button>
+    <p class="note">This link covers ${LK.r.length} rounds with these players and settings. Changing players or settings makes a new link.</p>`,id,true);
+  const copied=()=>{$('#lm').innerHTML='<p class="card">✓ Link copied. Paste it in your group chat or a text.</p>'};
+  const copy=()=>{try{navigator.clipboard.writeText(url).then(copied,fb)}catch(e){fb()}};
+  const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`;const t=$('#lm textarea');t.focus();t.select()};
+  acts={quit:()=>gamePage(id),copy,
+    share:()=>{if(navigator.share)navigator.share({title:'Pass the Phone',text:`${G(id).name}: tap your name to see your role.`,url}).catch(()=>{});else copy()},
+    mine:()=>joinView({g:LK.g,p:LK.p,h:LK.h,r:LK.r},'ptp.j.host',()=>shareRoles(d,id,after),LK.n),
+    next:after};
+}
+function joinView(J,key,back,force){
+  const st=store.get(key,{n:1,me:''});if(force)st.n=force;st.n=Math.min(Math.max(st.n,1),J.r.length);
+  const save=()=>store.set(key,st),id=J.g,name=G(id).name;
+  const rows=()=>unpack(id,J.p,J.r[st.n-1],J.h);
+  const list=()=>{save();menu=!back;
+    show(`<p class="mute">${esc(name)}${back?'':' · Pass the Phone'}</p>
+      <div class="rnd"><button class="ghost small" data-a="prev" ${st.n<=1?'disabled':''} aria-label="Previous round">‹</button><b>Round ${st.n}</b><button class="ghost small" data-a="nx1" ${st.n>=J.r.length?'disabled':''} aria-label="Next round">›</button></div>
+      ${st.me&&J.p.includes(st.me)?`<button data-a="see" data-v="${esc(st.me)}" style="min-height:90px;font-size:22px">Show my role (${esc(st.me)})</button><button class="ghost small" data-a="notme">I'm not ${esc(st.me)}</button>`
+        :`<p class="lab">Tap your name</p><div class="jnames">${J.p.map(p=>`<button class="ghost" data-a="see" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>`}
+      ${back?'':`<button data-a="nx1" style="min-height:60px" ${st.n>=J.r.length?'disabled':''}>Next round →</button><p class="note">When the host starts a new round, tap Next round. Your round number should match theirs.</p>`}
+      ${back?'<button class="ghost" data-a="back">‹ Back</button>':'<button class="ghost small" data-a="home">Open the games</button>'}`,id);
+    acts={prev:()=>{st.n--;list()},nx1:()=>{st.n++;list()},notme:()=>{st.me='';list()},back:()=>back&&back(),
+      home:()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()},
+      see:v=>{st.me=v;save();show(`<div class="full"><p class="mute">Round ${st.n} · only ${esc(v)} looks</p><button data-a="rev" style="min-height:90px">Show my secret</button><button class="ghost" data-a="ls">Not now</button></div>`,id);
+        acts={ls:list,rev:()=>{const r=rows().find(x=>x.player===v);
+          show(`<div class="full"><p class="mute">${esc(v)}, round ${st.n}</p><div class="secret"><h2 style="font-size:clamp(22px,6vw,30px)">${esc(r?r.text:'Not in this game')}</h2></div><button data-a="ls">Hide it</button></div>`,id);acts={ls:list}}}}};
+  };
+  list();
+}
+function openJoin(){
+  const m=location.hash.match(/^#j-([0-9a-f]+)$/);if(!m)return false;
+  let J;try{J=JSON.parse(dec(m[1]))}catch(e){return false}
+  if(!J||!THEMES[J.g]||!Array.isArray(J.p)||!Array.isArray(J.r))return false;
+  joinView(J,'ptp.j.'+hstr(m[1]));return true;
 }
 
 /* ---------- Imposter ---------- */
 function impPlay(){
-  const id='imposter',c=cfg.imposter,ps=playing().map(p=>p.name),d=deal(id,ps,c),imps=d.filter(x=>x.role==='imposter').map(x=>x.player);
+  const id='imposter',c=cfg.imposter,ps=playing().map(p=>p.name),d=dealX(id,ps,c),imps=d.filter(x=>x.role==='imposter').map(x=>x.player);
   deliver(id,d,x=>x.role==='imposter'
     ?`<p class="k">Your role</p><h2>You're the imposter</h2><p>${c.hint?`Category: <b>${esc(x.cat)}</b>. `:''}Blend in. Work out the word.</p>`
     :`<p class="k">Secret word</p><h2>${esc(x.word)}</h2><p>Category: ${esc(x.cat)}. Someone here doesn't know it.</p>`,()=>{
@@ -489,7 +558,7 @@ function impPlay(){
 
 /* ---------- Odd One Out ---------- */
 function fakPlay(){
-  const id='faker',d=deal(id,playing().map(p=>p.name),cfg.faker),q=d[0].prompt,fk=d.filter(x=>x.role==='faker').map(x=>x.player);
+  const id='faker',d=dealX(id,playing().map(p=>p.name),cfg.faker),q=d[0].prompt,fk=d.filter(x=>x.role==='faker').map(x=>x.player);
   deliver(id,d,x=>x.role==='faker'?`<p class="k">Your role</p><h2>You're the faker</h2><p>No prompt for you. When the countdown ends, watch and copy fast.</p>`:`<p class="k">Your prompt</p><h2 style="font-size:clamp(22px,6.5vw,30px)">${esc(q)}</h2><p>Don't do it yet. Wait for the countdown.</p>`,()=>{
     show(`<div class="full"><h2>Ready?</h2><p>Phone in the middle. Everyone acts on GO.</p><p class="disp big" id="cd">&nbsp;</p><button data-a="cd">Count down</button></div>`,id);
     acts={cd:(v,b)=>{b.disabled=true;let n=3;const el=$('#cd');el.textContent=n;tone(660);const t=setInterval(()=>{n--;if(n>0){el.textContent=n;tone(660)}else{clearInterval(t);el.textContent='GO!';tone(1200,.3);
@@ -577,7 +646,18 @@ function hpRun(){
   const id='potato',deck=pool(cfg.potato.cats,WORDCATS,c=>CATS[c]),total=(35+Math.random()*35)*1000,end=Date.now()+total;keepAwake();
   show(`<div class="full"><p class="mute">Describe it. Don't say it.</p><p class="word" id="w">${esc(draw('hp',deck))}</p><button data-a="n" style="min-height:110px;font-size:26px;width:100%">Got it. Next</button><p class="mute">Then pass to the next person.</p></div>`,id);
   acts={n:()=>{$('#w').textContent=draw('hp',deck);tone(900,.06)}};
-  const tick=()=>{const left=end-Date.now();if(left<=0){buzz();return hpEnd()}tone(left<total*.25?1100:left<total*.6?900:700,.05,.12);timers.push(setTimeout(tick,left<total*.25?220:left<total*.6?480:900))};tick();
+  hpMusic(total,end);
+}
+function kick(){try{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.0001,t+.15);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+function hpMusic(total,end){
+  const mel=[0,4,7,4,9,7,4,2,0,4,7,12,11,7,5,2];let step=0;
+  const nxt=()=>{const left=end-Date.now();
+    if(left<=0){buzz();setTimeout(()=>tone(1046,.7,.3,'square'),250);return hpEnd()}
+    const p=1-left/total,iv=Math.max(85,340-255*Math.pow(p,1.15)),up=Math.floor(p*5);
+    tone(392*Math.pow(2,(mel[step%16]+up)/12),Math.min(.16,iv/1000*.8),.08,'square');
+    if(step%4===0)kick();else if(step%2===0)tone(196*Math.pow(2,up/12),.06,.06,'triangle');
+    step++;timers.push(setTimeout(nxt,iv))};
+  nxt();
 }
 function hpEnd(){
   const id='potato';
@@ -590,10 +670,10 @@ function hpEnd(){
 /* ---------- Mafia ---------- */
 let M=null;
 function mafPlay(){
-  const id='mafia',c=cfg.mafia,ps=playing().map(p=>p.name).filter(p=>p!==c.narr),d=deal(id,ps,c);
+  const id='mafia',c=cfg.mafia,ps=playing().map(p=>p.name).filter(p=>p!==c.narr),d=dealX(id,ps,c);
   M={roles:Object.fromEntries(d.map(x=>[x.player,x.role])),alive:ps.slice(),night:1};
   deliver(id,d,x=>`<p class="k">Your role</p><h2>${x.role}</h2><p>${esc(x.text.replace(/^You are (the |a )?[A-Z]+\. /,''))}</p>`,()=>{
-    if(c.mode==='text')return mafStep('sleep');
+    if(c.mode!=='pass')return mafStep('sleep');
     show(`<div class="full"><p class="mute">Everyone has a role. Pass the phone to the narrator</p><p class="disp big">${esc(c.narr)}</p><button data-a="ok">I'm the narrator</button></div>`,id);
     acts={ok:()=>mafStep('sleep')}});
 }
@@ -615,26 +695,36 @@ function mafStep(s,data={}){
     page(`<p class="script">"Everyone, open your eyes."</p><div class="full" style="flex:0"><p class="disp big">${saved?'Nobody died':esc(data.kill)+' is dead'}</p><p>${saved?'The doctor got there in time.':'They are out. No talking from the grave.'}</p></div><button data-a="n">${w?'See who won':'Start the day'}</button>`);
     acts={...common,n:()=>w?mafEnd(w):mafStep('vote')}}
   if(s==='vote'){page(`<p class="script">"Talk it out. Who is Mafia? Then vote."</p><div class="timer" id="t">2:00</div><button class="ghost small" data-a="tm">Start 2:00 timer</button><p class="note">Tap who the town voted out.</p>${list('k','No one')}`);
-    acts={...common,tm:(v,b)=>{b.disabled=true;countdown(120,$('#t'))},k:v=>{const p=who(v);if(p)M.alive=M.alive.filter(x=>x!==p);const w=mafWin();
+    acts={...common,tm:(v,b)=>{b.disabled=true;countdown(120,$('#t'))},k:v=>{const p=who(v);if(p)M.alive=M.alive.filter(x=>x!==p);const w=p&&M.roles[p]==='Jester'?'The Jester':mafWin();
       page(`<div class="full" style="flex:0">${p?`<p class="disp big">${esc(p)} is out</p><p>They were <b>${M.roles[p]}</b>.</p>`:'<p class="disp big">Nobody voted out</p>'}</div><button data-a="n">${w?'See who won':'Night '+(M.night+1)}</button>`);
       acts={...common,n:()=>{if(w)return mafEnd(w);M.night++;mafStep('sleep')}}}}}
 }
 function mafEnd(w){
-  show(`<div class="full"><p class="mute">Game over</p><p class="disp big">${w} wins</p><div class="secret res">${Object.keys(M.roles).map(p=>`<p>${esc(p)}: <b>${M.roles[p]}</b></p>`).join('')}</div><button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="home">All games</button></div>`,'mafia');
+  show(`<div class="full"><p class="mute">Game over</p><p class="disp big">${w} wins</p>${w==='The Jester'?'<p>The town voted out the Jester. Nobody else wins.</p>':''}<div class="secret res">${Object.keys(M.roles).map(p=>`<p>${esc(p)}: <b>${M.roles[p]}</b></p>`).join('')}</div><button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="home">All games</button></div>`,'mafia');
   acts={...navActs,again:mafPlay};
 }
 
-/* ---------- Forehead ---------- */
+/* ---------- Heads Up ---------- */
+let tiltAsked=false;
+function askTilt(){if(tiltAsked)return;tiltAsked=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{tiltAsked=false})}catch(e){}}
 function fhRun(){
-  const id='forehead',deck=pool(cfg.forehead.cats,WORDCATS.concat('Actions'),c=>CATS[c]||ACT[c]),got=[],pass=[];let w='';keepAwake();
+  const id='forehead',deck=pool(cfg.forehead.cats,WORDCATS.concat('Actions'),c=>CATS[c]||ACT[c]),got=[],pass=[];let w='';keepAwake();askTilt();
   show(`<div class="full"><p>Phone on your forehead, screen out</p><p class="disp big" id="cd">3</p></div>`,id);
   let n=3;tone(660);
   const t=setInterval(()=>{n--;if(n>0){$('#cd').textContent=n;tone(660)}else{clearInterval(t);play()}},1000);timers.push(t);
   function play(){
     w=draw('fh',deck);
-    show(`<div class="zones" id="z"><button data-a="no" aria-label="Pass"></button><button data-a="ok" aria-label="Got it"></button><div class="mid"><div class="timer" id="t"></div><p class="word" id="w">${esc(w)}</p></div><div class="hint"><span>‹ Pass</span><span>Got it ›</span></div></div>`,id);
+    show(`<div class="zones" id="z"><button data-a="no" aria-label="Pass"></button><button data-a="ok" aria-label="Got it"></button><div class="mid"><div class="timer" id="t"></div><p class="word" id="w">${esc(w)}</p><p class="note" id="tl"></p></div><div class="hint"><span>‹ Pass</span><span>Got it ›</span></div></div>`,id);
     const z=$('#z'),flash=k=>{z.classList.add(k);setTimeout(()=>z.classList.remove(k),250)},nx=()=>{w=draw('fh',deck);$('#w').textContent=w};
     acts={ok:()=>{got.push(w);flash('ok');tone(1200,.15);nx()},no:()=>{pass.push(w);flash('no');tone(300,.12);nx()}};
+    let armed=false,last=0,seen=false;
+    const on=e=>{if(!document.body.contains(z)){window.removeEventListener('deviceorientation',on);return}
+      if(e.beta==null||e.gamma==null)return;seen=true;const r=Math.PI/180,v=Math.cos(e.beta*r)*Math.cos(e.gamma*r);
+      if(Math.abs(v)<.4){armed=true;return}
+      if(!armed||Date.now()-last<600)return;
+      if(v<-.6){armed=false;last=Date.now();acts.ok()}else if(v>.6){armed=false;last=Date.now();acts.no()}};
+    window.addEventListener('deviceorientation',on);
+    setTimeout(()=>{const t=$('#tl');if(t)t.textContent=seen?'Tilt down = got it · Tilt up = pass':'Tap right = got it · Tap left = pass'},1500);
     countdown(cfg.forehead.time,$('#t'),()=>{
       show(`<div class="full"><h2>Time!</h2><p class="disp big">${got.length} right</p><div class="secret res"><p class="k">Got it</p><p>${got.map(esc).join(', ')||'None'}</p><p class="k">Passed</p><p>${pass.map(esc).join(', ')||'None'}</p></div><button data-a="again">Next player</button><button class="ghost" data-a="nav" data-v="forehead">Change categories</button></div>`,id);
       acts={...navActs,again:fhRun}});
@@ -645,11 +735,11 @@ let exitT=null;
 $('#exit').addEventListener('click',()=>{const ex=$('#exit');
   if(!ex.classList.contains('sure')){ex.classList.add('sure');ex.textContent='Tap again to exit';clearTimeout(exitT);exitT=setTimeout(()=>{ex.classList.remove('sure');ex.textContent='✕ Exit'},3000);return}
   clearTimeout(exitT);const g=document.documentElement.dataset.g;
-  if(/^#r-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(/^#[rj]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   G(g)?gamePage(g):home()});
 window.PTP={DATA,deal};
-window.addEventListener('hashchange',()=>{openLink()});
-if(!openLink())home();
+window.addEventListener('hashchange',()=>{openLink()||openJoin()});
+if(!openLink()&&!openJoin())home();
 }
 </script>
 </body>
