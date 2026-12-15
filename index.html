@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797313075">
+<meta name="ptp-version" content="1797313981">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -308,6 +308,7 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 @keyframes mmstamp{from{opacity:0;transform:rotate(-4deg) scale(2.2)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
 @media (prefers-reduced-motion:reduce){.mm-dlg,.mm-box,.mm-box .stamp{animation:none!important}}
 .mm-box .ghost{background:var(--bg)}
+.gnf{display:flex;gap:8px;margin-top:10px}.gnf input{flex:1;min-width:0}.gnf button{min-height:48px;padding:10px 18px}.chip.add{border:2px dashed currentColor;background:transparent}
 </style>
 </head>
 <body>
@@ -1222,7 +1223,7 @@ function gamePage(id){
     <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button>
     <button class="mode ${c.mode==='link'?'on':''}" data-a="mode" data-v="link"><b>Share a link (AirDrop)</b><span>Send one link once. Everyone taps their name to see their own role, round after round.</span></button></div></div>`;
   if(id!=='forehead'&&!(id==='likely'&&c.mode==='point')){
-    if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip ${players.length&&players.every(p=>p.in)?'on':''}" data-a="grp" data-v="all">Everyone</button></div></div>`;
+    if(groups.length||ps.length>1)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip ${players.length&&players.every(p=>p.in)?'on':''}" data-a="grp" data-v="all">Everyone</button>${ps.length>1&&!groups.some(g=>g.m.length===ps.length&&g.m.every(n=>ps.some(p=>p.name===n)))?`<button class="chip add" data-a="grpnew">+ Save these ${ps.length} as a group</button>`:''}</div><form id="gnf" class="gnf" hidden onsubmit="return false"><input id="gnn" placeholder="Group name, like Roommates" maxlength="24" autocomplete="off" enterkeyhint="done" aria-label="Group name"><button data-a="grpsave">Save</button></form></div>`;
     s+=`<div class="sec"><p class="lab">Who's playing? ${ps.length} selected${id==='mafia'?' (including the narrator)':''}</p><div class="chips">${players.map((p,i)=>`<button class="chip ${p.in!==false?'on':''}" data-a="tp" data-v="${i}" aria-pressed="${p.in!==false}">${esc(p.name)}</button>`).join('')}<button class="chip add" data-a="addp">+ Add or edit players</button></div>
     ${c.mode==='text'&&secret&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their message or show it on this phone.</p>`:''}</div>`;
   }
@@ -1251,6 +1252,8 @@ function gamePage(id){
     mode:v=>{c.mode=v;saveCfg();gamePage(id)},
     tp:v=>{const p=players[+v];p.in=p.in===false;savePlayers();gamePage(id)},
     addp:()=>editPlayers(id),rate:()=>gbRate(),custom:()=>customEdit(()=>gamePage(id)),snd:()=>{ding();setTimeout(()=>{const n=$('#sndn');if(n)n.textContent='Sound: '+(ac?ac.state:'not available')+'. If you heard nothing, turn up the volume with the side buttons while this page is open.'},400)},
+    grpnew:()=>{const f=$('#gnf');f.hidden=false;$('#gnn').focus()},
+    grpsave:()=>{const n=$('#gnn').value.trim(),m=playing().map(p=>p.name);if(!n){$('#gnn').focus();return}if(m.length<2)return;const ex=groups.find(g=>g.name.toLowerCase()===n.toLowerCase());if(ex)ex.m=m;else groups.push({name:n,m});saveGroups();gamePage(id)},
     grp:v=>{const m=v==='all'?players.map(p=>p.name):groups[+v].m,mine=players.filter(p=>m.includes(p.name)),on=mine.length&&mine.every(p=>p.in);mine.forEach(p=>p.in=!on);savePlayers();gamePage(id)},
     cat:v=>{const all=v==='__all';c.cats=all?[]:(c.cats.includes(v)?c.cats.filter(x=>x!==v):[...c.cats,v]);saveCfg();gamePage(id)},
     dec:k=>{c[k]--;saveCfg();gamePage(id)},inc:k=>{c[k]++;saveCfg();gamePage(id)},
