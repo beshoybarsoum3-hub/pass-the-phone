@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797312700">
+<meta name="ptp-version" content="1797313075">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -298,6 +298,16 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 .mm-cast li{padding:12px 16px}
 .mm-tabs{display:flex;gap:8px}.mm-tabs button{flex:1}
 .mm-stars{color:var(--acc)!important;font-size:17px!important;letter-spacing:2px}.mm-stars small{font-size:13px;letter-spacing:0;color:var(--mute);font-weight:700}
+.mm-cancel{align-self:center;background:transparent;color:var(--mute);margin-top:6px}
+.mm-dlg{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(30,20,12,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:mmfade .22s ease-out}
+.mm-box{background:var(--card);color:var(--ink);border:3px double var(--acc);border-radius:10px;padding:24px 20px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:mmpop .34s cubic-bezier(.2,1.4,.4,1)}
+.mm-box .stamp{align-self:center;animation:mmstamp .45s .12s cubic-bezier(.2,1.6,.4,1) both}
+.mm-dlg.out{animation:mmfade .22s ease-in reverse forwards}.mm-dlg.out .mm-box{animation:mmpop .22s ease-in reverse forwards}
+@keyframes mmfade{from{opacity:0}to{opacity:1}}
+@keyframes mmpop{from{opacity:0;transform:scale(.85) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes mmstamp{from{opacity:0;transform:rotate(-4deg) scale(2.2)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.mm-dlg,.mm-box,.mm-box .stamp{animation:none!important}}
+.mm-box .ghost{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -573,10 +583,11 @@ const xRes=(got,miss,gl='Got it',ml='Skipped')=>`<div class="secret res"><p clas
 const DC={x:100,y:104,r:92};
 const dP=(v,r)=>{const a=Math.PI*(1-v/100);return [(DC.x+r*Math.cos(a)).toFixed(2),(DC.y-r*Math.sin(a)).toFixed(2)]};
 const dWedge=(a,b,col)=>{a=Math.max(0,a);b=Math.min(100,b);const [x1,y1]=dP(a,DC.r),[x2,y2]=dP(b,DC.r);return `<path d="M${DC.x} ${DC.y}L${x1} ${y1}A${DC.r} ${DC.r} 0 0 1 ${x2} ${y2}Z" fill="${col}"/>`};
-function dSvg(t,n,cls=''){
+function dSvg(t,n,cls='',ten){
   let s=`<svg class="dial ${cls}" id="dl" viewBox="0 0 200 112" role="img" aria-label="Dial"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="#2fd4c4"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff5e8a"/></linearGradient></defs>
   <path d="M${DC.x-DC.r-6} ${DC.y}A${DC.r+6} ${DC.r+6} 0 0 1 ${DC.x+DC.r+6} ${DC.y}Z" fill="url(#dg)"/><path d="M${DC.x-DC.r} ${DC.y}A${DC.r} ${DC.r} 0 0 1 ${DC.x+DC.r} ${DC.y}Z" fill="#241848"/>`;
   for(let v=0;v<=100;v+=5){const [a,b]=dP(v,DC.r-(v%25?4:8)),[c,d]=dP(v,DC.r);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#5d4c9a" stroke-width="${v%25?1:1.6}"/>`}
+  if(ten)for(let k=0;k<=10;k++){const [x,y]=dP(k*10,DC.r-24);s+=`<text x="${x}" y="${+y+3}" text-anchor="middle" font-size="8" font-weight="700" fill="#b8a9e0">${k}</text>`}
   if(t!=null){s+=`<g class="tg">${dWedge(t-10,t+10,'#ffd166')+dWedge(t-6,t+6,'#ff9f43')+dWedge(t-2,t+2,'#ff3d7f')}`;
     [[t-8,2],[t-4,3],[t,4],[t+4,3],[t+8,2]].forEach(([v,p])=>{if(v<1||v>99)return;const [x,y]=dP(v,DC.r-14);s+=`<text x="${x}" y="${+y+3}" text-anchor="middle" font-size="9" font-weight="700" fill="#241848">${p}</text>`});s+='</g>'}
   if(n!=null){const [x,y]=dP(n,DC.r-6);s+=`<line id="nd" x1="${DC.x}" y1="${DC.y}" x2="${x}" y2="${y}" stroke="#fff7e8" stroke-width="3.2" stroke-linecap="round"/>`}
@@ -590,27 +601,31 @@ function dNext(){
   acts={...navActs,go:()=>dPsy(t)};
 }
 function dPsy(t){
-  const id='dial',deck=xPool(cfg.dial.cats,DIALCATS,k=>DIALS[k]),p=draw('dial',deck).split('|'),tg=10+Math.round(Math.random()*80);
+  const id='dial',ten=cfg.dial.scale==='ten';
+  if(ten){const v=Math.floor(Math.random()*11),tg=v*10,p=['0','10'];
+    show(`<div class="full"><p class="lab">Your number is</p><p class="disp big">${v}</p>${dSvg(tg,null,'',1)}<p>Make up something that's a <b>${v} out of 10</b> and say it out loud. Like "He's a 10 but he chews ice", or "how good is gas station sushi".</p><button data-a="hide">Hide it and hand over</button><button class="ghost small" data-a="new">Different number</button></div>`,id);
+    acts={new:()=>dPsy(t),hide:()=>dGuess(t,p,tg)};return}
+  const deck=xPool(cfg.dial.cats,DIALCATS,k=>DIALS[k]),p=draw('dial',deck).split('|'),tg=10+Math.round(Math.random()*80);
   show(`<div class="full"><p class="lab">The target is here</p>${dSvg(tg,null)}${dEnds(p)}<p>Think of one clue that sits right on the pink 4. Say it out loud.</p><p class="note">Example: for Cold ↔ Hot, "soup" sits near hot.</p><button data-a="hide">Hide it and hand over</button><button class="ghost small" data-a="new">Different pair</button></div>`,id);
   acts={new:()=>dPsy(t),hide:()=>dGuess(t,p,tg)};
 }
 function dGuess(t,p,tg){
-  const id='dial';let n=50;
-  show(`<div class="full"><p class="mute">${esc(t.name)}: talk it out, then drag the needle</p>${dSvg(null,n,'live')}${dEnds(p)}<div class="row nudge" style="width:100%"><button class="ghost" data-a="l" aria-label="Move left">‹</button><button class="ghost" data-a="r" aria-label="Move right">›</button></div><button data-a="lock">Lock it in</button></div>`,id);
-  const svg=$('#dl'),set=v=>{n=Math.max(0,Math.min(100,v));const [x,y]=dP(n,DC.r-6);const l=$('#nd');l.setAttribute('x2',x);l.setAttribute('y2',y)};
+  const id='dial',ten=cfg.dial.scale==='ten';let n=50;
+  show(`<div class="full"><p class="mute">${esc(t.name)}: talk it out, then drag the needle</p>${ten?'<p class="disp big" id="nv">5.0</p>':''}${dSvg(null,n,'live',ten)}${ten?'':dEnds(p)}<div class="row nudge" style="width:100%"><button class="ghost" data-a="l" aria-label="Move left">‹</button><button class="ghost" data-a="r" aria-label="Move right">›</button></div><button data-a="lock">Lock it in</button></div>`,id);
+  const svg=$('#dl'),set=v=>{n=Math.max(0,Math.min(100,v));const [x,y]=dP(n,DC.r-6);const l=$('#nd');l.setAttribute('x2',x);l.setAttribute('y2',y);const nv=$('#nv');if(nv)nv.textContent=(n/10).toFixed(1)};
   const mv=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*200/r.width,sy=(e.clientY-r.top)*112/r.height;let a=Math.atan2(DC.y-sy,sx-DC.x);if(a<0)a=sx<DC.x?Math.PI:0;set(100*(1-a/Math.PI))};
   let drag=false;svg.addEventListener('pointerdown',e=>{drag=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}mv(e)});svg.addEventListener('pointermove',e=>{if(drag)mv(e)});svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
   acts={l:()=>set(n-1),r:()=>set(n+1),lock:()=>dReveal(t,p,tg,n)};
 }
 function dReveal(t,p,tg,n){
   const id='dial',d=Math.abs(n-tg),pts=d<=2?4:d<=6?3:d<=10?2:0;t.score+=pts;t.turn++;dTurn++;
-  const won=t.score>=cfg.dial.target;
-  show(`<div class="full"><p class="lab">${pts===4?'Bullseye!':pts?'Close!':'Way off'}</p>${dSvg(tg,n,'rev')}${dEnds(p)}<p class="disp big">+${pts}</p>${won?`<h2>${esc(t.name)} wins!</h2>`:teamCard(teams)}<button data-a="${won?'again':'n'}">${won?'Play again':'Next team'}</button><button class="ghost" data-a="nav" data-v="dial">${won?'Settings':'End game'}</button></div>`,id);
+  const won=t.score>=cfg.dial.target,ten=cfg.dial.scale==='ten';
+  show(`<div class="full"><p class="lab">${pts===4?'Bullseye!':pts?'Close!':'Way off'}</p>${ten?`<p>It was a <b>${tg/10}</b>. You guessed <b>${(n/10).toFixed(1)}</b>.</p>`:''}${dSvg(tg,n,'rev',ten)}${ten?'':dEnds(p)}<p class="disp big">+${pts}</p>${won?`<h2>${esc(t.name)} wins!</h2>`:teamCard(teams)}<button data-a="${won?'again':'n'}">${won?'Play again':'Next team'}</button><button class="ghost" data-a="nav" data-v="dial">${won?'Settings':'End game'}</button></div>`,id);
   pts===4?ding():pts?tone(1200,.15):sad();
   acts={...navActs,n:dNext,again:()=>{teams.forEach(x=>{x.score=0});dTurn=0;dNext()}};
 }
 XG.dial={label:()=>'Start Dial In',
-  page:c=>catPicker(c.cats,DIALCATS)+xTeams()+`<div class="card"><p class="lab">Points to win</p>${stepper('target',c.target,5,20)}<p class="note">Bullseye 4, close 3, near 2.</p></div>`,
+  page:c=>`<div class="card"><p class="lab">Dial</p>${xChips('scale',[['pairs','Opposite pairs'],['ten','0 to 10']],c.scale||'pairs')}<p class="note">${c.scale==='ten'?'No cards. The clue giver gets a number from 0 to 10 and makes up something that fits, like "He\'s a 10 but…".':'Each turn gets two opposites, like Cold and Hot.'}</p></div>`+(c.scale==='ten'?'':catPicker(c.cats,DIALCATS))+xTeams()+`<div class="card"><p class="lab">Points to win</p>${stepper('target',c.target,5,20)}<p class="note">Bullseye 4, close 3, near 2.</p></div>`,
   start:()=>{teams.forEach(t=>{t.score=0;t.turn=0});dTurn=0;dNext()}};
 
 /* ---------- Most Likely To ---------- */
@@ -1016,7 +1031,7 @@ GAMES.push(
 {id:'undercover',name:'Undercover',secret:true,min:3,tag:'Everyone knows where you are. Except the spy.',
  how:['Everyone secretly gets the same location and a role there. The spy gets nothing.','Take turns asking each other questions about the place. Be vague enough to hide it from the spy, clear enough to prove you know it.','Vote on the spy when the timer ends. The spy can guess the location at any time to win.']}
 );
-Object.assign(defaults,{dial:{target:10,cats:[]},likely:{mode:'vote',cats:[]},rather:{mode:'vote',cats:[]},spygrid:{cats:[]},telephone:{where:'phones',rounds:'4',src:'app',time:0,cats:[]},agenda:{mode:'pass',n:1,q:8,cats:[]},said:{cats:[]},offlimits:{time:60,cats:[]},undercover:{mode:'pass',n:1,time:8}});
+Object.assign(defaults,{dial:{target:10,cats:[],scale:'pairs'},likely:{mode:'vote',cats:[]},rather:{mode:'vote',cats:[]},spygrid:{cats:[]},telephone:{where:'phones',rounds:'4',src:'app',time:0,cats:[]},agenda:{mode:'pass',n:1,q:8,cats:[]},said:{cats:[]},offlimits:{time:60,cats:[]},undercover:{mode:'pass',n:1,time:8}});
 
 const cfg=Object.assign({},defaults,store.get('ptp.cfg',{}));
 for(const k in defaults)if(typeof defaults[k]==='object'&&!Array.isArray(defaults[k]))cfg[k]=Object.assign({},defaults[k],cfg[k]);
@@ -2070,10 +2085,10 @@ function mmSettings(ps){
   const c=cfg.mystery,S=mmS(c.story);
   let s=`<div class="sec"><p class="lab">Story</p>${Object.entries(MYST).sort((p,q)=>(p[1].stars||3)-(q[1].stars||3)).map(([k,x])=>`<button class="mode ${k===c.story?'on':''}" data-a="mmstory" data-v="${k}"><b>${esc(x.title)}</b><span class="mm-stars" aria-label="Difficulty ${x.stars||3} out of 5">${'★'.repeat(x.stars||3)}${'☆'.repeat(5-(x.stars||3))} <small>${['','Easy','Easy','Medium','Hard','Brutal'][x.stars||3]}</small></span><span>${esc(x.blurb)} ${x.min} to ${x.max} players · ${x.mins}.</span></button>`).join('')}<p class="note">Stars show how hard each case is to solve. Each story plays best once.</p></div>`;
   s+=`<div class="card"><p class="lab">Minutes to talk in each act</p>${opts('mins',[10,15,20],c.mins)}<p class="note">${ps.length>S.max?`This story fits up to ${S.max} players.`:ps.length>=S.min?`${ps.length} players: everyone gets a character, and nobody sits out. The phone is the narrator.`:`Needs at least ${S.min} players.`}</p></div>`;
-  if(MM&&MM.step&&MM.step!=='done')s+=`<button class="ghost" data-a="mmres">Resume your game (${esc(mmS(MM.s).title)}, Act ${MM.act})</button>`;
+  if(MM&&MM.step&&MM.step!=='done')s+=`<div class="card"><p><b>Game in progress</b><br><span class="note">${esc(mmS(MM.s).title)}, Act ${MM.act}</span></p><div class="row"><button data-a="mmres">Resume</button><button class="ghost" data-a="mmcancel">Cancel it</button></div></div>`;
   return s;
 }
-const mmActs=()=>({mmstory:v=>{cfg.mystery.story=v;saveCfg();gamePage('mystery')},mmres:()=>mmHost(MM.step)});
+const mmActs=()=>({mmstory:v=>{cfg.mystery.story=v;saveCfg();gamePage('mystery')},mmres:()=>mmHost(MM.step),mmcancel:()=>mmConfirm(()=>gamePage('mystery'))});
 
 /* start: give everyone a character */
 function mmPlay(){
@@ -2129,12 +2144,22 @@ function mmHost(step){
    acc:()=>`<p class="mute">The accusation</p><h1>Who killed ${esc(S.victim)}?</h1><div class="read"><p>Each person gets one sentence to make their case. Then count down from three, and everyone points at the killer at the same time.</p><p>Tap the character the most fingers point at.</p></div>
      <div class="pick">${cast.map(([p,c])=>`<button data-a="acc" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`
   };
-  show(T[step](),id);
+  show(T[step]()+'<button class="ghost small mm-cancel" data-a="cancel">✕ Cancel this game</button>',id);
   acts={...navActs,to:v=>{if(v[0]==='a')MM.act=Math.max(MM.act,+v[1]);mmHost(v)},
     tm:(v,b)=>{b.disabled=true;keepAwake();countdown(cfg.mystery.mins*60,$('#t'))},
     pass:v=>{const n=+v;MM.act=n;mmSave();reveal(MM.a.map(([p,cid])=>({name:p,html:mmBook(S,mmC(S,cid),n)})),()=>mmHost('a'+n),id)},
     reread:()=>mmReread(step),
-    acc:v=>mmReveal(v)};
+    acc:v=>mmReveal(v),cancel:()=>mmConfirm(()=>gamePage(id))};
+}
+/* cancel a game in progress, with an animated are-you-sure */
+function mmConfirm(after){
+  const old=document.querySelector('.mm-dlg');if(old)old.remove();
+  const d=document.createElement('div');d.className='mm-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','mmq');
+  d.innerHTML=`<div class="mm-box"><span class="stamp">Close the case?</span><h2 id="mmq">Are you sure?</h2><p class="mute">This ends the game for everyone. Characters and progress will be cleared.</p><div class="row"><button data-k="no" class="ghost">No, keep playing</button><button data-k="yes">Yes, cancel it</button></div></div>`;
+  const close=yes=>{d.classList.add('out');setTimeout(()=>{d.remove();if(yes){MM=null;try{localStorage.removeItem('ptp.mm')}catch(e){}after&&after()}},220)};
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)close(b.dataset.k==='yes');else if(e.target===d)close(false)});
+  d.addEventListener('keydown',e=>{if(e.key==='Escape')close(false)});
+  document.body.appendChild(d);haptic&&haptic(false);setTimeout(()=>{const n=d.querySelector('[data-k=no]');n&&n.focus()},60);
 }
 function mmReread(back){
   const S=mmS(MM.s);
