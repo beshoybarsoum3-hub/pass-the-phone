@@ -193,7 +193,8 @@ let timers=[],acts={},wake=null;
 function clearTimers(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=acts[b.dataset.a];if(f){unlockAudio();f(b.dataset.v,b,e)}});
 let ac=null;
-function unlockAudio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(ac.state!=='running')ac.resume()}catch(e){}}
+document.addEventListener('touchend',unlockAudio,{passive:true});
 function tone(f=880,d=.12,v=.18,type='sine'){try{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.02)}catch(e){}}
 const buzz=()=>{tone(140,.9,.35,'sawtooth');tone(110,.9,.25,'square');try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}};
 async function keepAwake(){try{if('wakeLock' in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
@@ -389,13 +390,14 @@ function gamePage(id){
     s+=`<div class="sec"><p class="lab">Narrator (sits out and runs the night)</p><div class="pick">${ps.map((p,i)=>`<button class="${p.name===c.narr?'on':''}" data-a="narr" data-v="${players.indexOf(p)}">${esc(p.name)}</button>`).join('')}</div></div>
     <div class="card"><p class="lab">Mafia (suggested for ${Math.max(n,0)} players: ${auto})</p>${stepper('mafia',c.mafia,1,maxM)}<p class="lab">Special roles</p><div class="chips"><button class="chip ${c.doctor?'on':''}" data-a="flag" data-v="doctor">Doctor</button><button class="chip ${c.detective?'on':''}" data-a="flag" data-v="detective">Detective</button><button class="chip ${c.jester?'on':''}" data-a="flag" data-v="jester">Jester</button></div>${c.jester?'<p class="note">The Jester wins alone if the town votes them out.</p>':''}</div>`}
   if(id==='gibberish')s+=`<button class="ghost" data-a="rate">Rate cards (testing mode)</button>`;
+  if(id==='potato'||id==='forehead')s+=`<button class="ghost small" data-a="snd">🔊 Test sound</button><p class="note" id="sndn"></p>`;
   const need=g.min&&ps.length<g.min;
   s+=`<button class="go" data-a="start" ${need?'disabled':''}>${need?`Select at least ${g.min} players`:startLabel(id)}</button>`;
   menu=true;show(s,id,keep);
   acts={...navActs,
     mode:v=>{c.mode=v;saveCfg();gamePage(id)},
     tp:v=>{const p=players[+v];p.in=p.in===false;savePlayers();gamePage(id)},
-    addp:()=>editPlayers(id),rate:()=>gbRate(),
+    addp:()=>editPlayers(id),rate:()=>gbRate(),snd:()=>{ding();setTimeout(()=>{const n=$('#sndn');if(n)n.textContent='Sound: '+(ac?ac.state:'not available')+'. If you heard nothing, turn up the volume with the side buttons while this page is open.'},400)},
     grp:v=>{const m=v==='all'?null:groups[+v].m;players.forEach(p=>p.in=!m||m.includes(p.name));savePlayers();gamePage(id)},
     cat:v=>{const all=v==='__all';c.cats=all?[]:(c.cats.includes(v)?c.cats.filter(x=>x!==v):[...c.cats,v]);saveCfg();gamePage(id)},
     dec:k=>{c[k]--;saveCfg();gamePage(id)},inc:k=>{c[k]++;saveCfg();gamePage(id)},
