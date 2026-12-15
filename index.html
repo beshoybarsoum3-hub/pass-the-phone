@@ -3,13 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797312086">
+<meta name="ptp-version" content="1797312586">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Party Games is a party game app for a group sharing one phone or getting secret roles by text. It has seven games: Imposter, Odd One Out, Charades, Gibberish sound-alike phrases, Hot Potato word guessing, Mafia and Forehead guessing, each with its own themed look, from a dark neon alley to a theatre stage. Players pick who is playing, choose from many word categories including movies, TV, school and Bible, and pass the phone or text roles.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0e0c12">
+<meta name="theme-color" content="#161c1a">
+<meta name="description" content="17 free party games for one phone and a room full of friends: Imposter, Mafia, Charades, Hot Potato, Murder Mystery and more.">
+<meta property="og:title" content="Party Games">
+<meta property="og:description" content="17 free party games for one phone and a room full of friends.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://beshoybarsoum3-hub.github.io/pass-the-phone/">
+<meta property="og:image" content="https://beshoybarsoum3-hub.github.io/pass-the-phone/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Bowlby+One&family=DM+Serif+Display&family=Permanent+Marker&family=Righteous&family=Space+Mono:wght@700&family=Playfair+Display:wght@900&family=Special+Elite&family=Figtree:wght@400;500;700&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -259,7 +269,8 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 .poster .cap h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .poster .cap p{color:#fff;opacity:.92}
 .top{position:relative;z-index:2}
-.top+.poster{margin-top:-62px}
+.top+.poster{margin-top:calc(-74px - env(safe-area-inset-top))}
+.top+.poster svg{max-height:calc(46svh + 12px)}
 @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .entering .brand h1{animation:enter .7s cubic-bezier(.22,1,.36,1) both}
 .entering .brand p{animation:enter .7s .12s cubic-bezier(.22,1,.36,1) both}
@@ -1180,7 +1191,7 @@ function editPlayers(back_to){
       savePlayers();editPlayers(back_to);const m=$('#impmsg');$('#imp').open=true;m.textContent=`Added or updated ${n} player${n>1?'s':''}.`},
     edit:v=>{const p=players[+v];$('#nm').value=p.name;$('#ph').value=p.phone||'';players.splice(+v,1);savePlayers();$('#nm').focus()}};
   $('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value.trim(),m=playing().map(p=>p.name);if(!n||!m.length)return;const ex=groups.find(g=>g.name.toLowerCase()===n.toLowerCase());if(ex)ex.m=m;else groups.push({name:n,m});saveGroups();editPlayers(back_to)});
-  $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim(),ph=$('#ph').value.trim();if(!n)return;const ex=players.find(p=>p.name.toLowerCase()===n.toLowerCase());if(ex)ex.phone=ph||ex.phone;else players.push({name:n,phone:ph,in:true});savePlayers();editPlayers(back_to);$('#nm').focus()});
+  $('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim(),ph=$('#ph').value.trim();if(!n){$('#nm').focus();return}const dg=ph.replace(/\D/g,'');if(ph&&(dg.length<7||dg.length>15)){const f=$('#ph');f.style.borderColor='#ff5d6c';f.value='';f.placeholder='Check the number';f.focus();return}const ex=players.find(p=>p.name.toLowerCase()===n.toLowerCase());if(ex)ex.phone=ph||ex.phone;else players.push({name:n,phone:ph,in:true});savePlayers();editPlayers(back_to);$('#nm').focus()});
 }
 
 /* ---------- game page (mode, who's playing, settings) ---------- */
@@ -1195,7 +1206,7 @@ function gamePage(id){
     <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button>
     <button class="mode ${c.mode==='link'?'on':''}" data-a="mode" data-v="link"><b>Share a link (AirDrop)</b><span>Send one link once. Everyone taps their name to see their own role, round after round.</span></button></div></div>`;
   if(id!=='forehead'&&!(id==='likely'&&c.mode==='point')){
-    if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length===ps.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip" data-a="grp" data-v="all">Everyone</button></div></div>`;
+    if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip ${players.length&&players.every(p=>p.in)?'on':''}" data-a="grp" data-v="all">Everyone</button></div></div>`;
     s+=`<div class="sec"><p class="lab">Who's playing? ${ps.length} selected${id==='mafia'?' (including the narrator)':''}</p><div class="chips">${players.map((p,i)=>`<button class="chip ${p.in!==false?'on':''}" data-a="tp" data-v="${i}" aria-pressed="${p.in!==false}">${esc(p.name)}</button>`).join('')}<button class="chip add" data-a="addp">+ Add or edit players</button></div>
     ${c.mode==='text'&&secret&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their message or show it on this phone.</p>`:''}</div>`;
   }
@@ -1224,7 +1235,7 @@ function gamePage(id){
     mode:v=>{c.mode=v;saveCfg();gamePage(id)},
     tp:v=>{const p=players[+v];p.in=p.in===false;savePlayers();gamePage(id)},
     addp:()=>editPlayers(id),rate:()=>gbRate(),custom:()=>customEdit(()=>gamePage(id)),snd:()=>{ding();setTimeout(()=>{const n=$('#sndn');if(n)n.textContent='Sound: '+(ac?ac.state:'not available')+'. If you heard nothing, turn up the volume with the side buttons while this page is open.'},400)},
-    grp:v=>{const m=v==='all'?null:groups[+v].m;players.forEach(p=>p.in=!m||m.includes(p.name));savePlayers();gamePage(id)},
+    grp:v=>{const m=v==='all'?players.map(p=>p.name):groups[+v].m,mine=players.filter(p=>m.includes(p.name)),on=mine.length&&mine.every(p=>p.in);mine.forEach(p=>p.in=!on);savePlayers();gamePage(id)},
     cat:v=>{const all=v==='__all';c.cats=all?[]:(c.cats.includes(v)?c.cats.filter(x=>x!==v):[...c.cats,v]);saveCfg();gamePage(id)},
     dec:k=>{c[k]--;saveCfg();gamePage(id)},inc:k=>{c[k]++;saveCfg();gamePage(id)},
     opt:v=>{const [k,val]=v.split('|');c[k]=+val;saveCfg();gamePage(id)},
