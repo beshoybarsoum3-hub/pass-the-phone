@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797318040">
+<meta name="ptp-version" content="1797319030">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -507,6 +507,114 @@ body[data-ghn=left] .ghn-h b,body[data-ghn=right] .ghn-h b{font-size:14px;letter
 .bx-seat.on .bx-empty{border-color:var(--acc)}
 .bx-seat .bx-cta{display:block;bottom:-12px;font-size:13px;padding:7px 12px;animation:bxpulse 1.3s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.bx-cardbtn .bx-face,.bx-seat .bx-face,.bx-cta,.bx-wc,.bx-sheetin{animation:none!important}}
+/* murder mystery: advanced cinematic layer */
+.mm-adv{display:inline-block;margin:2px 0;padding:3px 10px;border-radius:999px;background:#1d1612;color:#f4ead2!important;font-size:12px!important;font-weight:700;letter-spacing:.04em}
+.cine{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 40%,#231a14 0,#0b0806 70%);color:#f4ead2;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 30px) 26px calc(env(safe-area-inset-bottom) + 30px);overflow:hidden;animation:cIn .5s ease-out}
+.cine.out{animation:cIn .38s ease-in reverse forwards}
+.c-grain{position:absolute;inset:-50%;pointer-events:none;opacity:.08;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 3px);animation:cGrain .5s steps(4) infinite}
+.c-skip{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;background:rgba(244,234,210,.12);color:#f4ead2;min-height:40px;font-size:14px;padding:6px 14px;border-radius:999px}
+.c-in{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;max-height:100%;overflow:auto}
+.c-kick,.c-lab,.c-tab{font-family:"Special Elite","Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#c9a97a;margin:0}
+.c-kick{animation:cIn 1s ease-out}
+.c-title{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(34px,10vw,54px);line-height:1.05;color:#f4ead2;min-height:1.05em}
+.c-stars{color:#c42b2b;font-size:22px;letter-spacing:4px;margin:0}
+.c-sub{color:#cdbfa6;font-size:17px;line-height:1.5;margin:0}
+.c-late,.c-late2{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.go .c-late,.go2 .c-late2{opacity:1;transform:none}
+.c-file{width:100%;animation:cRise .9s cubic-bezier(.2,.9,.3,1)}
+.c-tab{display:inline-block;background:#c9a56a;color:#3a2614;padding:6px 14px;border-radius:8px 8px 0 0;font-size:12px}
+.c-sheet{position:relative;background:#e9d6ac;color:#2a1d14;border-radius:0 10px 10px 10px;padding:18px;display:flex;gap:14px;align-items:center;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.c-sheet .c-lab{color:#7a5d3c}
+.c-photo{flex:0 0 84px;height:98px;padding:5px;background:#fbf3e2;transform:rotate(-3deg);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.c-photo svg{width:100%;height:100%;display:block}
+.c-name{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(24px,7vw,32px);line-height:1.1;margin:2px 0 4px;min-height:1.1em}
+.c-who{font-size:14px;color:#5d4630;margin:0}
+.c-stamp{position:absolute;right:12px;bottom:10px;border:4px solid #2f6b3a;color:#2f6b3a;padding:2px 12px;border-radius:6px;font-family:"Special Elite","Courier New",monospace;font-size:22px;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg) scale(3);opacity:0}
+.c-stamp.k{border-color:#c42b2b;color:#c42b2b}
+.cine .c-in>.c-stamp{position:static;font-size:26px}
+.cstamp .c-stamp{animation:cStamp .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.c-act{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(58px,20vw,110px);line-height:1;color:#f4ead2;text-transform:uppercase;letter-spacing:.04em;animation:cInk 1.2s cubic-bezier(.2,.8,.2,1)}
+.c-actsub{font-family:"Special Elite","Courier New",monospace;font-size:20px;color:#c42b2b;min-height:1.4em;letter-spacing:.06em}
+.c-card{width:100%;background:#f4ead2;color:#2a1d14;border-left:7px solid #c42b2b;border-radius:6px;padding:22px 20px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:cFlip .6s cubic-bezier(.2,.9,.3,1)}
+.c-card .c-lab{color:#c42b2b}
+.c-et{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(24px,7vw,32px);min-height:1.1em;margin:0}
+.c-ed{font-size:17px;line-height:1.5;margin:0}
+.flipout .c-card{animation:cFlip .45s ease-in reverse forwards}
+.sepia{filter:sepia(.7)}
+.sepia .c-flash{display:flex;flex-direction:column;gap:16px;text-align:left;font-family:"Special Elite","Courier New",monospace;font-size:18px;line-height:1.55;color:#f1dfba;border-top:1px solid rgba(241,223,186,.3);border-bottom:1px solid rgba(241,223,186,.3);padding:16px 0;animation:cIn 1.4s}
+.c-num{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(110px,40vw,200px);line-height:1;color:#f4ead2}
+.c-num.red{color:#c42b2b;font-size:clamp(70px,22vw,120px)}
+.c-num.pop{animation:cPop .9s cubic-bezier(.2,1.4,.4,1)}
+.c-pol{width:min(220px,60vw);aspect-ratio:3/3.6;perspective:900px;position:relative}
+.c-pf{position:absolute;inset:0;background:#fbf3e2;padding:12px 12px 48px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform 1s cubic-bezier(.3,1.3,.4,1);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.c-pf svg{width:100%;height:100%;display:block}
+.c-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#2a1d14;padding:16px}
+.c-back b{font-family:"Playfair Display",serif;font-weight:900;font-size:26px;line-height:1.1;color:#c42b2b}
+.c-back small{font-size:14px;color:#6b5643}
+.flip .c-front{transform:rotateY(-180deg)}.flip .c-back{transform:rotateY(0)}
+.c-prose{display:flex;flex-direction:column;gap:14px;text-align:left;font-size:18px;line-height:1.6;color:#e8dcc4}
+.c-prose p{margin:0;animation:cIn 1.6s ease-out}
+@keyframes cIn{from{opacity:0}to{opacity:1}}
+@keyframes cGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@keyframes cRise{from{opacity:0;transform:translateY(60px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes cStamp{from{opacity:0;transform:rotate(-12deg) scale(3)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+@keyframes cInk{from{opacity:0;filter:blur(18px);transform:scale(1.4);letter-spacing:.5em}to{opacity:1;filter:none;transform:none}}
+@keyframes cFlip{from{opacity:0;transform:perspective(900px) rotateY(80deg) translateX(40px)}to{opacity:1;transform:none}}
+@keyframes cPop{0%{opacity:0;transform:scale(2.4)}40%{opacity:1;transform:scale(.92)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cine,.cine *{animation-duration:.01s!important;transition-duration:.01s!important}}
+/* ---------- Chain Letters ---------- */
+.cl-k{font:800 13px/1 Gabarito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.cl-stage{flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:40vh}
+.cl-who{list-style:none;margin:0;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cl-who::-webkit-scrollbar{display:none}
+.cl-who li{flex:none;display:flex;flex-direction:column;gap:5px;padding:7px 11px;border-radius:14px;background:var(--card);font:700 13px/1.1 Figtree,sans-serif;color:var(--mute);border:2px solid transparent}
+.cl-who li.me span{color:var(--ink)}
+.cl-who li.on{border-color:var(--acc);color:var(--ink);box-shadow:0 0 0 4px rgba(255,138,61,.14)}
+.cl-who li.done{opacity:.75}
+.cl-dots{display:flex;gap:3px}.cl-dots i{width:9px;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}.cl-dots i.on{background:var(--acc)}
+.cl-feed{margin:0;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.04);font-size:15px;line-height:1.35}
+.cl-yes{color:#7fe0a3}.cl-no{color:#ff8f8f;text-decoration:line-through;text-decoration-thickness:2px}
+.cl-tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:999px}
+.cl-tabs:empty{display:none}
+.cl-tabs button{flex:1;min-height:44px;border-radius:999px;background:transparent;color:var(--mute);font-weight:700;font-size:15px;padding:6px 10px;box-shadow:none}
+.cl-tabs button.on{background:var(--ink);color:var(--bg)}
+.cl-tabs em{font-style:normal;color:var(--acc);font-size:12px}
+.cl-tabs button.on em{color:#d2551a}
+.cl-tabs:has(.cl-yt){background:none;padding:0}
+.cl-yt{margin:0 auto;text-align:center;font:400 20px/1.1 var(--disp);color:var(--acc)}
+.cl-card{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:9px;position:relative;
+  --t:min(42px,calc((100vw - 56px) / var(--n) - 5px))}
+.cl-card{width:100%}.cl-card li{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.cl-card li+li::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:10px;background:rgba(255,255,255,.16)}
+.cl-tiles{display:flex;gap:5px}
+.cl-tiles i{width:var(--t);height:calc(var(--t) * 1.18);border-radius:calc(var(--t) * .2);display:grid;place-items:center;font:400 calc(var(--t) * .6)/1 var(--disp);font-style:normal;
+  border:2px dashed rgba(245,239,226,.22);color:var(--bg)}
+.cl-tiles i.on{background:var(--ink);border:0;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.cl-card li.top .cl-tiles i.on{background:var(--acc)}
+.cl-card li.ok .cl-tiles i.on{background:#bfe9cf}
+.cl-card li.gave .cl-tiles i.on{background:#c9cfdb}
+.cl-card li:not(.ok):not(.top):not(.cur){opacity:.6}
+.cl-card li.cur .cl-tiles i{border-color:var(--acc);border-style:solid}
+.cl-card li.cur .cl-tiles i.on{animation:clpop .35s cubic-bezier(.2,.9,.3,1.4) both}
+.cl-card li.cur .cl-tiles i:not(.on){background:rgba(255,138,61,.08)}
+.cl-miss{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:100%}
+.cl-miss s{font:700 13px/1 Figtree,sans-serif;color:#ff8f8f;background:rgba(255,95,95,.1);padding:5px 9px;border-radius:999px;text-decoration-thickness:2px}
+@keyframes clpop{from{transform:scale(.6) translateY(6px);opacity:.2}to{transform:none;opacity:1}}
+.cl-form{display:flex;flex-direction:column;gap:8px;width:min(100%,360px);margin-top:4px;scroll-margin:120px}
+.cl-form[hidden]{display:none}
+.cl-form input{flex:none;box-sizing:border-box;height:58px;min-height:58px;font:400 24px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;text-align:center;min-height:58px;border-radius:14px;border:2px solid var(--acc);background:var(--card);color:var(--ink);padding:6px 10px;width:100%}
+.cl-form input::placeholder{color:var(--mute);opacity:.6;letter-spacing:.1em}
+.cl-form .row button{flex:1;min-height:52px}
+.cl-more{align-self:center}
+.cl-fin{text-align:center}
+.cl-turnname{text-align:center;margin:4px 0 0}.cl-turnname.in{animation:clpop .45s cubic-bezier(.2,.9,.3,1.3)}
+.cl-stage.one .cl-who{justify-content:flex-start}
+.cl-end{display:flex;flex-direction:column;gap:10px}
+.cl-champ{font-size:clamp(40px,12vw,64px);margin:0;color:var(--acc)}
+.cl-res summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;min-height:44px;align-items:center}
+.cl-res summary span{color:var(--mute);font-size:14px}
+.cl-full{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font:400 17px/1.3 var(--disp);letter-spacing:.04em}
+.cl-full i{color:var(--acc);font-style:normal}.cl-full .un{opacity:.5}
 </style>
 </head>
 <body>
@@ -1365,7 +1473,7 @@ const back=(to='home',label='Back')=>`<div class="top"><button class="back" data
 const navActs={nav:v=>go(v)};
 
 let homeFil='all',homeFirst=true;
-const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',blank:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
+const GKIND={imposter:'secret',faker:'secret',mafia:'secret',agenda:'secret',undercover:'secret',mystery:'secret',ghost:'secret',charades:'words',potato:'words',forehead:'words',gibberish:'words',blank:'words',chain:'words',offlimits:'words',spygrid:'words',dial:'talk',likely:'talk',rather:'talk',said:'talk',telephone:'talk'};
 const GFIL={all:'All',secret:'Secret roles',words:'Words',talk:'Talk'};
 function home(){
   const ps=players,list=GAMES.filter(g=>homeFil==='all'||(GKIND[g.id]||'talk')===homeFil);
@@ -2316,6 +2424,111 @@ MYST.reunion={
   ['Ruling people out','Chloe was clicking the slideshow in the AV booth the whole time. Ethan walked out at 10:14 and was in his car. Zoe\'s heels are both intact.'],
   ['The proof','The broken gold heel tip, Nadia switching into flats in the bathroom at 10:23 (Zoe), and the missing letter: Brooke\'s clutch still held Ethan\'s, but Nadia\'s was gone, because Nadia took it back.']]
 };
+MYST.express={
+ title:'The Midnight Express',stars:5,adv:true,
+ blurb:'A luxury sleeper train through the Alps. An art dealer who found a fake, a twelve-minute tunnel in total darkness, and a passenger list full of liars.',
+ min:5,max:8,mins:'60 to 90 min',
+ victim:'Celeste',ask1:'where you were when the train went into the tunnel',ask2:'Who could reach compartment 7 in the dark? Which way did they go?',ask3:'Rule people out, car by car. Who is left?',end:'Venice by sunrise',
+ prologue:[
+  'The Midnight Express, a restored 1920s sleeper train, crossing the Alps overnight from Lucerne to Venice. Velvet, brass, champagne, and twelve passengers who can afford it.',
+  'At dinner, Celeste Varga, the most feared art dealer in Europe, tapped her glass: "One of the paintings I bought this year is a fake. The person who painted it is on this train. When we reach Venice, I go to the police." Then she ordered dessert.',
+  'At 1:40 AM the train entered the Saint Orvel tunnel. For twelve minutes the sleeper cars lost power and went pitch black, and the roar of the tunnel drowned out everything. Only the bar car, on its own battery, kept its lights.',
+  'At 2:20 the steward found Celeste in compartment 7, stabbed with a steak knife from the dining car. Her door, which she always locked, was unlocked.',
+  'The train: car 2 is the dining and bar car. Car 3 holds compartments 5, 6, 7 and 8, in that order from car 2. Car 4 holds compartments 9 to 12. The only way between car 4 and the bar car is straight through the car 3 corridor.',
+  'The train doesn\'t stop until Venice. One of you killed Celeste. Find out who before sunrise.'],
+ timeline:[['9:00','Dinner. Celeste announces the fake'],['11:30','Most passengers head to their compartments'],['1:30','Raised voices near compartment 7'],['1:40','Into the Saint Orvel tunnel. Sleeper cars go dark'],['1:52','Out of the tunnel. Lights back'],['2:20','The steward finds Celeste']],
+ ev:{
+  2:[{t:'The watch',d:'Celeste\'s smartwatch logged her heart stopping at 1:47 AM, in the middle of the tunnel.'},
+     {t:'Celeste\'s notebook',d:'Open on her bunk: "Lady in Blue: UV test shows modern titanium white. FAKE. Swapped during restoration? Ask E."'},
+     {t:'The knife',d:'A dining-car steak knife, the kind set at every place at dinner. The kitchen counted the knives after dinner: one never came back.'}],
+  3:[{t:'The phones',d:'There is no phone signal inside the Saint Orvel tunnel. Nobody on board could call or text anyone between 1:40 and 1:52.'},
+     {t:'The door to car 4',d:'The connecting door between car 3 and car 4 is old and stiff. Opening it lets in a blast of freezing air from the gap between the cars.'},
+     {t:'The bar car',d:'The bartender says that during the tunnel only one passenger sat in the bar car the whole time, filming the dark windows: Noor.'}]},
+ cast:[
+ {id:'julian',name:'Julian Croft',killer:true,who:'Art restorer to the very rich. Compartment 10, car 4',
+  intro:'Julian Croft. I restore paintings for people who own too many of them. Celeste was a client for nine years. Difficult, brilliant, impossible to please. Much like the paintings.',
+  secret:'You killed Celeste. Last spring she sent you "Lady in Blue," worth four million, for restoration. You kept the original, sold it privately, and sent back a forgery you painted yourself. At dinner, when she announced the fake, she looked straight at you. At 1:15 she slid a note under your door: "Come at 1:45. Bring an explanation."',
+  night:['9:00 · Dinner. You pocketed the steak knife from your place setting, seat 4.',
+   '1:43 · In the dark of the tunnel, you left compartment 10 and walked through car 4, past the conductor at the vestibule, and through the stiff door into car 3.',
+   '1:45 · Celeste unlocked compartment 7 for you, as she said she would. She held up a flashlight and the UV report. You stabbed her.',
+   '1:47 · You walked back the way you came, through the door into car 4, past the conductor again.',
+   '1:49 · Back in compartment 10. You washed your hands and changed your shirt.',
+   '1:53 · Out of the tunnel, you walked through car 3 to the bar car and ordered a whisky, as calm as you could.'],
+  cover:'Say you were in the bar car from 1:30, before the tunnel, with a whisky, and saw nothing. Point at Henrik (he inherits, and he was shouting at her at 1:30), Elena (the notebook says "Ask E") and Mateo the conductor (he has a master key, and her door was unlocked).',
+  knows:['Henrik and Celeste were divorcing. He inherits everything if she dies first.','Elena has been taking secret kickbacks from galleries on every sale she arranged for Celeste.','The conductor, Mateo, was once reported by Celeste for stealing from passengers.'],
+  goal:'Don\'t get caught. You win if the group accuses anyone but you. You may lie as much as you like.',
+  a2:['"Ask E." Say it out loud: Elena. Elena arranged every purchase.','The conductor has a master key and Celeste\'s door was unlocked. Push on Mateo.'],
+  a3:['If anyone says Noor was alone in the bar car, say you sat in the dark corner booth. Noor was busy filming.','If anyone mentions turpentine, laugh: every restorer smells of it, and so does every painter, including Henrik.']},
+ {id:'elena',name:'Elena Ruiz',who:'Celeste\'s personal assistant. Compartment 8, car 3',
+  intro:'I\'m Elena, Celeste\'s assistant for six years. I booked this train, I booked her dinner, I booked her entire life. I don\'t know what I\'m supposed to book now.',
+  secret:'You\'ve been taking secret kickbacks from galleries on every painting you arranged for Celeste to buy: about $200,000 so far. When she said "fake" at dinner, you thought she\'d found out about you.',
+  night:['11:30 · To compartment 8, right next to Celeste\'s.','1:30 · Heard Henrik shouting at Celeste in her doorway, then her door slam.','1:40 to 1:52 · Awake in the dark in compartment 8.'],
+  cover:'Keep the kickbacks secret. Say you were asleep the whole night.',
+  knows:['Celeste always, always locked her door. She only unlocked it for someone she was expecting.','Julian always smells faintly of turpentine and varnish, even in a dinner jacket. It\'s the restorer\'s smell.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['During the tunnel, at about 1:44, you felt a blast of freezing air under your door, as if the connecting door to car 4 had opened.','At about 1:46 you heard Celeste\'s door slide open and shut, then footsteps going past your door toward car 4. Not toward Henrik\'s end.'],
+  a3:['"Ask E" is about you, and you know it: you arranged the purchase of "Lady in Blue," and you sent it to the restorer for her. The restorer was Julian.']},
+ {id:'henrik',name:'Henrik Dahl',who:'Celeste\'s estranged husband, a retired painter. Compartment 5, car 3',
+  intro:'Henrik Dahl. Celeste\'s husband, for another few weeks anyway. I paint, or I used to. She made my career, then she made sure everyone knew it.',
+  secret:'You\'re in the middle of an ugly divorce, and if Celeste dies before it\'s final, you inherit everything. At 1:30 you knocked on her door and begged her to sign a settlement. She laughed and slammed the door in your face.',
+  night:['1:30 · Argued with Celeste at her door. She slammed it.','1:35 · Back to compartment 5, at the bar car end of car 3.','1:40 to 1:52 · Sat in the dark smoking a cigar out of your window.'],
+  cover:'Say you only said goodnight to her at 1:30. Don\'t mention the inheritance.',
+  knows:['You haven\'t painted in five years. You smell of cigars these days, not paint.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Celeste told you at 1:30, through the door: "I have a meeting at 1:45 that matters more than you."'],
+  a3:['At 1:53, right after the tunnel, Julian walked past your open door from the car 4 end, heading for the bar car, in a different shirt than at dinner.']},
+ {id:'noor',name:'Noor Saleh',who:'Travel vlogger with two million followers. Compartment 6, car 3',
+  intro:'Hi! I\'m Noor, and if you\'ve seen a video of this train, it was probably mine. I got this trip free in exchange for content. I did not sign up for this content.',
+  secret:'Celeste caught you filming her private conversation at dinner without asking, and her lawyers threatened to sue you into oblivion. You also secretly kept recording after she told you to stop.',
+  night:['9:00 · Dinner, at seat 5. Julian was beside you at seat 4.','1:35 to 1:55 · In the bar car, filming the tunnel darkness from the windows for a "spooky" reel. The video is timestamped.'],
+  cover:'Keep quiet about the secret recording at dinner.',
+  knows:['You sat next to Julian at dinner. You remember him fiddling with his steak knife under the table.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Your bar car video runs from 1:35 to 1:55 and shows the whole car. Nobody else is in it except the bartender until about 1:53.'],
+  a3:['At 1:53 Julian walked into the bar car and ordered a whisky. In your video, his hands are shaking.']},
+ {id:'mateo',name:'Mateo Cruz',who:'The train\'s conductor',
+  intro:'Mateo Cruz, conductor. Fourteen years on this line. I know every creak of this train, every tunnel, every passenger who thinks the rules don\'t apply to them.',
+  secret:'Three years ago Celeste reported you for stealing a watch from a passenger. You were suspended for months. You did take it. You have a master key to every compartment on the train.',
+  night:['1:40 to 1:52 · Standing in the car 4 vestibule, next to the stiff door to car 3, as you do in every tunnel.'],
+  cover:'Keep the old theft quiet. Don\'t mention your master key unless someone asks.',
+  knows:['In every tunnel, the sleeper cars lose power and the bar car runs on its own battery.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['At about 1:43, in the dark, someone walked past you from inside car 4 and through the stiff door into car 3. You smelled turpentine.'],
+  a3:['At about 1:48 the same turpentine smell came back past you, out of car 3 and into car 4. Your master key never left your belt all night.']},
+ {id:'ingrid',name:'Ingrid Vos',extra:true,who:'An art critic. Compartment 11, car 4',
+  intro:'Ingrid Vos, critic. I\'ve made and broken more artists than Celeste ever bought. We were rivals. Friendly ones. Mostly.',
+  secret:'You wrote a glowing review of "Lady in Blue" last summer, after it came back from restoration. If it\'s a fake, so is your reputation.',
+  night:['1:40 to 1:52 · Awake in compartment 11, across from compartment 10.'],
+  cover:'Don\'t mention your review.',
+  knows:['You know brushwork. When you saw "Lady in Blue" last summer, something about the white paint felt too fresh.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['At about 1:43, during the tunnel, you heard the door of compartment 10 slide open.'],
+  a3:['At about 1:49 you heard compartment 10\'s door slide again, then the tap running for a long time.']},
+ {id:'ravi',name:'Ravi Mehta',extra:true,who:'Noor\'s camera operator and boyfriend. Compartment 6, car 3',
+  intro:'Ravi. I hold the camera, I carry the bags, and I say "babe, one more take" a lot.',
+  secret:'You\'ve been secretly selling Noor\'s unused footage to a gossip channel, including clips of Celeste.',
+  night:['1:35 to 1:55 · In the bar car with Noor, holding the light for her tunnel reel.'],
+  cover:'Noor can never find out about the gossip channel.',
+  knows:['The bar car was empty except for you, Noor and the bartender during the whole tunnel.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Nobody came through the bar car door from car 3 during the tunnel. You were facing it the whole time.'],
+  a3:['When Julian came in at 1:53 his hair was wet, like he\'d just washed up.']},
+ {id:'simone',name:'Simone Laurent',extra:true,who:'Head waiter of the dining car',
+  intro:'Simone, head waiter. I served your dinner, I poured your wine, and I count every piece of silver on this train. Every one.',
+  secret:'You\'ve been pocketing passengers\' leftover champagne and selling it in Venice. Celeste caught you at it on her last trip.',
+  night:['9:00 to 11:30 · Serving dinner, then clearing.','1:40 to 1:52 · In the kitchen at the far end of the dining car.'],
+  cover:'Keep the champagne business to yourself.',
+  knows:['At dinner, Celeste sent back her wine twice and stared at Julian through dessert.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['When you cleared the tables after dinner, one place setting had no steak knife: seat 4.'],
+  a3:['At 1:53 Julian ordered a whisky at the bar, not his usual wine, and asked what time we reach Venice. Twice.']}
+ ],
+ solution:[
+  ['Motive','Julian restored "Lady in Blue," kept the original and sent Celeste his own forgery. Her UV test found modern paint. "Ask E" meant Elena, who sent the painting to the restorer: Julian. Celeste invited Julian to come at 1:45 and explain.'],
+  ['The way in','Elena felt the freezing blast of the car 4 door at 1:44 and heard footsteps leave compartment 7 toward car 4 at 1:46. Mateo smelled turpentine pass him into car 3 at 1:43 and back at 1:48. The killer came from car 4, not from Henrik\'s end.'],
+  ['The lie','Julian claimed he was in the bar car from 1:30. Noor\'s timestamped video shows the bar car empty except for the bartender until Julian walks in at 1:53. To reach the bar car from car 4 he had to pass Henrik\'s door, which Henrik saw him do, after the tunnel, in a fresh shirt.'],
+  ['The knife','Julian sat at seat 4 at dinner, and seat 4 was the setting missing its steak knife. Celeste unlocked her door because she was expecting him.']]
+};
 /* ---------- Murder Mystery: game ---------- */
 cfg.mystery=Object.assign({mode:'pass',story:'marlow',mins:15},cfg.mystery||{});
 const mmS=k=>MYST[k]||MYST.marlow;
@@ -2345,7 +2558,7 @@ const mmSave=()=>store.set('ptp.mm',MM);
 /* settings shown on the game page */
 function mmSettings(ps){
   const c=cfg.mystery,S=mmS(c.story);
-  let s=`<div class="sec"><p class="lab">Story</p>${Object.entries(MYST).sort((p,q)=>(p[1].stars||3)-(q[1].stars||3)).map(([k,x])=>`<button class="mode ${k===c.story?'on':''}" data-a="mmstory" data-v="${k}"><b>${esc(x.title)}</b><span class="mm-stars" aria-label="Difficulty ${x.stars||3} out of 5">${'★'.repeat(x.stars||3)}${'☆'.repeat(5-(x.stars||3))} <small>${['','Easy','Easy','Medium','Hard','Brutal'][x.stars||3]}</small></span><span>${esc(x.blurb)} ${x.min} to ${x.max} players · ${x.mins}.</span></button>`).join('')}<p class="note">Stars show how hard each case is to solve. Each story plays best once.</p></div>`;
+  let s=`<div class="sec"><p class="lab">Story</p>${Object.entries(MYST).sort((p,q)=>(p[1].stars||3)-(q[1].stars||3)).map(([k,x])=>`<button class="mode ${k===c.story?'on':''}" data-a="mmstory" data-v="${k}"><b>${esc(x.title)}</b><span class="mm-stars" aria-label="Difficulty ${x.stars||3} out of 5">${'★'.repeat(x.stars||3)}${'☆'.repeat(5-(x.stars||3))} <small>${['','Easy','Easy','Medium','Hard','Brutal'][x.stars||3]}</small></span>${x.adv?'<span class="mm-adv">✦ Advanced · animations on every phone</span><span>Play with Text roles or Share a link so every phone joins the show.</span>':''}<span>${esc(x.blurb)} ${x.min} to ${x.max} players · ${x.mins}.</span></button>`).join('')}<p class="note">Stars show how hard each case is to solve. Each story plays best once.</p></div>`;
   s+=`<div class="card"><p class="lab">Minutes to talk in each act</p>${opts('mins',[10,15,20],c.mins)}<p class="note">${ps.length>S.max?`This story fits up to ${S.max} players.`:ps.length>=S.min?`${ps.length} players: everyone gets a character, and nobody sits out. The phone is the narrator.`:`Needs at least ${S.min} players.`}</p></div>`;
   if(MM&&MM.step&&MM.step!=='done')s+=`<div class="card"><p><b>Game in progress</b><br><span class="note">${esc(mmS(MM.s).title)}, Act ${MM.act}</span></p><div class="row"><button data-a="mmres">Resume</button><button class="ghost" data-a="mmcancel">Cancel it</button></div></div>`;
   return s;
@@ -2409,21 +2622,21 @@ function mmHost(step){
    a3:()=>`<p class="mute">Act 3</p><h1>${esc(S.end)}</h1><div class="read"><p>Last chance. ${esc(S.ask3)} Whose story has a hole in it?</p></div>${tmr}${reread}
      <button data-a="to" data-v="acc" style="min-height:60px">Make the accusation</button>`,
    acc:()=>`<p class="mute">The accusation</p><h1>Who killed ${esc(S.victim)}?</h1><div class="read"><p>Each person gets one sentence to make their case. Then count down from three, and everyone points at the killer at the same time.</p><p>Tap the character the most fingers point at.</p></div>
-     <div class="pick">${cast.map(([p,c])=>`<button data-a="acc" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`
+     ${S.adv?'<button class="ghost" data-a="cd">Start the 3, 2, 1 on every phone</button>':''}<div class="pick">${cast.map(([p,c])=>`<button data-a="acc" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>`
   };
   show(T[step]()+'<button class="ghost small mm-cancel" data-a="cancel">✕ Cancel this game</button>',id);
-  acts={...navActs,to:v=>{if(v[0]==='a')MM.act=Math.max(MM.act,+v[1]);mmHost(v)},
+  acts={...navActs,to:v=>{if(v[0]==='a')MM.act=Math.max(MM.act,+v[1]);mmGo(v)},
     tm:(v,b)=>{b.disabled=true;keepAwake();countdown(cfg.mystery.mins*60,$('#t'))},
     pass:v=>{const n=+v;MM.act=n;mmSave();reveal(MM.a.map(([p,cid])=>({name:p,html:mmBook(S,mmC(S,cid),n)})),()=>mmHost('a'+n),id)},
     reread:()=>mmReread(step),
-    acc:v=>mmReveal(v),cancel:()=>mmConfirm(()=>gamePage(id))};
+    cd:()=>{mmLive({st:'cd',t:Date.now()});cCount()},acc:v=>mmReveal(v),cancel:()=>mmConfirm(()=>gamePage(id))};
 }
 /* cancel a game in progress, with an animated are-you-sure */
 function mmConfirm(after){
   const old=document.querySelector('.mm-dlg');if(old)old.remove();
   const d=document.createElement('div');d.className='mm-dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','mmq');
   d.innerHTML=`<div class="mm-box"><span class="stamp">Close the case?</span><h2 id="mmq">Are you sure?</h2><p class="mute">This ends the game for everyone. Characters and progress will be cleared.</p><div class="row"><button data-k="no" class="ghost">No, keep playing</button><button data-k="yes">Yes, cancel it</button></div></div>`;
-  const close=yes=>{d.classList.add('out');setTimeout(()=>{d.remove();if(yes){MM=null;try{localStorage.removeItem('ptp.mm')}catch(e){}after&&after()}},220)};
+  const close=yes=>{d.classList.add('out');setTimeout(()=>{d.remove();if(yes){mmLive({st:'x'});MM=null;try{localStorage.removeItem('ptp.mm')}catch(e){}after&&after()}},220)};
   d.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)close(b.dataset.k==='yes');else if(e.target===d)close(false)});
   d.addEventListener('keydown',e=>{if(e.key==='Escape')close(false)});
   document.body.appendChild(d);haptic&&haptic(false);setTimeout(()=>{const n=d.querySelector('[data-k=no]');n&&n.focus()},60);
@@ -2433,7 +2646,8 @@ function mmReread(back){
   show(`<p class="mute">Re-read a booklet</p><h2>Who needs it?</h2><div class="pick">${MM.a.map(([p],i)=>`<button data-a="who" data-v="${i}">${esc(p)}</button>`).join('')}</div><button class="ghost" data-a="back">‹ Back</button>`,'mystery');
   acts={back:()=>mmHost(back),who:v=>{const [p,cid]=MM.a[+v];reveal([{name:p,html:mmBook(S,mmC(S,cid),MM.act,true)}],()=>mmHost(back),'mystery')}};
 }
-function mmReveal(pick){
+async function mmReveal(pick){
+  {const S0=mmS(MM.s);if(S0.adv){mmLive({st:'done',k:pick});const k0=S0.cast.find(c=>c.killer);await cReveal(S0,pick,(MM.a.find(([,cid])=>cid===k0.id)||[''])[0],null)}}
   const S=mmS(MM.s),k=S.cast.find(c=>c.killer),kp=(MM.a.find(([,cid])=>cid===k.id)||[''])[0],ok=pick===k.id,picked=mmC(S,pick);
   MM.step='done';mmSave();if(ok)ding();else sad();
   show(`<div class="full"><span class="stamp">${ok?'Case closed':'Case cold'}</span><p class="mute">${ok?'You got it.':`Not ${esc(picked.name)}.`} The killer was</p><p class="disp big">${esc(k.name)}</p><p>played by <b>${esc(kp)}</b>${ok?'':', who walks free'}.</p></div>
@@ -2450,7 +2664,7 @@ function mmGuest(J,key,back){
     if(st.me&&J.a.some(([p])=>p===st.me))return book();
     show(`<p class="mute">Murder Mystery · ${esc(S.title)}</p><h1>Tap your name</h1><div class="jnames">${J.a.map(([p])=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>
       ${back?'<button class="ghost" data-a="back">‹ Back</button>':'<button class="ghost small" data-a="home">Open the games</button>'}`,id);
-    acts={me:v=>{st.me=v;save();list()},back:()=>back&&back(),home:mmHome}};
+    acts={me:v=>{st.me=v;save();intro().then(list)},back:()=>back&&back(),home:mmHome}};
   const book=(n)=>{menu=!back;const row=J.a.find(([p])=>p===st.me),c=mmC(S,row[1]);n=n||st.open;
     show(`<p class="mute">${esc(S.title)} · only ${esc(st.me)} looks</p>
       <div class="mm-tabs">${[1,2,3].map(k=>`<button class="${k===n?'':'ghost'} small" data-a="act" data-v="${k}">${k>st.open?'🔒 ':''}Act ${k}</button>`).join('')}</div>
@@ -2461,9 +2675,115 @@ function mmGuest(J,key,back){
       act:v=>{const k=+v;if(k<=st.open)return book(k);
         show(`<div class="full"><span class="stamp">Act ${k}</span><h2>Has the narrator started Act ${k}?</h2><p class="mute">Opening it early spoils the game.</p><button data-a="y">Yes, open Act ${k}</button><button class="ghost" data-a="n">Not yet</button></div>`,id);
         acts={y:()=>{st.open=k;save();book(k)},n:()=>book()}}}};
-  list();
+  const intro=async()=>{if(!J.code||!S.adv||st.intro||!st.me)return;const r=J.a.find(([p])=>p===st.me);if(!r)return;st.intro=1;save();await cTitle(S);await cDossier(mmC(S,r[1]),st.me)};
+  mmGuestLive(J,S,st,save,n=>{if(st.me)book(n);else list()});
+  if(st.done&&J.code&&S.adv)return mmGuestEnd(J,S,st.done);
+  intro().then(list);
 }
-GC.register('mystery',(p,x,code)=>{if(!p||!MYST[p.s]||!Array.isArray(p.a))throw new Error('bad game');const J={s:p.s,a:p.a};
+/* ---------- Murder Mystery: advanced stories, cinematic layer synced across phones ---------- */
+const ACTN={1:'Who are you?',2:'The evidence',3:'The last clues'};
+const mmAdv=()=>!!(MM&&mmS(MM.s).adv);
+const mmTopic=c=>'pmm-q7x2-'+c;
+const mmLive=e=>{if(!MM||!MM.code||!mmAdv())return;try{fetch(LIVE+mmTopic(MM.code),{method:'POST',body:JSON.stringify(e)}).catch(()=>{})}catch(x){}};
+const mmSleep=ms=>new Promise(r=>setTimeout(r,ms));
+const mmReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* one full-screen scene. build(el,W) animates; W(ms) waits and throws once skipped */
+function mmCine(build){
+  const old=document.querySelector('.cine');if(old)old.remove();
+  const d=document.createElement('div');d.className='cine';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML='<div class="c-grain"></div><div class="c-in" aria-live="polite"></div><button class="c-skip">Skip ›</button>';
+  document.body.appendChild(d);
+  let skipped=false,fin;const p=new Promise(r=>fin=r);
+  const end=()=>{if(d.classList.contains('out'))return;d.classList.add('out');setTimeout(()=>{d.remove();fin()},380)};
+  d.querySelector('.c-skip').onclick=()=>{skipped=true;end()};
+  const W=ms=>skipped?Promise.reject(0):mmSleep(mmReduce()?Math.min(ms,300):ms).then(()=>{if(skipped)throw 0});
+  Promise.resolve().then(()=>build(d.querySelector('.c-in'),W)).then(end,end);
+  return p;
+}
+async function mmType(el,t,W,ms=42){if(mmReduce()){el.textContent=t;return}for(const ch of t){el.textContent+=ch;await W(ch===' '?ms/2:ms)}}
+const mmThud=()=>{try{kick();haptic(true)}catch(e){}};
+const cTitle=S=>mmCine(async(el,W)=>{
+  el.innerHTML=`<p class="c-kick">A Party Games mystery</p><h1 class="c-title"></h1><p class="c-stars c-late">${'★'.repeat(S.stars||3)}</p><p class="c-sub c-late">${esc(S.blurb)}</p>`;
+  await W(900);await mmType(el.querySelector('.c-title'),S.title,W,60);el.classList.add('go');await W(3200)});
+const SIL='<svg viewBox="0 0 60 70" aria-hidden="true"><rect width="60" height="70" fill="#1d1612"/><circle cx="30" cy="27" r="12" fill="#3a2d24"/><path d="M8 70c2-16 11-24 22-24s20 8 22 24z" fill="#3a2d24"/><text x="30" y="33" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="16" fill="#c42b2b">?</text></svg>';
+const cDossier=(c,who)=>mmCine(async(el,W)=>{
+  el.innerHTML=`<div class="c-file"><div class="c-tab">Case file · ${esc(who)}</div><div class="c-sheet"><div class="c-photo">${SIL}</div><div><p class="c-lab">You are playing</p><h2 class="c-name"></h2><p class="c-who c-late">${esc(c.who)}</p></div><span class="c-stamp ${c.killer?'k':''}">${c.killer?'Killer':'Suspect'}</span></div></div>
+  <p class="c-sub c-late2">${c.killer?'Only you know this. Keep it that way.':'Everyone has a secret. Guard yours.'}</p>`;
+  await W(1000);await mmType(el.querySelector('.c-name'),c.name,W,55);el.classList.add('go');await W(900);el.classList.add('cstamp');mmThud();await W(800);el.classList.add('go2');await W(c.killer?2800:2000)});
+const cAct=(n,sub)=>mmCine(async(el,W)=>{
+  el.innerHTML=`<div class="c-act">${n?'Act '+['','I','II','III'][n]:'Final act'}</div><p class="c-actsub"></p>`;
+  mmThud();await W(1100);await mmType(el.querySelector('.c-actsub'),sub,W,55);await W(1500)});
+const cEvidence=(list,n,guest)=>mmCine(async(el,W)=>{
+  for(let i=0;i<list.length;i++){const e=list[i];
+    el.innerHTML=`<div class="c-card"><p class="c-lab">Evidence ${n}.${i+1}</p><h2 class="c-et"></h2><p class="c-ed c-late">${esc(e.d)}</p></div>`;
+    tone(196,.25,.12,'triangle');await W(700);await mmType(el.querySelector('.c-et'),e.t,W,50);el.classList.add('go');
+    await W(Math.min(8000,1800+e.d.length*32));el.classList.add('flipout');await W(450);el.classList.remove('go','flipout')}
+  if(guest){el.innerHTML=`<p class="c-kick">Your booklet</p><h1 class="c-title">Act ${['','I','II','III'][n]} unlocked</h1><p class="c-sub">You just remembered something. Read it before you say a word.</p>`;el.classList.add('go');mmThud();await W(2400)}});
+const cFlash=(c,n)=>mmCine(async(el,W)=>{
+  el.classList.add('sepia');
+  el.innerHTML=`<p class="c-kick">Flashback · ${esc(c.name)}</p><div class="c-flash"></div>`;
+  const box=el.querySelector('.c-flash');await W(900);
+  for(const line of c['a'+n]){const p=document.createElement('p');box.appendChild(p);await mmType(p,line,W,26);await W(900)}
+  await W(1800)});
+const cCount=()=>mmCine(async(el,W)=>{
+  el.innerHTML=`<p class="c-kick">On three, everyone points at the killer</p><div class="c-num"></div>`;
+  await W(1400);const num=el.querySelector('.c-num');
+  for(const k of ['3','2','1']){num.textContent=k;num.classList.remove('pop');void num.offsetWidth;num.classList.add('pop');tone(440,.15,.2);try{haptic(false)}catch(e){}await W(1000)}
+  num.textContent='Point!';num.classList.add('red');num.classList.remove('pop');void num.offsetWidth;num.classList.add('pop');tone(880,.45,.25);mmThud();await W(2200)});
+const cReveal=(S,pick,kp,me)=>mmCine(async(el,W)=>{
+  const k=S.cast.find(c=>c.killer),ok=pick===k.id,picked=mmC(S,pick);
+  const line=me&&me.killer?(ok?'You\'ve been caught.':'You got away with it.'):ok?'You caught them.':`They fooled you. The room accused ${picked?picked.name:'someone else'}.`;
+  el.innerHTML=`<p class="c-kick"></p><div class="c-pol"><div class="c-pf c-front">${SIL}</div><div class="c-pf c-back"><b>${esc(k.name)}</b><small>played by ${esc(kp)}</small></div></div><span class="c-stamp ${ok?'':'k'}">${ok?'Case closed':'Case cold'}</span><p class="c-sub c-late2">${esc(line)}</p>`;
+  await W(500);await mmType(el.querySelector('.c-kick'),'The killer was…',W,80);
+  for(let i=0;i<16;i++){tone(98+i*5,.05,.14,'triangle');await W(Math.max(45,130-i*6))}
+  el.classList.add('flip');mmThud();await W(1100);el.classList.add('cstamp');mmThud();try{ok?ding():sad()}catch(e){}await W(700);el.classList.add('go2');await W(3600)});
+const cProse=S=>mmCine(async(el,W)=>{
+  el.innerHTML=`<p class="c-kick">Prologue</p><h1 class="c-title">${esc(S.title)}</h1><div class="c-prose"></div>`;el.classList.add('go');
+  const box=el.querySelector('.c-prose');await W(1200);
+  for(const t of S.prologue){const p=document.createElement('p');p.textContent=t;box.appendChild(p);p.scrollIntoView({block:'end',behavior:'smooth'});await W(2200+t.length*38)}
+  await W(1500)});
+/* the host phone plays the same scenes before each narrator screen */
+async function mmGo(v){
+  const S=mmS(MM.s);
+  if(S.adv){mmLive({st:v});
+    if(v==='pro')await cTitle(S);else if(v==='a1')await cAct(1,ACTN[1]);
+    else if(v==='e2'||v==='e3'){const n=+v[1];await cAct(n,ACTN[n]);await cEvidence(S.ev[n],n,false)}
+    else if(v==='acc')await cAct(0,'The accusation')}
+  mmHost(v);
+}
+/* the case is over on a guest phone */
+function mmGuestEnd(J,S,pick){
+  const k=S.cast.find(c=>c.killer),kp=(J.a.find(([,cid])=>cid===k.id)||[''])[0],ok=pick===k.id;
+  menu=true;show(`<div class="full"><span class="stamp">${ok?'Case closed':'Case cold'}</span><p class="mute">The killer was</p><p class="disp big">${esc(k.name)}</p><p>played by <b>${esc(kp)}</b>.</p></div>
+    <div class="sec">${S.solution.map(([t,d])=>`<div class="ev"><p class="k">${esc(t)}</p><p>${esc(d)}</p></div>`).join('')}</div>
+    <details><summary>Everyone's secrets</summary><div class="sec" style="padding-bottom:14px">${J.a.map(([p,cid])=>{const c=mmC(S,cid);return `<p><b>${esc(c.name)}</b> <span class="mute">(${esc(p)})</span><br>${esc(c.secret)}</p>`}).join('')}</div></details>
+    <button class="ghost" data-a="home">Open the games</button>`,'mystery');acts={home:mmHome};
+}
+function mmGuestLive(J,S,st,save,view){
+  if(!J.code||!S.adv||!window.EventSource)return;
+  try{if(window.mmES)mmES.close()}catch(e){}
+  const opened=Date.now();let chain=Promise.resolve(),redraw=null;
+  const meC=()=>{const r=J.a.find(([p])=>p===st.me);return r&&mmC(S,r[1])};
+  const kp=()=>{const k=S.cast.find(c=>c.killer);return (J.a.find(([,cid])=>cid===k.id)||[''])[0]};
+  const apply=(e,anim)=>{
+    const key=e.st+'|'+(e.k||'')+'|'+(e.t||'');if(key===st.last)return;st.last=key;
+    const n={e2:2,a2:2,e3:3,a3:3,acc:3,cd:3,done:3}[e.st]||0;if(n>st.open)st.open=n;if(e.st==='done')st.done=e.k;if(e.st==='x')st.x=1;save();
+    if(!anim){clearTimeout(redraw);redraw=setTimeout(()=>chain=chain.then(()=>st.x?mmGuestX():st.done?mmGuestEnd(J,S,st.done):view()),400);return}
+    chain=chain.then(async()=>{const c=meC();
+      if(e.st==='pro')await cProse(S);
+      else if(e.st==='a1')await cAct(1,ACTN[1]);
+      else if(e.st==='e2'||e.st==='e3'){const k=+e.st[1];await cAct(k,ACTN[k]);await cEvidence(S.ev[k],k,!!c);if(c)await cFlash(c,k)}
+      else if(e.st==='acc')await cAct(0,'The accusation');
+      else if(e.st==='cd')await cCount();
+      else if(e.st==='done'){await cReveal(S,e.k,kp(),c);return mmGuestEnd(J,S,e.k)}
+      else if(e.st==='x')return mmGuestX();
+      else return;
+      view(n||undefined)})};
+  try{const es=new EventSource(LIVE+mmTopic(J.code)+'/sse?since=all');window.mmES=es;
+    const seen=new Set();es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event&&m.event!=='message')return;if(m.id){if(seen.has(m.id))return;seen.add(m.id)}const tm=m.time||0;if(tm<(st.lt||0))return;st.lt=tm;apply(JSON.parse(m.message),tm*1000>opened-4000)}catch(x){}}}catch(e){}
+}
+function mmGuestX(){menu=true;show(`<div class="full"><span class="stamp">Case closed</span><h2>The narrator ended this game</h2><p class="mute">Ask them for a new code to play again.</p><button class="ghost" data-a="home">Open the games</button></div>`,'mystery');acts={home:mmHome}}
+GC.register('mystery',(p,x,code)=>{if(!p||!MYST[p.s]||!Array.isArray(p.a))throw new Error('bad game');const J={s:p.s,a:p.a,code};
   if(x!=null&&/^\d+$/.test(String(x))&&p.a[+x])J.me=p.a[+x][0];mmGuest(J,'ptp.mm.c.'+code+(J.me?'.'+x:''))});
 const mmHome=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()};
 function openMystery(){
@@ -3264,6 +3584,308 @@ ART.blank=`<svg viewBox="0 0 200 130" role="img" aria-label="Three cards fanned 
 GAMES.push({id:'blank',name:'Blank Out',min:3,max:10,tag:'Match the shape. Blurt the answer. Don\'t blank.',
  how:['Sit in a circle. Every phone is that person\'s card: lay it face up in front of you. Take turns tapping your card to flip a new one, in seat order.','When the shape on your card matches the shape on someone else\'s, you two face off. First to shout an example of the OTHER person\'s category wins. Colors don\'t count, only shapes.','The winner taps I won and picks who they beat. If the cards really match, they get a point and the loser\'s top card disappears, which can set off a new face-off. A wild card in the middle links two shapes. Most points when the deck runs out wins.']});
 
+/* ---------- Chain Letters: cards ----------
+   Each card is 7 words. Every word plus the next one makes a real compound word or common phrase.
+   APPEND-ONLY: links carry the card count (f), and the deal only uses the first f cards. */
+const CLCARDS=[
+'HUSH MONEY PIT STOP GAP YEAR ROUND',
+'STAND STILL LIFE GUARD RAIL ROAD RAGE',
+'SNAKE SKIN TIGHT ROPE SWING STATE LINE',
+'FLEA MARKET VALUE MEAL PREP SCHOOL ZONE',
+'BEAUTY SLEEP OVER DRAFT PICK UP BEAT',
+'CARBON COPY CAT FISH BOWL CUT THROAT',
+'COUNTER PART TIME TRAVEL BUG SPRAY PAINT',
+'SWEET TOOTH PICK POCKET WATCH DOG TAG',
+'TOUGH LOVE SEAT BELT LOOP HOLE PUNCH',
+'BLOOD TYPE CAST IRON CURTAIN CALL SIGN',
+'WILD CARD SHARK TANK TOP SECRET SANTA',
+'DOUBLE CROSS WORD PLAY LIST PRICE TAG',
+'COLD SHOULDER PAD THAI TEA PARTY FAVOR',
+'SMOKE BREAK POINT BLANK CHECK LIST PRICE'
+].map(s=>s.split(' '));
+
+/* ---------- Chain Letters: game ----------
+   Everyone gets their own chain of words. The top word is shown; every word below shows only its
+   first letter and its length. Each word plus the next makes a compound word or phrase
+   (SNOW, BALL, ROOM, SERVICE...). Turns go around the circle. A wrong guess (or a pass) shows one
+   more letter of that word and the turn moves on. A game is a list of events (join, guess, pass, end)
+   that every phone replays in the same order, using Blank Out's sync helpers (bxEmit/bxSub). */
+cfg.chain=Object.assign({on:'all',send:'link',len:'6',keep:'yes',order:[]},cfg.chain||{});
+const clNorm=v=>String(v||'').toUpperCase().replace(/[^A-Z]/g,'');
+function clDeal(S){
+  const r=bxRng(S.s+7),ix=bxMix(Array.from({length:Math.min(S.f,CLCARDS.length)},(_,i)=>i),r);
+  return Object.fromEntries(S.o.map((p,i)=>[p,CLCARDS[ix[i%ix.length]].slice(0,S.z)]));
+}
+function clState(S){
+  const deal=clDeal(S),n=S.o.length;
+  const st={pl:{},turn:0,n:0,end:false,joined:new Set(),fin:[],last:null};
+  for(const p of S.o)st.pl[p]={c:deal[p],w:1,h:1,log:[],done:0,sol:0,giv:0,miss:0};
+  const next=()=>{for(let k=1;k<=n;k++){const i=(st.turn+k)%n;if(!st.pl[S.o[i]].done){st.turn=i;return}}st.end=true};
+  const finish=p=>{st.fin.push(p);st.pl[p].done=st.fin.length;if(st.fin.length>=n)st.end=true};
+  for(const e of S.ev.slice().sort(bxOrd)){
+    if(e.k==='j'){st.joined.add(e.p);continue}
+    if(e.k==='end'){st.end=true;continue}
+    if((e.k!=='g'&&e.k!=='x')||st.end||e.n!==st.n||S.o[st.turn]!==e.p)continue;
+    const P=st.pl[e.p],word=P.c[P.w],v=e.k==='g'?clNorm(e.v):'',ok=e.k==='g'&&v===word;
+    st.n++;st.last={p:e.p,w:P.w,v,ok,pass:e.k==='x',i:e.i};P.log.push({w:P.w,v,ok});
+    if(ok){P.w++;P.h=1;P.sol++;
+      if(P.w>=P.c.length){finish(e.p);if(!st.end)next()}
+      else if(!S.k)next()}
+    else{P.miss++;P.h++;
+      if(P.h>=word.length){st.last.gave=word;P.w++;P.h=1;P.giv++;if(P.w>=P.c.length)finish(e.p)}
+      if(!st.end)next()}
+  }
+  st.who=st.end?null:S.o[st.turn];return st;
+}
+
+let CL=null;
+const clUrl=o=>JOIN_BASE+'#l-'+enc(JSON.stringify(o));
+const clBase=S=>({t:S.t,o:S.o,s:S.s,z:S.z,k:S.k,f:S.f});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CL&&$('.cl-stage')){keepAwake();bxFlush(CL)}});
+
+function clSeats(){const ps=playing().map(p=>p.name),pre=(cfg.chain.order&&cfg.chain.order.length?cfg.chain.order:(cfg.blank&&cfg.blank.order)||[]),o=pre.filter(n=>ps.includes(n));for(const n of ps)if(!o.includes(n))o.push(n);return o}
+
+XG.chain={
+  label:()=>cfg.chain.on==='one'?'Set the seats and start':cfg.chain.send==='text'?'Set the seats, then text the cards':'Set the seats, then make the link',
+  page:(c,ps)=>{
+    const o=clSeats();
+    let s=`<div class="sec"><p class="lab">How are you playing?</p><div class="modes">
+      <button class="mode ${c.on==='all'?'on':''}" data-a="xopt" data-v="on|all"><b>Everyone's phone</b><span>Each phone shows your own chain, plus whoever's guessing right now, live.</span></button>
+      <button class="mode ${c.on==='one'?'on':''}" data-a="xopt" data-v="on|one"><b>Pass one phone</b><span>One phone goes around the circle. No internet needed.</span></button></div>
+      ${c.on==='all'?`<p class="lab" style="margin-top:12px">Send the cards by</p>${xChips('send',[['text','Text'],['link','Share a link (AirDrop)']],c.send)}
+      ${c.send==='text'&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their link.</p>`:''}`:''}</div>`;
+    s+=`<div class="card bx-seatcard"><p class="lab">Seating order</p>${o.length?`<p class="bx-chain">${o.map((p,i)=>`<span>${i+1}. ${esc(p)}</span>`).join('<i>→</i>')}<i>↺</i></p>`:'<p class="note">Pick who\'s playing first.</p>'}
+      <button class="ghost small" data-a="clseat" ${o.length<2?'disabled':''}>Arrange the circle</button><p class="note">Turns go around the table in this order.</p></div>`;
+    s+=`<div class="card"><p class="lab">Chain length</p>${xChips('len',[['5','Quick · 5'],['6','Normal · 6'],['7','Long · 7']],String(c.len))}<p class="note">${c.len} words on each card. The top one is given, so you guess ${c.len-1}.</p>
+      <p class="lab">When you get one right</p>${xChips('keep',[['yes','Keep going'],['no','Next person\'s turn']],c.keep)}<p class="note">${c.keep==='yes'?'Right answers keep your turn alive, so a hot streak can win it.':'One guess per turn, right or wrong.'}</p></div>`;
+    const H=store.get('ptp.clh',null);
+    if(H&&H.key){const S=store.get(H.key,null);if(S&&S.ev){const st=clState(S);if(!st.end)s+=`<div class="card"><p><b>Game in progress</b><br><span class="note">${S.o.map(esc).join(', ')} · ${st.fin.length} of ${S.o.length} done</span></p><div class="row"><button data-a="clres">Resume</button><button class="ghost" data-a="cldrop">End it</button></div></div>`}}
+    return s;
+  },
+  acts:()=>({
+    clseat:()=>clSeatScreen(false),
+    clres:()=>{const H=store.get('ptp.clh',null),S=H&&store.get(H.key,null);if(!S)return gamePage('chain');clOpen(S)},
+    cldrop:()=>{try{localStorage.removeItem('ptp.clh')}catch(e){}gamePage('chain')}
+  }),
+  start:()=>clSeatScreen(true)
+};
+/* arrange the circle (same screen as Blank Out, own saved order) */
+function clSeatScreen(starting){
+  const o=clSeats();
+  const save=()=>{cfg.chain.order=o.slice();saveCfg()};
+  const paint=()=>{
+    $('#bxring').innerHTML=bxRing(o);
+    $('#bxlist').innerHTML=o.map((p,i)=>`<li data-n="${esc(p)}"><span class="bx-h" aria-hidden="true">⠿</span><b>${i+1}</b><span class="bx-nm">${esc(p)}${i===0?' <em>goes first</em>':''}</span>
+      <button class="ghost" data-a="up" data-v="${i}" ${i===0?'disabled':''} aria-label="Move ${esc(p)} up">↑</button><button class="ghost" data-a="dn" data-v="${i}" ${i===o.length-1?'disabled':''} aria-label="Move ${esc(p)} down">↓</button></li>`).join('');
+    bindDrag();
+  };
+  show(`<div class="top"><button class="back" data-a="back">‹ Settings</button></div><h2>Arrange the circle</h2>
+    <p class="mute">Put everyone in the order you're sitting. Turns go around the table this way, starting with number 1.</p>
+    <div id="bxring" class="bx-ringbox"></div><ol id="bxlist" class="bx-seats"></ol>
+    <div class="row"><button class="ghost small" data-a="mix">🔀 Shuffle</button><button class="ghost small" data-a="rot">Next person goes first</button></div>
+    <button data-a="ok" style="min-height:60px">${starting?(cfg.chain.on==='one'?'That\'s how we\'re sitting. Deal':cfg.chain.send==='text'?'That\'s how we\'re sitting. Text the cards':'That\'s how we\'re sitting. Make the link'):'Done'}</button>`,'chain');
+  paint();
+  acts={back:()=>{save();gamePage('chain')},
+    up:v=>{v=+v;[o[v-1],o[v]]=[o[v],o[v-1]];save();paint()},
+    dn:v=>{v=+v;[o[v+1],o[v]]=[o[v],o[v+1]];save();paint()},
+    mix:()=>{const m=shuffle(o);o.splice(0,o.length,...m);save();paint()},
+    rot:()=>{o.push(o.shift());save();paint()},
+    ok:()=>{save();starting?clStart(o):gamePage('chain')}};
+  function bindDrag(){
+    const list=$('#bxlist');
+    list.querySelectorAll('.bx-h').forEach(h=>h.addEventListener('pointerdown',ev=>{
+      const li=h.closest('li');ev.preventDefault();h.setPointerCapture(ev.pointerId);li.classList.add('drag');
+      const startY=ev.clientY;
+      const mv=e=>{li.style.transform=`translateY(${e.clientY-startY}px)`;
+        const items=[...list.children].filter(x=>x!==li),y=e.clientY;
+        let at=items.findIndex(x=>{const r=x.getBoundingClientRect();return y<r.top+r.height/2});if(at<0)at=items.length;li.dataset.at=at};
+      const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);
+        const from=o.indexOf(li.dataset.n),at=li.dataset.at;if(at!==undefined){const [p]=o.splice(from,1);o.splice(+at,0,p);save()}paint()};
+      h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)}));
+  }
+}
+function clStart(o){
+  const c=cfg.chain,multi=c.on==='all';
+  const t=multi?'ptp-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''):'';
+  const S={key:multi?'ptp.cl.'+t:'ptp.cl1',t,o:o.slice(),s:Math.floor(Math.random()*2e9),z:+c.len,k:c.keep==='yes'?1:0,f:CLCARDS.length,ev:[],seen:{},me:''};
+  store.set('ptp.clh',{key:S.key});store.set(S.key,S);
+  if(!multi)return clOpen(S);
+  clSendAll(S);
+}
+async function clSendAll(S){
+  const id='chain',b=clBase(S),after=()=>clWho(S);
+  if(!S.code){show(`<div class="full"><p class="k cl-k">Chain Letters</p><h2>Making your game code…</h2></div>`,id);
+    let r={ok:false};try{r=await GC.make('chain',b)}catch(e){}
+    if(r.ok){S.code=r.code;store.set(S.key,S)}}
+  const C=S.code;
+  if(cfg.chain.send==='text'){
+    const rows=S.o.map((p,i)=>({player:p,text:'',msg:C?`🔗 Chain Letters: join with code ${C}, or tap this to open your chain: ${GC.url(C,i)}`:`🔗 Chain Letters: tap to open your chain: ${clUrl({...b,me:p})}`}));
+    return sendRoles(rows,id,after);
+  }
+  const url=C?GC.url(C):clUrl(b);
+  show(`<p class="mute">Chain Letters · shared link</p><h1>One link for everyone</h1>${C?GC.badge(C):''}<p>${C?'Friends can type this code under Join with code on the home screen, or open the link. ':''}AirDrop it, text it or drop it in the group chat. Each person opens it and taps their name.</p>
+    <button data-a="share" style="min-height:60px;font-size:19px">${navigator.share?'Share the link (AirDrop, Messages…)':'Copy the link'}</button>${navigator.share?'<button class="ghost" data-a="copy">Copy the link</button>':''}<div id="lm"></div>
+    <button data-a="next" style="min-height:60px">Everyone has it. Open my chain</button>`,id,true);
+  const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`};
+  const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="card">✓ Link copied.</p>'},fb)}catch(e){fb()}};
+  acts={copy,next:after,share:()=>{if(navigator.share)navigator.share({title:'Chain Letters',text:C?`Chain Letters: join with code ${C}, or tap the link and pick your name.`:'Chain Letters: tap the link and pick your name.',url}).catch(()=>{});else copy()}};
+}
+function clWho(S,head){
+  const st=clState(S);
+  show(`<div class="full"><p class="k cl-k">Chain Letters</p><h2>${head||'Which one are you?'}</h2><p class="mute">This phone shows your chain.</p><div class="jnames">${S.o.map(p=>`<button class="ghost" data-a="me" data-v="${esc(p)}">${esc(p)}${st.joined.has(p)?' ✓':''}</button>`).join('')}</div></div>`,'chain');
+  acts={me:v=>{S.me=v;store.set(S.key,S);clOpen(S)}};
+}
+function openChain(){
+  const m=location.hash.match(/^#l-([0-9a-f]+)$/);if(!m)return false;
+  let J;try{J=JSON.parse(dec(m[1]))}catch(e){return false}
+  return openChainWith(J);
+}
+GC.register('chain',(J,x,code)=>{if(!openChainWith({...J,code},x))throw 0});
+function openChainWith(J,x){
+  if(!J||!Array.isArray(J.o)||!J.t)return false;
+  if(x!=null&&x!==''&&J.o[+x]!==undefined&&!J.me)J={...J,me:J.o[+x]};
+  const key='ptp.cl.'+J.t,old=store.get(key,null);
+  const S=old&&old.ev?old:{key,...clBase(J),ev:[],seen:{},me:''};
+  if(J.me&&!S.me)S.me=J.me;if(J.code)S.code=J.code;store.set(key,S);
+  if(J.f>CLCARDS.length){show(`<div class="full"><h2>Almost there</h2><p class="mute">This game was made with a newer version of Party Games. Refresh to update, then open the link again.</p><button data-a="r">Refresh</button></div>`,'chain');acts={r:()=>location.reload()};return true}
+  if(!S.me)clWho(S,'Tap your name');else clOpen(S);
+  return true;
+}
+
+/* ----- drawing a chain ----- */
+const clForm=P=>{const w=P.c[P.w];return `<form class="cl-form" id="clform" onsubmit="return false"><input id="clin" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="${w.length}" placeholder="${w.slice(0,P.h)+' _'.repeat(w.length-P.h)}" aria-label="Your guess, ${w.length} letters starting with ${w.slice(0,P.h)}"><div class="row"><button data-a="go" type="submit">Guess</button><button class="ghost" data-a="pass" type="button">Pass · get a letter</button></div></form>`};
+function clCard(P,form){
+  const n=Math.max(...P.c.map(w=>w.length));
+  return `<ol class="cl-card" style="--n:${n}">${P.c.map((w,i)=>{
+    const solved=i<P.w,cur=i===P.w&&!P.done,show=solved?w.length:cur?P.h:1;
+    const miss=P.log.filter(g=>g.w===i&&!g.ok);
+    const gave=solved&&i>0&&!P.log.some(g=>g.w===i&&g.ok);
+    return `<li class="${solved?(i?'ok':'top'):''} ${cur?'cur':''} ${gave?'gave':''}" aria-label="${solved?w:w.slice(0,show)+', '+w.length+' letters'}">
+      <span class="cl-tiles">${[...w].map((ch,j)=>`<i class="${j<show?'on':''}">${j<show?ch:''}</i>`).join('')}</span>
+      ${cur&&miss.length?`<span class="cl-miss">${miss.map(g=>`<s>${g.v?esc(g.v):'pass'}</s>`).join('')}</span>`:''}${cur&&form?form:''}</li>`}).join('')}</ol>`;
+}
+const clDots=P=>`<span class="cl-dots" aria-label="${P.w-1} of ${P.c.length-1}">${P.c.slice(1).map((_,i)=>`<i class="${i+1<P.w?'on':''}"></i>`).join('')}</span>`;
+function clFeed(st){
+  const l=st.last;if(!l)return '<span class="mute">First guess coming up…</span>';
+  const P=st.pl[l.p];
+  if(l.ok)return `<b>${esc(l.p)}</b> got <b class="cl-yes">${esc(l.v)}</b> ✓${P.done?` and finished their chain${P.done===1?' first! 🏆':'!'}`:''}`;
+  return `<b>${esc(l.p)}</b> ${l.pass?'passed':`guessed <b class="cl-no">${esc(l.v)}</b> ✗`}${l.gave?` · it was <b>${esc(l.gave)}</b>`:' · one more letter'}`;
+}
+function clBar(S,st){
+  return `<ul class="cl-who">${S.o.map(p=>{const P=st.pl[p];return `<li class="${st.who===p?'on':''} ${P.done?'done':''} ${p===S.me?'me':''}"><span>${P.done?['🥇','🥈','🥉'][P.done-1]||'✓':''} ${esc(p)}</span>${clDots(P)}</li>`}).join('')}</ul>`;
+}
+
+/* ----- everyone's phone ----- */
+function clOpen(S){
+  CL=S;
+  if(!S.t)return clOne(S);
+  if(!S.me||!S.o.includes(S.me))return clWho(S);
+  const st0=clState(S);if(!st0.joined.has(S.me)&&!S.jn){S.jn=1;bxEmit(S,{k:'j',p:S.me})}
+  if(st0.end)return clFinal(S);
+  show(`<div class="cl-stage"><div id="clbar"></div><p class="cl-feed" id="clfeed" aria-live="polite"></p>
+    <div class="cl-tabs" id="cltabs" role="tablist"></div><div id="clview"></div>
+    <p class="note bx-net" id="bxnet" hidden>Reconnecting… your guesses are saved and will catch up.</p>
+    <button class="ghost small cl-more" data-a="more">⋯ Code, rules, menu</button>
+    <div class="bx-sheet" id="bxsheet" hidden></div><div class="bx-toast" id="bxtoast" role="status"></div></div>`,'chain');
+  keepAwake();clOpen.view=null;clPaint(S,true);
+  acts={go:()=>clGuess(S,S.me),pass:()=>clPass(S,S.me),tab:v=>{clOpen.view=v;clOpen.pin=clState(S).n;clPaint(S)},
+    more:()=>clMore(S),sh:()=>{$('#bxsheet').hidden=true},forpass:v=>{$('#bxsheet').hidden=true;clPass(S,v,true)},
+    final:()=>{bxEmit(S,{k:'end'});clFinal(S)},rules:()=>clRules()};
+  bxSub(S,e=>{if(!$('.cl-stage'))return;const st=clState(S);if(st.end)return clFinal(S);clPaint(S)});
+  bxFlush(S);
+}
+function clPaint(S,first){
+  const st=clState(S),me=S.me,mine=st.who===me;
+  if(!$('#clbar'))return;
+  $('#clbar').innerHTML=clBar(S,st);
+  $('#clfeed').innerHTML=clFeed(st);
+  /* which card to show: yours on your turn; the guesser's otherwise, unless you tapped a tab this turn */
+  if(clOpen.pin!==st.n)clOpen.view=null;
+  const view=clOpen.view||(mine||st.pl[me].done&&!st.who?me:st.who||me);
+  $('#cltabs').innerHTML=st.who&&st.who!==me?`<button class="${view===me?'on':''}" data-a="tab" data-v="${esc(me)}" role="tab" aria-selected="${view===me}">My chain</button><button class="${view===st.who?'on':''}" data-a="tab" data-v="${esc(st.who)}" role="tab" aria-selected="${view===st.who}">${esc(st.who)}'s chain <em>● live</em></button>`
+    :mine?`<p class="cl-yt">Your turn${st.pl[me].log.length&&st.last&&st.last.p===me&&st.last.ok?'. Keep going!':''}</p>`:'';
+  const showForm=mine&&view===me,sig=st.n+'|'+view+'|'+showForm+'|'+st.pl[me].done,v=$('#clview');
+  if(v.dataset.sig!==sig){v.dataset.sig=sig;
+    v.innerHTML=clCard(st.pl[view],showForm?clForm(st.pl[me]):'')+(st.pl[me].done&&view===me?`<p class="note cl-fin">You finished ${['first','second','third'][st.pl[me].done-1]||'#'+st.pl[me].done}. Stick around and watch the rest.</p>`:'');
+    if(showForm){if(!first&&clPaint.was!==st.n){haptic(false);tone(880,.08,.12)}const i=$('#clin');try{i.focus({preventScroll:true})}catch(e){}i.closest('li').scrollIntoView({block:'center',behavior:first?'auto':'smooth'})}}
+  clPaint.was=st.n;
+}
+function clCheck(S,p,raw){
+  const st=clState(S);if(st.end||st.who!==p)return null;
+  const P=st.pl[p],w=P.c[P.w],pre=w.slice(0,P.h);let v=clNorm(raw);
+  if(v.length===w.length-P.h&&!v.startsWith(pre))v=pre+v;
+  if(v.length!==w.length||!v.startsWith(pre)){bxToast(`It's ${w.length} letters, starting with ${pre}.`);return false}
+  return {st,v};
+}
+function clGuess(S,p){
+  const i=$('#clin');if(!i)return;const r=clCheck(S,p,i.value);
+  if(r===null)return;if(r===false){i.focus();return}
+  if(Date.now()-(clGuess.t||0)<400)return;clGuess.t=Date.now();
+  bxEmit(S,{k:'g',p,n:r.st.n,v:r.v});
+  const st=clState(S),ok=st.last&&st.last.ok;
+  if(ok){ding();haptic(true)}else{tone(220,.18,.14,'triangle');haptic(false)}
+  if(st.end)return clFinal(S);
+  S.t?clPaint(S):clOne(S);
+  if(ok&&st.who===p&&S.t){const x=$('#clin');if(x)x.focus()}
+}
+function clPass(S,p,forThem){
+  const st=clState(S);if(st.end||st.who!==p)return;
+  bxEmit(S,{k:'x',p,n:st.n});tone(220,.18,.14,'triangle');
+  const s2=clState(S);if(s2.end)return clFinal(S);
+  S.t?clPaint(S):clOne(S);
+  if(forThem)bxToast(`Passed for ${esc(p)}.`);
+}
+function clMore(S){
+  const st=clState(S),sh=$('#bxsheet');
+  sh.innerHTML=`<div class="bx-sheetin"><h2>Menu</h2>${S.code?GC.badge(S.code):''}
+    ${st.who&&st.who!==S.me?`<button class="ghost" data-a="forpass" data-v="${esc(st.who)}">${esc(st.who)}'s phone died? Pass for them</button>`:''}
+    <button class="ghost" data-a="rules">How to play</button><button class="ghost small" data-a="final">End the game for everyone</button>
+    <button data-a="sh">Back to the game</button></div>`;
+  sh.hidden=false;
+}
+function clRules(){
+  const sh=$('#bxsheet');
+  sh.innerHTML=`<div class="bx-sheetin"><h2>How to play</h2><ol class="bx-rules">${G('chain').how.map(h=>`<li>${esc(h)}</li>`).join('')}<li>Type the whole word, or just the missing letters.</li></ol><button data-a="sh">Got it</button></div>`;
+  sh.hidden=false;
+}
+function clFinal(S){
+  const st=clState(S),rank=S.o.slice().sort((a,b)=>{const A=st.pl[a],B=st.pl[b];return (A.done||99)-(B.done||99)||(B.w-A.w)||(A.miss-B.miss)});
+  try{const H=store.get('ptp.clh',null);if(H&&H.key===S.key)localStorage.removeItem('ptp.clh')}catch(e){}
+  const win=st.fin[0]||rank[0];
+  show(`<div class="cl-end"><p class="k cl-k">Chain Letters</p><h1 class="cl-champ">${esc(win)}</h1><p class="mute">${st.fin.length?'finished first':'got the furthest'}</p>
+    ${rank.map((p,i)=>{const P=st.pl[p];return `<details class="card cl-res" ${p===S.me?'open':''}><summary><b>${i+1}. ${esc(p)}</b><span>${P.done?'done':`${P.w-1} of ${P.c.length-1}`} · ${P.miss} miss${P.miss===1?'':'es'}</span></summary>
+      <p class="cl-full">${P.c.map((w,j)=>`<span class="${j>=P.w?'un':''}">${w}</span>`).join('<i>·</i>')}</p>
+      <p class="note">${P.c.slice(0,-1).map((w,j)=>w+P.c[j+1]).map(x=>x.toLowerCase()).join(', ')}</p></details>`}).join('')}
+    <button data-a="again">Play again</button></div>`,'chain');
+  ding();acts={again:()=>{if(liveES){liveES.close();liveES=null}try{if(/^#[lc]-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}gamePage('chain')}};
+}
+
+/* ----- pass one phone: the guesser's chain, big, with everyone's progress up top ----- */
+function clOne(S){
+  CL=S;const st=clState(S);if(st.end)return clFinal(S);
+  const p=st.who,P=st.pl[p],changed=clOne.was!==p;clOne.was=p;
+  show(`<div class="cl-stage one">${clBar({...S,me:''},st)}<p class="cl-feed" aria-live="polite">${clFeed(st)}</p>
+    <h2 class="cl-turnname ${changed?'in':''}">${esc(p)}'s turn</h2>
+    ${clCard(P,clForm(P))}
+    <button class="ghost small cl-more" data-a="more">⋯ Rules, end game</button>
+    <div class="bx-sheet" id="bxsheet" hidden></div><div class="bx-toast" id="bxtoast" role="status"></div></div>`,'chain');
+  keepAwake();
+  acts={go:()=>clGuess(S,p),pass:()=>clPass(S,p),sh:()=>{$('#bxsheet').hidden=true},rules:()=>clRules(),
+    more:()=>{const sh=$('#bxsheet');sh.innerHTML=`<div class="bx-sheetin"><h2>Menu</h2><button class="ghost" data-a="rules">How to play</button><button class="ghost" data-a="final">End the game now</button><button data-a="sh">Back to the game</button></div>`;sh.hidden=false},
+    final:()=>{bxEmit(S,{k:'end'});clFinal(S)}};
+  if(!changed){const i=$('#clin');try{i.focus({preventScroll:true})}catch(e){}i.closest('li').scrollIntoView({block:'center'})}
+}
+
+/* ---------- Chain Letters: look and game entry ---------- */
+THEMES.chain={bg:'#0f1626',card:'#1a2438',ink:'#f5efe2',mute:'#9eabc2',acc:'#ff8a3d',on:'#0f1626',disp:'Alfa Slab One',
+  deco:'radial-gradient(70% 34% at 50% 0,rgba(255,138,61,.14),transparent 70%),radial-gradient(50% 30% at 0 100%,rgba(94,196,255,.10),transparent 70%),url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g fill='none' stroke='#f5efe2' stroke-width='4' opacity='.05'><rect x='14' y='18' width='38' height='22' rx='11'/><rect x='40' y='18' width='38' height='22' rx='11'/><rect x='92' y='104' width='38' height='22' rx='11' transform='rotate(-30 111 115)'/></g></svg>`)+'")'};
+ART.chain=`<svg viewBox="0 0 200 130" role="img" aria-label="A ladder of letter tiles: SNOW spelled out, then B, R and S with blank tiles after them, joined by chain links"><rect width="200" height="130" fill="#0f1626"/><circle cx="100" cy="62" r="62" fill="#ff8a3d" opacity=".08"/>
+<g font-family="Alfa Slab One,Georgia,serif" font-size="10" text-anchor="middle">
+${[['SNOW',4,1],['B',4,0],['R',4,0],['S',7,0]].map(([w,n,full],r)=>{let s='';const x0=100-n*14/2;for(let j=0;j<n;j++){const on=full||j<w.length;s+=`<rect x="${x0+j*14}" y="${8+r*17}" width="12" height="14" rx="3" fill="${on?'#f5efe2':'none'}" stroke="${on?'none':'#f5efe2'}" stroke-opacity=".35" stroke-dasharray="${on?'':'3 2.5'}"/>${on?`<text x="${x0+j*14+6}" y="${8+r*17+11}" fill="#0f1626">${w[j]}</text>`:''}`}return s}).join('')}</g>
+<g fill="none" stroke="#ff8a3d" stroke-width="2.5"><rect x="151" y="30" width="9" height="15" rx="4.5"/><rect x="151" y="42" width="9" height="15" rx="4.5" transform="rotate(-12 155 49)"/></g></svg>`;
+GAMES.push({id:'chain',name:'Chain Letters',min:2,max:10,tag:'Every word unlocks the next. One letter at a time.',
+ how:['Everyone gets their own chain of words. You see the top word. Every word below shows only its first letter and how long it is.','Each word plus the one under it makes a compound word or phrase. SNOW then B _ _ _ is SNOWBALL, then BALL and R _ _ _ is BALLROOM, and so on down the chain.','Go around the circle. On your turn, type your guess for your next word. Right? It fills in and you keep going (you can switch that off in settings). Wrong (or pass)? You get one more letter and the turn moves on.','Everyone can watch whoever is guessing, wrong answers included. First to finish their chain wins, but keep playing until everyone is done.']});
+
 /* ---------- Imposter ---------- */
 function impPlay(){
   const id='imposter',c=cfg.imposter,ps=playing().map(p=>p.name),d=dealX(id,ps,c),imps=d.filter(x=>x.role==='imposter').map(x=>x.player);
@@ -3461,10 +4083,10 @@ $('#exit').addEventListener('click',()=>{const ex=$('#exit');
   if(!ex.classList.contains('sure')){ex.classList.add('sure');ex.textContent='Tap again to exit';clearTimeout(exitT);exitT=setTimeout(()=>{ex.classList.remove('sure');ex.textContent='✕ Exit'},3000);return}
   clearTimeout(exitT);const g=document.documentElement.dataset.g;
   if(liveES){liveES.close();liveES=null}
-  if(/^#[rjmkdsgcb]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(/^#[rjmkdsgcbl]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   G(g)?gamePage(g):home()});
 window.PTP={DATA,deal};
-window.addEventListener('hashchange',()=>{openCode()||openLink()||openJoin()||openMystery()||openGhost()||openBlank()||openKey()||openDraw()||openSignup()});
+window.addEventListener('hashchange',()=>{openCode()||openLink()||openJoin()||openMystery()||openGhost()||openBlank()||openChain()||openKey()||openDraw()||openSignup()});
 /* themed background patterns */
 (()=>{const P=(w,h,b)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'>${b}</svg>`)}")`;
 const D={
@@ -3489,8 +4111,9 @@ mystery:'radial-gradient(70% 40% at 50% 0,#f1e5c9,transparent 70%),'+P(36,36,"<p
 D.home='radial-gradient(90% 50% at 80% -10%,rgba(159,199,184,.18) 0,transparent 60%),radial-gradient(70% 40% at 0% 30%,rgba(255,210,63,.07) 0,transparent 70%),'+P(200,200,"<g fill='none' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><g stroke='rgba(159,199,184,.16)' transform='rotate(-14 40 40)'><rect x='24' y='24' width='32' height='32' rx='7'/></g><g fill='rgba(159,199,184,.16)' stroke='none' transform='rotate(-14 40 40)'><circle cx='33' cy='33' r='2.6'/><circle cx='40' cy='40' r='2.6'/><circle cx='47' cy='47' r='2.6'/></g><g stroke='rgba(255,210,63,.15)' transform='rotate(12 145 120)'><rect x='130' y='98' width='30' height='42' rx='5'/><path d='M145 112l5 7-5 7-5-7z'/></g><path d='M120 34q8-10 16 0t16 0' stroke='rgba(255,126,150,.16)'/><path d='M40 150q8-10 16 0t16 0' stroke='rgba(110,180,255,.15)'/><path d='M160 172l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' stroke='rgba(255,210,63,.15)'/><path d='M96 100l3 3m0-3l-3 3' stroke='rgba(227,226,218,.14)'/></g><g stroke='none'><rect x='84' y='160' width='7' height='7' rx='1.5' fill='rgba(255,126,150,.16)' transform='rotate(25 87 163)'/><rect x='178' y='60' width='7' height='7' rx='1.5' fill='rgba(110,180,255,.15)' transform='rotate(-20 181 63)'/><circle cx='12' cy='110' r='3.5' fill='rgba(255,210,63,.14)'/><circle cx='100' cy='70' r='2.5' fill='rgba(159,199,184,.18)'/></g>");
 D.ghost='radial-gradient(80% 40% at 50% 0,rgba(125,255,196,.12),transparent 70%),radial-gradient(60% 30% at 0 100%,rgba(160,120,255,.12),transparent 70%),'+P(170,170,"<g fill='rgba(238,233,255,.06)'><path d='M30 70V44a16 16 0 0 1 32 0v26l-5-5-5 5-6-5-5 5-6-5z'/><path d='M118 150v-18a11 11 0 0 1 22 0v18l-4-4-3 4-4-4-4 4-4-4z'/></g><g fill='rgba(125,255,196,.14)'><circle cx='40' cy='46' r='2.2'/><circle cx='52' cy='46' r='2.2'/><circle cx='125' cy='134' r='1.6'/><circle cx='133' cy='134' r='1.6'/><circle cx='130' cy='30' r='1.5'/><circle cx='20' cy='130' r='1.2'/><circle cx='90' cy='95' r='1'/></g>");
 D.blank='radial-gradient(70% 35% at 50% 0,rgba(255,210,63,.13),transparent 70%),'+P(120,120,"<g fill='none' stroke-width='2' stroke-linejoin='round'><rect x='14' y='12' width='30' height='40' rx='5' stroke='rgba(247,242,232,.07)' transform='rotate(-10 29 32)'/><rect x='76' y='66' width='30' height='40' rx='5' stroke='rgba(255,210,63,.10)' transform='rotate(12 91 86)'/></g><g fill='rgba(247,242,232,.08)' font-family='Arial Black,Arial' font-weight='900' font-size='18'><text x='82' y='36'>!</text><text x='18' y='100'>?</text></g>");
+D.chain=(THEMES.chain&&THEMES.chain.deco?THEMES.chain.deco+',':'')+P(96,48,"<g fill='none' stroke='rgba(255,255,255,.07)' stroke-width='3'><rect x='6' y='14' width='36' height='20' rx='10'/><rect x='54' y='14' width='36' height='20' rx='10'/><path d='M34 24h28'/></g>");
 for(const k in D)if(THEMES[k])THEMES[k].deco=D[k];})();
-if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openKey()&&!openDraw()&&!openSignup())home();
+if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openChain()&&!openKey()&&!openDraw()&&!openSignup())home();
 setTimeout(()=>{if(ONSITE&&store.get('ptp.signup',null))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
 if(ONSITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 /* Home Screen app: check for a newer version on open and whenever it comes back to the front */
