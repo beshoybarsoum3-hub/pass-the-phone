@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797312586">
+<meta name="ptp-version" content="1797312653">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -1118,7 +1118,7 @@ function home(){
   <div class="sech"><h2>All games</h2><span>${list.length} ${homeFil==='all'?'games':GFIL[homeFil].toLowerCase()}</span></div>
   <div class="gfil" role="tablist">${Object.keys(GFIL).map(k=>`<button class="chip ${homeFil===k?'on':''}" role="tab" aria-selected="${homeFil===k}" data-a="fil" data-v="${k}">${GFIL[k]}</button>`).join('')}</div>
   <div class="tiles">${list.map((g,i)=>{const t=THEMES[g.id];return `<button class="tile ${g.id==='mafia'?'maf':g.id==='mystery'?'mys':''} ${list.length%2&&i===list.length-1?'wide':''}" style="--tb:${t.bg};--ti:${t.ink};--tf:'${t.disp}'" data-a="nav" data-v="${g.id}"><svg viewBox="0 0 200 130" aria-hidden="true">${svg(g.id)}</svg>${g.secret?'<span class="sec">Secret roles</span>':''}<div><b>${g.name}</b><span>${esc(g.tag)}</span></div></button>`}).join('')}</div>
-  <p class="foot">Tip: on iPhone, tap Share, then Add to Home Screen. To move players between copies, use Back up on the Players page.</p>`,'home');
+  `,'home');
   if(homeFirst){homeFirst=false;app.classList.add('entering');setTimeout(()=>app.classList.remove('entering'),1500)}
   acts={...navActs,fil:v=>{homeFil=v;home()},dice:()=>{let n;do{n=rnd(GAMES).id}while(n===home.pick&&GAMES.length>1);home.pick=n;home();const e=$('.pick');if(e){e.style.animation='enter .5s cubic-bezier(.22,1,.36,1) both'}}};
 }
