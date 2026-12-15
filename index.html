@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797304818">
+<meta name="ptp-version" content="1797305178">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -160,17 +160,17 @@ body.ingame #app{padding-top:calc(env(safe-area-inset-top) + 62px)}
 .wyr .sa{background:#ff5d8f;color:#2b0016}.wyr .sb{background:#3dd6d0;color:#002b2a}
 .wyr .or{font-family:var(--disp),Impact,sans-serif;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 16px;margin:-12px 0;z-index:1;font-size:18px}
 /* Spy Grid */
-.t0{color:#ff7a6b}.t1{color:#37d3c3}
-.score .t0 b{color:#ff7a6b}.score .t1 b{color:#37d3c3}
+.t0{color:#ff5a5f}.t1{color:#4d8dff}
+.score .t0 b{color:#ff5a5f}.score .t1 b{color:#4d8dff}
 .sghead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--disp),serif}
 .sghead b{font-size:clamp(18px,5vw,24px);font-weight:400}
 .pill{border-radius:99px;padding:4px 10px;font-size:14px;background:var(--card)}
 .sgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%}
-.sc{all:unset;cursor:pointer;aspect-ratio:1/.78;border-radius:10px;background:#f3ead2;color:#1c2733;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-weight:700;font-size:clamp(10px,3vw,15px);line-height:1.1;text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .1s}
+.sc{all:unset;cursor:pointer;aspect-ratio:1/.78;border-radius:10px;background:#f3ead2;color:#1c2733;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px;font-weight:700;font-size:clamp(10px,3vw,15px);line-height:1.1;text-transform:uppercase;overflow-wrap:normal;word-break:normal;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .1s}.sc.l1{font-size:clamp(9px,2.5vw,13px)}.sc.l2{font-size:clamp(8px,2.1vw,11px);letter-spacing:-.02em}
 .sc:focus-visible{outline:3px solid #fff}
 .sc.sel{outline:4px solid var(--acc);transform:translateY(-2px)}
-.sc.up.k0,.sgrid.key .sc.k0{background:#ff6b5b;color:#2a0500}
-.sc.up.k1,.sgrid.key .sc.k1{background:#2ec4b6;color:#012b27}
+.sc.up.k0,.sgrid.key .sc.k0{background:#ef3e4a;color:#fff}
+.sc.up.k1,.sgrid.key .sc.k1{background:#2f6df6;color:#fff}
 .sc.up.kn,.sgrid.key .sc.kn{background:#c9b48a;color:#3b2f17}
 .sc.up.kx,.sgrid.key .sc.kx{background:#0b0b0b;color:#fff}
 .sgrid.key .sc.kx span::before{content:"✷ "}
@@ -385,6 +385,7 @@ const LIKELY={
 const LIKELYCATS=Object.keys(LIKELY);
 
 const SPYWORDS={
+"Fun":L("mermaid,karaoke,dinosaur,ninja,glitter,cactus,vampire,pickle,tornado,unicorn,disco,jelly,rocket,burrito,ghost,pirate,robot,wizard,dragon,zombie,penguin,llama,sloth,octopus,flamingo,parrot,monkey,giraffe,kangaroo,hedgehog,squirrel,raccoon,otter,shark,dolphin,whale,crab,lobster,jellyfish,snail,spider,bee,butterfly,firefly,owl,eagle,duck,chicken,turkey,pig,cow,sheep,goat,horse,donkey,camel,bear,wolf,fox,rabbit,mouse,rat,bat,lion,tiger,panda,koala,moose,beaver,skunk,seal,walrus,toad,frog,turtle,snake,lizard,crocodile,pancake,waffle,donut,cupcake,cookie,pretzel,popcorn,pizza,taco,nacho,sushi,noodle,meatball,sandwich,bacon,cheese,butter,toast,bagel,muffin,brownie,candy,lollipop,marshmallow,sprinkles,cherry,banana,coconut,pineapple,lemon,lime,peach,mango,avocado,pumpkin,potato,carrot,corn,onion,garlic,pepper,mustard,ketchup,syrup,honey,cocoa,coffee,tea,soda,smoothie,milkshake,popsicle,sundae,toaster,blender,microwave,kettle,spatula,whisk,fork,spoon,knife,plate,bowl,mug,teapot,umbrella,backpack,suitcase,wallet,glasses,sunglasses,helmet,crown,cape,mask,boot,sandal,sock,scarf,pajamas,bathrobe,pillow,blanket,mattress,hammock,couch,ladder,window,mirror,clock,lamp,candle,lantern,flashlight,battery,magnet,compass,telescope,microscope,binoculars,camera,guitar,piano,trumpet,drum,banjo,ukulele,harp,violin,whistle,bell,microphone,speaker,headphones,radio,television,remote,controller,arcade,puzzle,domino,checkers,chess,dice,cards,jackpot,lottery,trophy,medal,ribbon,balloon,confetti,fireworks,sparkler,bonfire,campfire,tent,canoe,kayak,sailboat,submarine,helicopter,airplane,skateboard,scooter,bulldozer,tractor,tank,ambulance,firetruck,taxi,subway,treehouse,castle,lighthouse,igloo,pyramid,skyscraper,bridge,tunnel,fountain,statue,museum,circus,carnival,rollercoaster,carousel,maze,volcano,canyon,glacier,iceberg,island,desert,jungle,swamp,meadow,waterfall,rainbow,thunder,lightning,blizzard,hurricane,avalanche,earthquake,comet,meteor,asteroid,galaxy,planet,eclipse,astronaut,alien,satellite,spaceship,cowboy,sheriff,knight,viking,samurai,gladiator,mummy,werewolf,skeleton,scarecrow,snowman,gingerbread,elf,fairy,genie,troll,giant,clown,magician,detective,spy,bandit,hero,villain,superhero,captain"),
 "Classic":L("apple,bank,bark,bat,bear,bed,bell,belt,board,bolt,bottle,bow,box,bridge,brush,bug,button,cap,card,cast,cell,chain,change,check,chest,circle,club,coach,code,cold,cook,court,crane,crash,crown,cycle,date,deck,diamond,dice,draft,dragon,dress,drill,drop,duck,engine,eye,fair,fall,fan,field,file,fire,fish,flag,flute,fly,foot,fork,game,ghost,giant,glass,glove,gold,grass,ground,hand,head,heart,hole,hook,horn,horse,ice,iron,jack,jam,jet,key,kid,king,kiwi,knife,knight,lab,lap,laser,lead,light,line,lion,lock,log,mail,march,mark,mass,match,mint,model,mole,moon,mouse,mug,nail,net,night,note,nut,oil,orange,organ,palm,pan,paper,park,party,pass,pen,piano,pie,pilot,pin,pipe,pit,pitch,plane,plate,play,point,pole,pool,port,press,ring,rock,root,rose,round,ruler,saw,scale,school,screen,seal,server,shadow,shark,shell,ship,shoe,shot,sink,skate,slip,snow,soul,space,spell,spider,spike,spot,spring,square,stamp,star,stick,storm,straw,strike,string,suit,swing,table,tag,tail,tank,tap,tie,time,tip,tooth,tower,track,train,trip,trunk,tube,watch,water,wave,web,well,whale,wheel,whip,wind,wing,yard"),
 "Pop Culture":L("Netflix,TikTok,Barbie,Marvel,Pokémon,Minecraft,Mario,Batman,Shrek,Frozen,Starbucks,Target,Costco,iPhone,Taylor,Oscar,Grammy,Super Bowl,emoji,meme,selfie,podcast,playlist,stan,influencer,Uber,Venmo,Wi-Fi,hashtag,filter,Zoom,FaceTime,crypto,vlog,gamer,Fortnite,Disney,Hogwarts,Jedi,zombie,vampire,unicorn,robot,alien,ninja,pirate,cowboy,DJ,karaoke,brunch,boba,taco,sushi,ramen,pizza,burger,latte,Crocs,AirPods"),
 "Bible & Faith":L("ark,flood,rainbow,dove,serpent,garden,apple,tower,manna,desert,cross,crown,lamb,shepherd,staff,stone,sling,giant,lion,whale,fish,bread,wine,water,well,sea,mountain,angel,star,manger,gold,temple,tablet,scroll,altar,trumpet,harp,psalm,prophet,king,queen,coat,ladder,dream,famine,plague,locust,river,boat,net,storm,tomb,light,salt,seed,vine,fig,olive,palm,rooster,donkey,camel,lamp,oil,coin,choir,pew,church")
@@ -461,6 +462,7 @@ const TRIVIA={
 const TRIVCATS=Object.keys(TRIVIA);
 
 const SAID={
+"Fun & Weird":L("The most dramatic thing you've ever done over a minor inconvenience,Your go-to excuse for leaving a party early,The most useless superpower you would secretly love to have,What your autobiography would be titled,The weirdest thing you've ever Googled at 2am,A rule you would add to the Olympics,The worst possible name for a pet goldfish,Your most irrational fear,What your last text message to the group chat would say,The pettiest thing you've ever done to win an argument,A food combination that you defend and others find disgusting,The worst gift you could give at a wedding,Your signature dance move described in detail,What you would do if you were invisible for one day,The most embarrassing thing in your camera roll right now,A conspiracy theory you secretly kind of believe,The worst advice you've ever followed,What your pet would say about you if it could talk,Your most unhinged grocery store behavior,The title of your imaginary rock band's first album,The worst thing to yell in a quiet library,Something you pretend to understand but absolutely don't,What you would name your own theme park ride,The most chaotic thing you'd do as a mayor for one day,Your mortal enemy in the kitchen,A weird talent you have that nobody asked for,The worst thing to hear from your pilot mid-flight,What a nature documentary would say about you at a buffet,The most overdramatic way you've ever reacted to bad Wi-Fi,Your personal slogan on a gas station t-shirt,The worst possible thing to name your boat,A trend you refuse to participate in,The most suspicious thing in your browser bookmarks,What you would do with a time machine and exactly ten minutes,The worst job for you and why,Your most dramatic exit from a conversation,A hill you would die on about breakfast food,The worst thing to say on a first date,A weird thing you do when you think no one is watching,What your superhero name would be and your weakness,The most petty reason you've ever left a review,A lie you told as a kid that you still stand by,The strangest thing you've ever won,Your emergency plan for a zombie apocalypse in one sentence,What you would put on a billboard if you had unlimited money,The worst thing to find in your sandwich,Your most embarrassing autocorrect moment,A movie you would remake with a terrible twist,The most ridiculous thing you've cried about,What your villain monologue would start with,The worst possible theme for a birthday party,How you would survive on a deserted island for exactly one day,Your most useless life hack,The weirdest thing you've ever said in your sleep,A holiday you would invent and how it works,The worst thing to bring to a potluck,What you would say if you won an award for doing nothing,Your most irrational grudge,The dumbest way you've ever hurt yourself,What your ringtone says about your soul,The worst possible fortune cookie message,A skill you are convinced you would be great at without ever trying,The most dramatic weather prediction you'd make about your own mood,What a stranger would assume about you from your shoes,The strangest compliment you have ever received,Your worst habit at the grocery self-checkout,What the inside of your fridge says about your life choices,The worst thing to whisper during a prayer,A cartoon character you are secretly just like,The most ridiculous argument you've had with a sibling,What you would do if you woke up as your pet for a day,A rule your family had that made no sense,The best fake name to give a coffee shop barista,How you would sabotage a surprise party,The funniest thing you've said by accident in front of your whole church group,Your most embarrassing moment on a group video call,Your criteria for the perfect road trip snack,The weirdest thing you've ever collected,What you would sell at a very strange yard sale,The worst thing to say right before a group photo,Your cooking disaster origin story,The most ridiculous thing you've bought at 3am,What your GPS would say if it judged you,The worst possible lyric to get stuck in your head,A thing everyone loves that you find overrated,Your worst acting moment,The most absurd rule you would make for your own house,What you would do with an entire day and a free pass to break one law of physics,A weird smell you secretly enjoy,Your personal tragedy in one tweet,The worst thing to hear from a tour guide,What you would do if you were stuck in an elevator with your biggest fear,Your unhinged opinion about how to load a dishwasher,The most chaotic energy you've ever brought to a board game,What the group chat would be named if it were honest,How you would escape a very awkward conversation using only a snack,The worst possible name for a church softball team,The strangest thing you've ever said to a customer service person,A phrase you overuse and cannot stop,What you would write on a sign at a protest about something tiny,The most ridiculous reason you were late recently,A very specific thing that makes you irrationally happy,The worst advice you would give a new college freshman,What your cat or dog thinks your job is,The best way to ruin a family photo,Your wildest unpopular opinion about pizza,How you would react if a bear walked into this room,The weirdest dream you can remember,Your top three things that you would save in a house fire besides people,What your spirit animal does on weekends,A bad idea that sounded great at the time,The silliest thing you've been scared of as a kid,Your best excuse for not replying to a text for three days,The worst possible thing to put on a birthday cake,What a very honest tour of your car would include,The most dramatic thing you've said about a sandwich,Your secret talent that would shock this group,The worst thing to hear your neighbor say through the wall,A product you would invent that nobody needs,The dumbest thing you've ever argued about on the internet,What you would say in your Oscar speech for Best Napper,The weirdest compliment you would love to receive,Your personal motto if you were honest,What you would be famous for in a tiny town,The worst word to mispronounce in public,A song that makes you feel like the main character,The most relatable kind of chaos in your daily routine,What you would do with a million rubber ducks,The best thing to shout when you sneeze in a quiet room,What your face does when you hear terrible news about a fictional character,The most suspicious thing you've done in a store,Your worst chore and the lengths you go to avoid it,A reality show you would be shockingly good at,Your most cursed outfit ever,The weirdest thing you've ever said to a dentist,How you'd rename Monday,The worst place to take a nap,What the title of your life's sitcom episode this week would be,The most irrationally competitive you've been about something small,What you would do if your phone suddenly started talking back,The best way to get out of doing dishes,A made-up law you wish existed,The first thing you would do as ruler of a tiny island,What would be on your very strange bucket list,The worst thing to put in a time capsule,How you would describe the color blue to an alien,The most dramatic thing you've done to avoid awkward small talk,A secret rule you follow at the movie theater,What you would pack for a trip to the moon that nobody else would,The wildest excuse you've heard that you secretly respect,What your very first act would be if you became a wizard,The strangest piece of trivia living in your head,The worst possible thing to say to a magician,Your most chaotic group project energy,The most absurd thing you would do for a free sandwich,What your neighbors probably think about you,The worst thing you could name a bakery,A tiny inconvenience that ruins your whole day,What you would say to your younger self in exactly five words,Your embarrassing childhood nickname and how you earned it"),
 "Classic":L("Your most irrational fear,The worst gift you've ever gotten,A song you secretly love,Your go-to karaoke song,The weirdest food combo you enjoy,Your most useless talent,The first thing you'd buy with a million dollars,A celebrity you'd want as a best friend,Your worst haircut ever,The most embarrassing thing in your search history (keep it PG),Your dream job as a kid,A movie that made you cry,Your toxic trait,The best advice you've ever gotten,Your comfort show,The pettiest thing you've ever done,Your hottest food take,A word you always misspell,The strangest dream you remember,What you'd name a pet goldfish,Your biggest pet peeve,The most random thing in your bag right now,Your signature dance move,A smell you love that others think is weird,The worst date you've been on (in five words),Your guilty pleasure snack,What you'd be famous for,The last thing that made you laugh out loud,A rule you'd make if you ran the world,Your most used emoji,The app you'd delete last,A fictional character you relate to way too much,Your most controversial opinion about pizza,The best compliment you've ever gotten,How you'd survive a zombie apocalypse"),
 "Deep":L("Something you're proud of that nobody knows,A moment that changed you,What you'd tell your 15-year-old self,A fear you've overcome,The best day of your life so far,Something on your bucket list,A person who shaped who you are,What makes you feel most at home,A habit you're trying to build,What you'd do if you knew you couldn't fail"),
 "Bible & Faith":L("Your favorite Bible story,A verse that means a lot to you,The Bible character you're most like,A worship song you could listen to on repeat,A question you'd ask God,The funniest thing that happened at church,Your favorite church potluck dish,A prayer that got answered,What you'd ask Jesus over dinner,The Bible character you'd want as a roommate")
@@ -471,7 +473,7 @@ Object.assign(ART,{
 dial:`<svg viewBox="0 0 200 130" role="img" aria-label="A glowing half-circle dial with a needle between two opposites"><rect width="200" height="130" fill="#1b1036"/><circle cx="100" cy="118" r="98" fill="#2a1d55" opacity=".5"/><defs><linearGradient id="dlg" x1="0" x2="1"><stop offset="0" stop-color="#2fd4c4"/><stop offset=".5" stop-color="#7b5cff"/><stop offset="1" stop-color="#ff5e8a"/></linearGradient></defs><path d="M22 112 A78 78 0 0 1 178 112Z" fill="url(#dlg)"/><path d="M30 112 A70 70 0 0 1 170 112Z" fill="#241848"/><path d="M100 112 L128.6 48.1 A70 70 0 0 1 145 58.4Z" fill="#ffd166"/><path d="M100 112 L134 51 A70 70 0 0 1 140.6 55Z" fill="#ff3d7f"/><line x1="100" y1="112" x2="62" y2="56" stroke="#fff7e8" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="112" r="8" fill="#fff7e8"/><text x="14" y="26" font-family="Righteous,Impact" font-size="15" fill="#2fd4c4">COLD</text><text x="186" y="26" text-anchor="end" font-family="Righteous,Impact" font-size="15" fill="#ff5e8a">HOT</text></svg>`,
 likely:`<svg viewBox="0 0 200 130" role="img" aria-label="A yearbook page with a gold superlative ribbon"><rect width="200" height="130" fill="#13294b"/>${[[18,18],[182,22],[160,110],[30,100],[150,40]].map(([x,y])=>`<path d="M${x} ${y-5}l1.5 3.5 3.8.4-2.9 2.5.9 3.7-3.3-2-3.3 2 .9-3.7-2.9-2.5 3.8-.4z" fill="#f2c14e"/>`).join('')}<rect x="52" y="14" width="96" height="104" rx="6" fill="#fdf6e3" transform="rotate(-4 100 66)"/><g transform="rotate(-4 100 66)"><rect x="70" y="26" width="60" height="50" rx="4" fill="#1e3a66"/><circle cx="100" cy="44" r="10" fill="#f2c14e"/><path d="M80 76 c4-16 36-16 40 0z" fill="#f2c14e"/><rect x="66" y="84" width="68" height="5" rx="2" fill="#13294b" opacity=".7"/><rect x="74" y="94" width="52" height="4" rx="2" fill="#13294b" opacity=".35"/></g><path d="M34 70 h132 l-10 12 10 12 h-132 l10 -12z" fill="#e94f37"/><text x="100" y="87" text-anchor="middle" font-family="DM Serif Display,Georgia" font-size="13" fill="#fdf6e3">MOST LIKELY TO…</text></svg>`,
 rather:`<svg viewBox="0 0 200 130" role="img" aria-label="Two choices split down the middle with OR between them"><rect width="200" height="130" fill="#6c4cf5"/><path d="M0 0h112L88 130H0z" fill="#ff5d8f"/><path d="M112 0h88v130H88z" fill="#3dd6d0"/><text x="46" y="74" text-anchor="middle" font-family="Bowlby One,Impact" font-size="34" fill="#2b0016">A</text><text x="156" y="74" text-anchor="middle" font-family="Bowlby One,Impact" font-size="34" fill="#002b2a">B</text><circle cx="100" cy="65" r="22" fill="#2a1470"/><text x="100" y="72" text-anchor="middle" font-family="Bowlby One,Impact" font-size="18" fill="#ffe66d">OR</text></svg>`,
-spygrid:`<svg viewBox="0 0 200 130" role="img" aria-label="A grid of word cards in coral, teal and one black trap card on a blueprint"><rect width="200" height="130" fill="#0f2a3d"/><g stroke="#1b4460" stroke-width=".8">${[10,20,30,40,50,60,70,80,90,100,110,120].map(y=>`<line x1="0" y1="${y}" x2="200" y2="${y}"/>`).join('')}${[10,30,50,70,90,110,130,150,170,190].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="130"/>`).join('')}</g>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>{const k='0n1n0 1x0n1 n01n0 1n0n1'.replace(/ /g,'')[r*5+c];const f={0:'#ff6b5b',1:'#2ec4b6',n:'#f3ead2',x:'#0b0b0b'}[k];return `<rect x="${22+c*32}" y="${14+r*26}" width="28" height="21" rx="4" fill="${f}" ${k==='x'?'stroke="#ffc857" stroke-width="1.5"':''}/>`}).join('')).join('')}<text x="${22+2*32+14}" y="${14+26+15}" text-anchor="middle" font-size="12" fill="#ffc857">✷</text></svg>`,
+spygrid:`<svg viewBox="0 0 200 130" role="img" aria-label="A grid of word cards in red, blue and one black trap card on a blueprint"><rect width="200" height="130" fill="#0f2a3d"/><g stroke="#1b4460" stroke-width=".8">${[10,20,30,40,50,60,70,80,90,100,110,120].map(y=>`<line x1="0" y1="${y}" x2="200" y2="${y}"/>`).join('')}${[10,30,50,70,90,110,130,150,170,190].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="130"/>`).join('')}</g>${[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>{const k='0n1n0 1x0n1 n01n0 1n0n1'.replace(/ /g,'')[r*5+c];const f={0:'#ef3e4a',1:'#2f6df6',n:'#f3ead2',x:'#0b0b0b'}[k];return `<rect x="${22+c*32}" y="${14+r*26}" width="28" height="21" rx="4" fill="${f}" ${k==='x'?'stroke="#ffc857" stroke-width="1.5"':''}/>`}).join('')).join('')}<text x="${22+2*32+14}" y="${14+26+15}" text-anchor="middle" font-size="12" fill="#ffc857">✷</text></svg>`,
 telephone:`<svg viewBox="0 0 200 130" role="img" aria-label="A sketchbook page with a wobbly drawn cat and an arrow to a question mark"><rect width="200" height="130" fill="#fbf8f1"/>${[22,38,54,70,86,102,118].map(y=>`<line x1="0" y1="${y}" x2="200" y2="${y}" stroke="#d6e2f5" stroke-width="1"/>`).join('')}<line x1="22" y1="0" x2="22" y2="130" stroke="#f2a4a4" stroke-width="1.2"/><g fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M48 98 c-8-26 10-44 30-40 c18 4 24 24 16 40z"/><path d="M58 60 l-4-14 12 8 M84 58 l8-12 2 14"/><circle cx="66" cy="72" r="1.5" fill="#1b1b1b"/><circle cx="82" cy="72" r="1.5" fill="#1b1b1b"/><path d="M70 80 q4 4 8 0"/><path d="M96 92 c12 2 14 -10 8 -14"/></g><path d="M112 70 h30 m-8 -7 l8 7 -8 7" fill="none" stroke="#3a6ff7" stroke-width="3" stroke-linecap="round"/><text x="168" y="86" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="40" fill="#e63946">?</text><text x="30" y="34" font-family="Permanent Marker,cursive" font-size="12" fill="#3a6ff7">a cat doing yoga</text></svg>`,
 offlimits:`<svg viewBox="0 0 200 130" role="img" aria-label="A word card with four banned words crossed out in red"><rect width="200" height="130" fill="#f2f0e6"/><rect x="48" y="10" width="104" height="112" rx="10" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="100" y="38" text-anchor="middle" font-family="Anton,Impact" font-size="20" fill="#1a1a1a">PIZZA</text><rect x="48" y="50" width="104" height="72" fill="#e10600"/><rect x="48" y="112" width="104" height="10" rx="0" fill="#e10600"/>${['CHEESE','SLICE','ITALIAN','DELIVERY'].map((w,i)=>`<text x="100" y="${66+i*15}" text-anchor="middle" font-family="Anton,Impact" font-size="11" fill="#fff">${w}</text><line x1="${100-w.length*3.4}" y1="${62+i*15}" x2="${100+w.length*3.4}" y2="${62+i*15}" stroke="#fff" stroke-width="1.6"/>`).join('')}<circle cx="164" cy="28" r="20" fill="#1a1a1a"/><path d="M152 28 h24" stroke="#e10600" stroke-width="6" stroke-linecap="round"/></svg>`,
 agenda:`<svg viewBox="0 0 200 130" role="img" aria-label="A game show stage with four answer buttons and one sneaky figure"><rect width="200" height="130" fill="#102a72"/><path d="M100 0 L40 130 H160Z" fill="#ffcf3f" opacity=".08"/>${[[24,'A'],[64,'B'],[104,'C'],[144,'D']].map(([x,l],i)=>`<rect x="${x}" y="24" width="32" height="26" rx="6" fill="${i===2?'#ffcf3f':'#1b3a91'}" stroke="#ffcf3f" stroke-width="1.5"/><text x="${x+16}" y="43" text-anchor="middle" font-family="Bowlby One,Impact" font-size="14" fill="${i===2?'#102a72':'#ffcf3f'}">${l}</text>`).join('')}${[40,80,120,160].map((x,i)=>`<g fill="${i===2?'#0a1440':'#1b3a91'}"><circle cx="${x}" cy="84" r="10"/><path d="M${x-14} 130 v-24 a14 14 0 0 1 28 0 v24z"/></g>`).join('')}<path d="M110 80 q10 -6 20 0" stroke="#ffcf3f" stroke-width="2" fill="none"/><circle cx="116" cy="84" r="1.6" fill="#ffcf3f"/><circle cx="124" cy="84" r="1.6" fill="#ffcf3f"/></svg>`,
@@ -565,7 +567,7 @@ function ltRound(){
    <div class="row" style="width:100%"><button class="ghost small" data-a="skip">Skip</button>${Object.keys(LT.aw).length?'<button class="ghost small" data-a="yb">Yearbook</button>':''}</div></div>`,id);
   acts={...navActs,skip:()=>{LT.n--;ltRound()},yb:ltBook,
     vote:()=>xVote(id,ps,ps.map(p=>({v:p,l:p})),`<div class="sup"><p class="k">Most likely to</p><p class="word" style="font-size:clamp(24px,7vw,36px)">${esc(q)}</p></div>`,v=>xDrum(id,()=>ltResult(q,v,ps))),
-    cd:()=>xCount(id,()=>{tone(1200,.3);show(`<div class="full"><p class="disp big">POINT!</p></div>`,id);timers.push(setTimeout(()=>ltPick(q,ps),1300))})};
+    cd:()=>xCount(id,()=>{tone(1200,.3);show(`<div class="full"><p class="disp big">POINT!</p></div>`,id);timers.push(setTimeout(()=>ps.length>=2&&cfg.likely.mode==='vote'?ltPick(q,ps):ltRound(),1600))})};
 }
 function ltAward(q,ws){ws.forEach(w=>(LT.aw[w]=LT.aw[w]||[]).push(q))}
 function ltPick(q,ps){
@@ -586,7 +588,7 @@ function ltBook(){
   acts={...navActs,n:ltRound};
 }
 XG.likely={label:()=>'Start Most Likely To',
-  page:c=>catPicker(c.cats,LIKELYCATS)+`<div class="card"><p class="lab">How do you vote?</p>${xChips('mode',[['vote','Secret vote'],['point','Point on 3']],c.mode)}<p class="note">${c.mode==='vote'?'The phone goes around and everyone taps a name in secret. Then the results drop.':'Everyone points at once. Fast and loud. Tap who got the most fingers.'}</p></div>`,
+  page:c=>catPicker(c.cats,LIKELYCATS)+`<div class="card"><p class="lab">How do you vote?</p>${xChips('mode',[['vote','Secret vote'],['point','Point on 3']],c.mode)}<p class="note">${c.mode==='vote'?'The phone goes around and everyone taps a name in secret. Then the results drop.':'One phone in the middle. Read it out, count to 3, everyone points. No names needed.'}</p></div>`,
   start:()=>{LT={aw:{},n:0};ltRound()}};
 
 /* ---------- Would You Rather ---------- */
@@ -608,51 +610,66 @@ XG.rather={label:()=>'Start Would You Rather',
   start:()=>{WR={n:0};wrRound()}};
 
 /* ---------- Spy Grid (team word grid) ---------- */
-const SGC=['Coral','Teal'];
+const SGC=['Red','Blue'];
 let SG=null;
 function sgNew(){
   const c=cfg.spygrid,w=shuffle([...new Set(xPool(c.cats,SPYCATS,k=>SPYWORDS[k]).map(x=>x.toLowerCase()))]).slice(0,25),f=Math.random()<.5?0:1;
   const k=shuffle([...Array(9).fill(String(f)),...Array(8).fill(String(1-f)),...Array(7).fill('n'),'x']).join('');
-  const ts=ensureTeams();SG={w,k,r:Array(25).fill(false),turn:f,f,sel:-1,sm:[0,1].map(i=>ts[i].m.length?ts[i].m[(ts[i].turn++)%ts[i].m.length]:'')};
+  const ts=ensureTeams();SG={w,k,r:Array(25).fill(false),turn:f,f,sel:-1,sm:[0,1].map(i=>ts[i].m.length?ts[i].m[(ts[i].turn++)%ts[i].m.length]:''),t:'ptp-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''),seen:{},role:'host',over:null};sgListen();
 }
 const sgLeft=i=>[...SG.k].filter((x,j)=>x===String(i)&&!SG.r[j]).length;
-const sgUrl=()=>JOIN_BASE+'#k-'+enc(JSON.stringify({w:SG.w,k:SG.k}));
-const sgGrid=(w,k,r,key,sel)=>`<div class="sgrid ${key?'key':''}" id="sg">${w.map((x,i)=>`<button class="sc k${k[i]} ${r&&r[i]?'up':''} ${sel===i?'sel':''}" data-a="c" data-v="${i}" ${r&&r[i]?'disabled':''}><span>${esc(x)}</span></button>`).join('')}</div>`;
+const sgUrl=()=>JOIN_BASE+'#k-'+enc(JSON.stringify({w:SG.w,k:SG.k,t:SG.t,f:SG.f}));
+let sgES=null;
+function sgListen(){if(sgES)sgES.close();if(!SG.t||!window.EventSource)return;try{sgES=new EventSource(LIVE+SG.t+'/sse?since=all');sgES.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.message)sgApply(JSON.parse(m.message),true)}catch(e){}}}catch(e){}}
+function sgAct(e){e.id=Math.random().toString(36).slice(2,9);sgApply(e,false);if(SG.t)try{fetch(LIVE+SG.t,{method:'POST',body:JSON.stringify(e)}).catch(()=>{})}catch(_){}}
+function sgApply(e,remote){const s=SG;if(!s||s.seen[e.id])return;s.seen[e.id]=1;
+  if(e.k==='end'){if(s.over==null){s.turn=1-s.turn;s.sel=-1}}
+  if(e.k==='r'&&!s.r[e.i]&&s.over==null){const k=s.k[e.i],cur=s.turn;s.r[e.i]=true;s.sel=-1;
+    if(k==='x')s.over={w:1-cur,why:`${SGC[cur]} hit the trap word.`};else if(sgLeft(0)===0)s.over={w:0};else if(sgLeft(1)===0)s.over={w:1};else if(k!==String(cur))s.turn=1-cur;
+    if(k==='x')buzz();else if(k===String(cur)){ding();haptic(false)}else sad()}
+  if(remote)sgRefresh()}
+function sgRefresh(){if(!SG)return;const id=document.documentElement.dataset.g;if(id!=='spygrid')return;
+  if($('#sg')||$('#sgwait'))(SG.role==='sm'?sgKey:sgBoard)()}
+const sgGrid=(w,k,r,key,sel)=>`<div class="sgrid ${key?'key':''}" id="sg">${w.map((x,i)=>`<button class="sc k${k[i]} ${x.length>10?'l2':x.length>7?'l1':''} ${r&&r[i]?'up':''} ${sel===i?'sel':''}" data-a="c" data-v="${i}" ${r&&r[i]?'disabled':''}><span>${esc(x)}</span></button>`).join('')}</div>`;
 function sgIntro(){
   const id='spygrid',f=SG.f;
   show(`${back(id,'Settings')}<h2>New board</h2><p><b class="t${f}">${SGC[f]}</b> goes first and has 9 words. <b class="t${1-f}">${SGC[1-f]}</b> has 8.</p>
    <div class="score">${[0,1].map(i=>`<div class="t${i}"><b>${SGC[i]}</b>${SG.sm[i]?`Spymaster: ${esc(SG.sm[i])}`:'Pick a spymaster'}<small>${ensureTeams()[i].m.map(esc).join(', ')||'Anyone'}</small></div>`).join('')}</div>
-   <div class="card"><p class="lab">Spymasters need the key</p><p>Send the key link to both spymasters so they can see it on their own phones.</p><button data-a="share">${navigator.share?'Share the key link':'Copy the key link'}</button><div id="lm"></div><p class="note">No second phone? During play, a spymaster can press and hold 🔑 on this phone while everyone else looks away.</p></div>
+   <div class="card"><p class="lab">Send everyone the link</p><p>AirDrop or text it to the group. Each person opens it and taps their role: Red spymaster, Blue spymaster, Red team or Blue team. Spymasters see the key, teams see the board, and reveals update on every phone.</p><button data-a="share">${navigator.share?'Share the link':'Copy the link'}</button><div id="lm"></div><p class="note">No second phone? During play, a spymaster can press and hold 🔑 on this phone while everyone else looks away.</p></div>
    <button class="go" data-a="go">Start guessing</button>`,id);
   const url=sgUrl(),copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="note">✓ Key link copied.</p>'},fb)}catch(e){fb()}},fb=()=>{$('#lm').innerHTML=`<textarea class="copybox" readonly>${esc(url)}</textarea>`};
-  acts={...navActs,go:sgBoard,share:()=>{if(navigator.share)navigator.share({title:'Spy Grid key',text:'Spy Grid key. Spymasters only!',url}).catch(()=>{});else copy()}};
+  acts={...navActs,go:sgBoard,share:()=>{if(navigator.share)navigator.share({title:'Spy Grid',text:'Spy Grid: open this and pick your role.',url}).catch(()=>{});else copy()}};
 }
 function sgBoard(){
-  const id='spygrid',s=SG,cur=s.turn,selW=s.sel>=0?s.w[s.sel]:'';
+  const id='spygrid',s=SG,cur=s.turn,selW=s.sel>=0?s.w[s.sel]:'';if(s.over)return sgEnd(s.over.w,s.over.why);
   show(`<div class="sghead"><span class="pill t0">${SGC[0]} ${sgLeft(0)}</span><b class="t${cur}">${SGC[cur]}'s turn</b><span class="pill t1">${SGC[1]} ${sgLeft(1)}</span></div>
    ${sgGrid(s.w,s.k,s.r,false,s.sel)}
    <div class="sgbar">${s.sel>=0?`<button data-a="rev">Reveal “${esc(selW)}”</button>`:`<p class="note">Spymaster gives one word and a number. Team taps a card to pick it.</p>`}<div class="row"><button class="ghost small" data-a="end">End turn</button><button class="ghost small" id="hk">🔑 Hold for key</button></div></div>`,id,true);
   const hk=$('#hk'),g=$('#sg'),on=e=>{e.preventDefault();g.classList.add('key')},off=()=>g.classList.remove('key');
   hk.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>hk.addEventListener(ev,off));hk.addEventListener('contextmenu',e=>e.preventDefault());
-  acts={c:v=>{s.sel=s.sel===+v?-1:+v;sgBoard()},end:()=>{s.turn=1-s.turn;s.sel=-1;tone(500,.1);sgBoard()},
-    rev:()=>{const i=s.sel,k=s.k[i];s.r[i]=true;s.sel=-1;
-      if(k==='x'){buzz();return sgEnd(1-cur,`${SGC[cur]} hit the trap word.`)}
-      if(sgLeft(0)===0)return sgEnd(0);if(sgLeft(1)===0)return sgEnd(1);
-      if(k===String(cur)){ding();haptic(false)}else{sad();s.turn=1-cur}
-      sgBoard()}};
+  acts={c:v=>{s.sel=s.sel===+v?-1:+v;sgBoard()},end:()=>{tone(500,.1);sgAct({k:'end'});sgBoard()},
+    rev:()=>{if(s.sel<0)return;sgAct({k:'r',i:s.sel});sgBoard()}};
 }
 function sgEnd(win,why){
   const id='spygrid';ding();
   show(`<div class="full"><p class="mute">${why||'All words found.'}</p><h1 class="t${win}">${SGC[win]} wins!</h1>${sgGrid(SG.w,SG.k,SG.r,true)}<button data-a="again">New board</button><button class="ghost" data-a="nav" data-v="spygrid">Settings</button></div>`,id);
-  acts={...navActs,again:()=>{sgNew();sgIntro()}};
+  acts={...navActs,again:()=>{if(SG.role!=='host'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return gamePage('spygrid')}sgNew();sgIntro()}};
+}
+function sgKey(){
+  const id='spygrid',s=SG;if(s.over)return sgEnd(s.over.w,s.over.why);menu=false;
+  show(`<p class="mute">Spy Grid · ${SGC[s.team]} spymaster</p><div class="sghead"><span class="pill t0">${SGC[0]} ${sgLeft(0)}</span><b class="t${s.turn}">${SGC[s.turn]}'s turn</b><span class="pill t1">${SGC[1]} ${sgLeft(1)}</span></div>${sgGrid(s.w,s.k,s.r,true)}<p class="note">Keep this screen to yourself. Give one word and a number for ${SGC[s.team]}. Never the black trap.</p><p class="note" id="sgwait">Flipped cards fade as your team reveals them.</p>`,id);
+  acts={c:()=>{}};
 }
 function openKey(){
   const m=location.hash.match(/^#k-([0-9a-f]+)$/);if(!m)return false;
   let K;try{K=JSON.parse(dec(m[1]))}catch(e){return false}
   if(!K||!Array.isArray(K.w)||typeof K.k!=='string')return false;
-  const f=+([...K.k].filter(x=>x==='0').length===9?0:1);
-  show(`<p class="mute">Spy Grid · spymasters only</p><h2>The key</h2><p><b class="t${f}">${SGC[f]}</b> goes first (9 words).</p>${sgGrid(K.w,K.k,null,true)}<div class="chips"><span class="chip sgl" style="--c:#ff6b5b">Coral</span><span class="chip sgl" style="--c:#2ec4b6">Teal</span><span class="chip sgl" style="--c:#c9b48a">Bystander</span><span class="chip sgl" style="--c:#0b0b0b;color:#fff">✷ Trap</span></div><p class="note">Keep this screen to yourself. Give clues for your colour, never the trap.</p><button class="ghost small" data-a="home">Open the games</button>`,'spygrid');
-  acts={home:()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()}};
+  const f=K.f!=null?K.f:+([...K.k].filter(x=>x==='0').length===9?0:1);
+  SG={w:K.w,k:K.k,r:Array(25).fill(false),turn:f,f,sel:-1,sm:['',''],t:K.t||'',seen:{},role:'',over:null};sgListen();
+  menu=true;
+  show(`<p class="mute">Spy Grid</p><h1>Pick your role</h1><div class="jnames"><button class="ghost" data-a="role" data-v="sm0"><b class="t0">Red</b><br>spymaster</button><button class="ghost" data-a="role" data-v="sm1"><b class="t1">Blue</b><br>spymaster</button><button class="ghost" data-a="role" data-v="tm0"><b class="t0">Red</b><br>team</button><button class="ghost" data-a="role" data-v="tm1"><b class="t1">Blue</b><br>team</button></div><p class="note">Spymasters see which words are which. Teams see the board and tap to reveal.</p><button class="ghost small" data-a="home">Open the games</button>`,'spygrid');
+  acts={role:v=>{SG.role=v.startsWith('sm')?'sm':'team';SG.team=+v[2];SG.role==='sm'?sgKey():sgBoard()},
+    home:()=>{if(sgES){sgES.close();sgES=null}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()}};
   return true;
 }
 XG.spygrid={label:()=>'Deal a board',
@@ -932,7 +949,7 @@ GAMES.push(
 {id:'rather',name:'Would You Rather',min:0,tag:'Two choices. No skipping. Defend yourself.',
  how:['Read both options out loud.','Everyone votes in secret as the phone goes around, or picks a side on 3.','See the split, then make the minority explain themselves.']},
 {id:'spygrid',name:'Spy Grid',min:0,tag:'25 words. One-word clues. Don\'t touch the trap.',
- how:['Two teams, Coral and Teal. Each picks a spymaster, who gets the secret key.','The spymaster gives one word and a number, like "ocean 2", linking their team\'s words.','The team taps a word to reveal it. Hit your colour and keep going; hit a bystander or the other team and your turn ends. Hit the black trap and you lose. Find all your words to win.']},
+ how:['Two teams, Red and Blue. Each picks a spymaster, who gets the secret key.','The spymaster gives one word and a number, like "ocean 2", linking their team\'s words.','The team taps a word to reveal it. Hit your colour and keep going; hit a bystander or the other team and your turn ends. Hit the black trap and you lose. Find all your words to win.']},
 {id:'telephone',name:'Draw Telephone',min:3,tag:'Write it. Draw it. Watch it go wrong.',
  how:['The phone goes around the circle. The first person gets a phrase (or writes one).','The next person draws it. The next only sees the drawing and writes a guess. The next draws that guess, and so on.','When everyone has had a turn, reveal the whole chain from start to finish.']},
 {id:'offlimits',name:'Off Limits',min:0,tag:'Describe the word. Without the obvious words.',
@@ -1044,7 +1061,29 @@ function home(){
   acts={...navActs,fil:v=>{homeFil=v;home()}};
 }
 
+/* sign-up link: friends add their own name and number, AES-encrypted through the live relay */
+const hexB=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),bHex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+function suInfo(){let i=store.get('ptp.signup',null);if(!i){const r=crypto.getRandomValues(new Uint8Array(26));i={t:'ptp-'+bHex(r.slice(0,10)),k:bHex(r.slice(10))};store.set('ptp.signup',i)}return i}
+const suLink=()=>{const i=suInfo();return JOIN_BASE+'#s-'+i.t.slice(4)+i.k};
+const suKey=k=>crypto.subtle.importKey('raw',hexB(k),'AES-GCM',false,['encrypt','decrypt']);
+async function suPull(){const i=store.get('ptp.signup',null);if(!i||!crypto.subtle)return 0;let n=0;
+  try{const r=await fetch(LIVE+i.t+'/json?poll=1&since=all');if(!r.ok)return 0;const key=await suKey(i.k);const seen=store.get('ptp.signup.seen',[]);
+    for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message'||seen.includes(m.id))continue;seen.push(m.id);
+      try{const [iv,ct]=m.message.split('.');const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:hexB(iv)},key,hexB(ct))));
+        const nm=String(d.n||'').trim().slice(0,24),ph=String(d.p||'').replace(/[^\d+]/g,'').slice(0,16);if(!nm)continue;
+        const ex=players.find(x=>x.name.toLowerCase()===nm.toLowerCase());if(ex){if(ph)ex.phone=ph}else{players.push({name:nm,phone:ph,in:true});n++}}catch(e){}}
+    store.set('ptp.signup.seen',seen.slice(-500));if(n)savePlayers()}catch(e){}return n}
+function openSignup(){const m=location.hash.match(/^#s-([0-9a-f]{52})$/);if(!m)return false;const t='ptp-'+m[1].slice(0,20),k=m[1].slice(20);
+  menu=true;show(`<p class="mute">Party Games</p><h1>Add yourself</h1><p>Your friend is setting up games. Add your name, plus your number if you want your secret roles texted to you.</p>
+    <form id="sf"><input id="snm" placeholder="Your name" maxlength="24" autocomplete="name" aria-label="Your name"><input id="sph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="tel" aria-label="Phone number"><button type="submit" style="flex:1 1 100%">Add me</button></form><p class="note" id="smsg"></p>`,'home');
+  $('#sf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#snm').value.trim();if(!n){$('#smsg').textContent='Add your name first.';return}
+    try{const key=await suKey(k),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({n,p:$('#sph').value.trim()}))));
+      const r=await fetch(LIVE+t,{method:'POST',body:bHex(iv)+'.'+bHex(ct)});if(!r.ok)throw 0;
+      show(`<div class="full"><h1>You're in</h1><p>Thanks, ${esc(n)}. You'll show up in your friend's player list.</p><button class="ghost" data-a="home">Open the games</button></div>`,'home');acts={home:()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()}}}
+    catch(err){$('#smsg').textContent='That didn\'t go through. Check your connection and try again.'}});
+  return true}
 function editPlayers(back_to){
+  if(store.get('ptp.signup',null)&&!editPlayers.pulling){editPlayers.pulling=1;suPull().then(n=>{editPlayers.pulling=0;if(n&&$('#f')){editPlayers(back_to);const e=$('#su');if(e){e.open=true;$('#sumsg').innerHTML=`<p class="note">✓ ${n} friend${n>1?'s':''} added themselves.</p>`}}})}
   back_to=back_to||'home';
   menu=true;show(`${back(back_to,'Done')}<h1>Players</h1>
   <p class="mute">Add everyone once. A phone number is only needed if you want to text roles.</p>
@@ -1052,6 +1091,9 @@ function editPlayers(back_to){
   <form id="f"><input id="nm" placeholder="Name" maxlength="24" autocomplete="off" aria-label="Name"><input id="ph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="off" aria-label="Phone number"><button type="submit" style="flex:1 1 100%">Add player</button></form>
   <ul class="plist">${players.map((p,i)=>`<li><div><b>${esc(p.name)}</b><small>${p.phone?esc(p.phone):'No phone'}</small></div><button data-a="edit" data-v="${i}" aria-label="Edit ${esc(p.name)}">✎</button><button data-a="del" data-v="${i}" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')}</ul>
   ${players.length>1?'<p class="note">Tip: add people in the order you sit. Hot Potato and Charades use it for turns.</p>':''}
+  <details id="su"><summary>Let friends add themselves</summary><div class="sec" style="padding-bottom:14px">
+    <p class="note">Send this link to the group chat. Each friend types their name and number, and they show up here next time you open Players. Their info is encrypted on the way. Open this page within 12 hours of them signing up.</p>
+    <button data-a="sushare">${navigator.share?'Share the sign-up link':'Copy the sign-up link'}</button><div id="sumsg"></div></div></details>
   <details id="bk"><summary>Back up or move your players</summary><div class="sec" style="padding-bottom:14px">
     <p class="note">On iPhone, the Home Screen app, Safari and the Claude app each keep their own copy. Copy this code in one, paste it in the other, and everyone moves over: players, groups and your own categories.</p>
     <button class="ghost" data-a="bkcopy">Copy backup code</button><div id="bkmsg"></div>
@@ -1070,6 +1112,8 @@ function editPlayers(back_to){
   acts={nav:v=>go(v),
     del:v=>{players.splice(+v,1);if(!players.length)store.set('ptp.players.bak',[]);savePlayers();editPlayers(back_to)},
     gdel:v=>{groups.splice(+v,1);saveGroups();editPlayers(back_to)},
+    sushare:()=>{const url=suLink(),ok=()=>{$('#sumsg').innerHTML='<p class="note">✓ Link copied. Paste it in your group chat.</p>'},fb=()=>{$('#sumsg').innerHTML=`<textarea class="copybox" readonly>${esc(url)}</textarea>`;$('#sumsg textarea').select()};
+      if(navigator.share)navigator.share({title:'Party Games',text:'Add yourself to my Party Games players:',url}).catch(()=>{});else try{navigator.clipboard.writeText(url).then(ok,fb)}catch(e){fb()}},
     bkcopy:()=>{const code='PG1-'+enc(JSON.stringify({p:players,g:groups,c:cfg.custom||[]}));const ok=()=>{$('#bkmsg').innerHTML='<p class="note">✓ Copied. Paste it into the other copy of the app, or save it in your Notes.</p>'};
       const fb=()=>{$('#bkmsg').innerHTML=`<textarea class="copybox" readonly>${esc(code)}</textarea><p class="note">Press and hold to copy.</p>`;$('#bkmsg textarea').select()};
       try{navigator.clipboard.writeText(code).then(ok,fb)}catch(e){fb()}},
@@ -1099,7 +1143,7 @@ function gamePage(id){
     <button class="mode ${c.mode==='pass'?'on':''}" data-a="mode" data-v="pass"><b>Pass and play</b><span>One phone goes around. Each person peeks, then hides it.</span></button>
     <button class="mode ${c.mode==='text'?'on':''}" data-a="mode" data-v="text"><b>Text roles</b><span>Everyone gets their secret by text. No passing.</span></button>
     <button class="mode ${c.mode==='link'?'on':''}" data-a="mode" data-v="link"><b>Share a link (AirDrop)</b><span>Send one link once. Everyone taps their name to see their own role, round after round.</span></button></div></div>`;
-  if(id!=='forehead'){
+  if(id!=='forehead'&&!(id==='likely'&&c.mode==='point')){
     if(groups.length)s+=`<div class="sec"><p class="lab">Groups</p><div class="chips">${groups.map((g,i)=>`<button class="chip ${g.m.length===ps.length&&g.m.every(n=>ps.some(p=>p.name===n))?'on':''}" data-a="grp" data-v="${i}">${esc(g.name)}</button>`).join('')}<button class="chip" data-a="grp" data-v="all">Everyone</button></div></div>`;
     s+=`<div class="sec"><p class="lab">Who's playing? ${ps.length} selected${id==='mafia'?' (including the narrator)':''}</p><div class="chips">${players.map((p,i)=>`<button class="chip ${p.in!==false?'on':''}" data-a="tp" data-v="${i}" aria-pressed="${p.in!==false}">${esc(p.name)}</button>`).join('')}<button class="chip add" data-a="addp">+ Add or edit players</button></div>
     ${c.mode==='text'&&secret&&ps.some(p=>!p.phone)?`<p class="note">${ps.filter(p=>!p.phone).map(p=>esc(p.name)).join(', ')} ${ps.filter(p=>!p.phone).length>1?'have':'has'} no phone number saved. You can still copy their message or show it on this phone.</p>`:''}</div>`;
@@ -1122,7 +1166,7 @@ function gamePage(id){
   if(id==='gibberish')s+=`<button class="ghost" data-a="rate">Rate cards (testing mode)</button>`;
   if(id==='potato'||id==='forehead')s+=`<button class="ghost small" data-a="snd">🔊 Test sound</button><p class="note" id="sndn"></p>`;
   if(XG[id])s+=XG[id].page(c,ps);
-  const need=g.min&&ps.length<g.min,over=g.max&&ps.length>g.max;
+  const need=g.min&&ps.length<g.min&&!(id==='likely'&&c.mode==='point'),over=g.max&&ps.length>g.max;
   s+=`<button class="go" data-a="start" ${need||over?'disabled':''}>${need?`Select at least ${g.min} players`:over?`Select at most ${g.max} players`:startLabel(id)}</button>`;
   menu=true;show(s,id,keep);
   acts={...navActs,
@@ -1752,11 +1796,12 @@ $('#exit').addEventListener('click',()=>{const ex=$('#exit');
   if(!ex.classList.contains('sure')){ex.classList.add('sure');ex.textContent='Tap again to exit';clearTimeout(exitT);exitT=setTimeout(()=>{ex.classList.remove('sure');ex.textContent='✕ Exit'},3000);return}
   clearTimeout(exitT);const g=document.documentElement.dataset.g;
   if(liveES){liveES.close();liveES=null}
-  if(/^#[rjmkd]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(/^#[rjmkds]-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
   G(g)?gamePage(g):home()});
 window.PTP={DATA,deal};
-window.addEventListener('hashchange',()=>{openLink()||openJoin()||openMystery()||openKey()||openDraw()});
-if(!openLink()&&!openJoin()&&!openMystery()&&!openKey()&&!openDraw())home();
+window.addEventListener('hashchange',()=>{openLink()||openJoin()||openMystery()||openKey()||openDraw()||openSignup()});
+if(!openLink()&&!openJoin()&&!openMystery()&&!openKey()&&!openDraw()&&!openSignup())home();
+setTimeout(()=>{if(ONSITE&&store.get('ptp.signup',null))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
 if(ONSITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 /* Home Screen app: check for a newer version on open and whenever it comes back to the front */
 function checkUpdate(){if(!ONSITE)return;const mine=(document.querySelector('meta[name=ptp-version]')||{}).content;
