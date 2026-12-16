@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797321188">
+<meta name="ptp-version" content="1797404679">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -686,6 +686,77 @@ body[data-ghn=left] .ghn-h b,body[data-ghn=right] .ghn-h b{font-size:14px;letter
 .top:has(+.poster) .back{background:rgba(10,10,14,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:6px 14px 6px 11px;min-height:36px;margin-top:4px}
 .tile .sec{background:rgba(8,8,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:1}
 .poster .cap{padding-top:90px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.42) 38%,rgba(0,0,0,.74))}
+/* Evidence footage player: wraps a real (AI-generated) clip in the chrome of the source it pretends to be. */
+.cx{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:10px;isolation:isolate;font-family:'IBM Plex Mono','SFMono-Regular',Menlo,monospace;color:#fff;-webkit-user-select:none;user-select:none}
+.cx.v916{aspect-ratio:9/16;max-width:340px;margin:0 auto}
+.cx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cx .ov{position:absolute;inset:0;pointer-events:none;z-index:2}
+.cx .tx{position:absolute;font-size:clamp(9px,2.6vw,13px);letter-spacing:.06em;text-shadow:0 0 2px #000,0 1px 2px #000;white-space:nowrap}
+.cx .tl{top:6%;left:4%}.cx .tr{top:6%;right:4%;text-align:right}.cx .bl{bottom:6%;left:4%}.cx .br{bottom:6%;right:4%;text-align:right}
+.cx .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ animation:cxGrain .5s steps(4) infinite}
+@keyframes cxGrain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-5%)}75%{transform:translate(-3%,-6%)}}
+.cx .vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+/* CCTV: desaturated, crushed, scanlines, burned-in camera id + clock, blinking REC */
+.cx-cctv video{filter:contrast(1.04)}
+.cx-cctv .scan{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.cx-cctv .rec::before{content:'';display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#ff2a2a;margin-right:.45em;vertical-align:-.05em;animation:cxBlink 1s steps(1) infinite}
+@keyframes cxBlink{50%{opacity:0}}
+
+/* Bodycam: wide, warm, handheld bob, bright corner stamp */
+.cx-body video{filter:contrast(1.1) saturate(.8) brightness(1.02);transform:scale(1.08);animation:cxBob 2.6s ease-in-out infinite}
+@keyframes cxBob{0%,100%{transform:scale(1.08) translate(0,0) rotate(0)}30%{transform:scale(1.08) translate(-.8%,.6%) rotate(-.4deg)}60%{transform:scale(1.08) translate(.7%,-.5%) rotate(.35deg)}}
+.cx-body .tr{color:#fffbe0;font-weight:600}
+
+/* News: station bug, red lower third, ticker */
+.cx-news .bug{position:absolute;top:5%;right:4%;font:800 clamp(10px,2.8vw,14px)/1 'Gabarito',system-ui,sans-serif;background:rgba(0,0,0,.45);padding:.3em .5em;border-radius:3px;letter-spacing:.04em}
+.cx-news .live{position:absolute;top:5%;left:4%;font:800 clamp(9px,2.4vw,12px)/1 system-ui,sans-serif;background:#d4141b;padding:.35em .55em;letter-spacing:.12em}
+.cx-news .lt{position:absolute;left:0;right:0;bottom:11%;display:flex;font-family:'Gabarito',system-ui,sans-serif}
+.cx-news .lt b{background:#d4141b;padding:.45em .7em;font-size:clamp(10px,2.8vw,14px);letter-spacing:.08em}
+.cx-news .lt span{flex:1;background:rgba(250,250,250,.95);color:#111;padding:.45em .7em;font-size:clamp(10px,2.8vw,14px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-news .tick{position:absolute;left:0;right:0;bottom:3%;height:8%;background:#0b1a33;overflow:hidden;display:flex;align-items:center}
+.cx-news .tick i{font-style:normal;font-family:system-ui,sans-serif;font-size:clamp(9px,2.3vw,12px);white-space:nowrap;padding-left:100%;animation:cxTick 18s linear infinite}
+@keyframes cxTick{to{transform:translateX(-100%)}}
+
+/* Interview to camera: letterbox, film grade, name card that fades in */
+.cx-intv video{filter:contrast(1.05) saturate(.88)}
+.cx-intv .lb{position:absolute;left:0;right:0;height:9%;background:#000;z-index:2}.cx-intv .lb.t{top:0}.cx-intv .lb.b{bottom:0}
+.cx-intv .name{position:absolute;left:6%;bottom:15%;font-family:'Playfair Display',Georgia,serif;opacity:0;animation:cxIn 1s 1.2s forwards}
+.cx-intv .name b{display:block;font-size:clamp(13px,3.6vw,19px);font-weight:600;letter-spacing:.02em}
+.cx-intv .name small{display:block;font-family:'IBM Plex Mono',monospace;font-size:clamp(8px,2.2vw,11px);letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:.3em}
+@keyframes cxIn{to{opacity:1}}
+
+/* Phone video: vertical, auto-exposure feel */
+.cx-phone video{filter:contrast(1.05) saturate(1.1)}
+.cx-phone .tr{font-family:system-ui,sans-serif}
+
+/* Play gate (iOS needs a tap to play with sound) */
+.cx .gate{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;background:rgba(0,0,0,.55);border:0;color:#fff;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;width:100%}
+.cx .gate .pl{width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.85);display:grid;place-items:center}
+.cx .gate .pl::before{content:'';border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.cx .gate small{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.cx.playing .gate{display:none}
+
+/* Content warning card */
+.cxw{border:1px solid rgba(255,255,255,.18);background:#111;color:#eee;border-radius:12px;padding:18px 18px 14px;font-family:system-ui,sans-serif}
+.cxw h4{margin:0 0 6px;font:700 13px/1.2 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffb347}
+.cxw p{margin:0 0 14px;font-size:14px;line-height:1.45;color:#cfcfcf}
+.cxw .row{display:flex;gap:8px}
+.cxw button{flex:1;padding:11px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 14px system-ui,sans-serif}
+.cxw button.go{background:#f2efe6;color:#111;border-color:#f2efe6}
+
+/* Level picker (settings) */
+.cxlvl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cxlvl label{display:block;border:1px solid rgba(0,0,0,.18);border-radius:12px;padding:12px;cursor:pointer}
+.cxlvl input{position:absolute;opacity:0}
+.cxlvl b{display:block;font-size:15px}
+.cxlvl small{display:block;font-size:12px;opacity:.7;margin-top:3px;line-height:1.35}
+.cxlvl label:has(input:checked){border-color:currentColor;box-shadow:inset 0 0 0 1.5px currentColor}
+.cxlvl label:has(input[value=intense]:checked){background:#1a0f0f;color:#ffb3a8;border-color:#ffb3a8}
+
+.v-clip{border-radius:10px}
 </style>
 </head>
 <body>
@@ -2630,21 +2701,21 @@ MYST.harbor={
  title:'Hit and Run on Harbor Road',stars:5,adv:true,vis:true,
  blurb:'A true-crime podcast records its finale in a small harbor town. Hours later its host is dead in the road. You get the security footage, the map and the photos. Every frame matters.',
  min:5,max:8,mins:'60 to 90 min',
- victim:'Marcus',ask1:'where you were when the car hit Marcus',ask2:'Watch the footage again. Where did that car come from, and where did it go?',ask3:'Use the cameras, the photo and the receipts. Rule people out one by one. Who is left?',end:'the police arrive at dawn',
+ victim:'Marcus',ask1:'where you were when the car hit Marcus',ask2:'Watch the footage again. Where did that car come from, and where did it go?',ask3:'Use the cameras, the photo and the receipts. Rule people out one by one. Who is left?',end:'the detectives arrive at dawn',
  prologue:[
   'Port Wren is a rainy harbor town with one diner, one gas station and one famous unsolved fire. For a whole season, the true-crime podcast "Cold Open" dug into that fire. Tonight its hosts, Marcus Hale and Logan Reyes, recorded the live finale at the Harbor Diner.',
   'When the taping ended at 10:30, Marcus grabbed the mic one last time: "Tomorrow I\'m releasing a bonus episode. It\'s the most important thing I\'ve ever recorded. Someone in this room is not going to like it."',
   'The guests stayed for burgers and drinks. At 11:40 Marcus pulled up his hood, said "back in five," and walked out the front door into the rain.',
   'At 11:42 a car hit him in the middle of Harbor Road, right in front of the diner, and drove off. Marcus died before the ambulance came.',
-  'It looks like a hit-and-run. But the car was found, and the person who drove it is in this room. The police get here at dawn. Work it out first.'],
+  'It looks like a hit-and-run. But the car was found, and the person who drove it is in this room. The detectives get here at dawn. Work it out first.'],
  timeline:[['9:00','Live taping starts at the diner'],['10:30','Taping ends. Marcus teases the bonus episode'],['11:20','Raised voices at the bar'],['11:40','Marcus walks out the front door'],['11:42','A car hits Marcus on Harbor Road'],['11:43','Mia screams. Everyone runs outside']],
  ev:{
-  2:[{t:'Diner camera, 11:42 PM',v:{k:'cctv',s:'hit'},d:'The diner\'s front camera. A car comes down Cliff Road from the left with its headlights off, hits Marcus in the road, switches its lights on and drives off to the right, east. The rain hides the plate. As it leaves, only its right taillight glows.'},
+  2:[{t:'Diner camera, 11:42 PM',v:{k:'clip',src:'media/mm/harbor-diner.mp4',poster:'media/mm/harbor-diner.jpg',dur:12,look:'cctv',cam:'CAM 1  HARBOR DINER  FRONT',t0:'2026-12-14T23:41:53'},d:'The diner\'s front camera. A car comes down Cliff Road from the left with its headlights off, hits Marcus in the road, switches its lights on and drives off to the right, east. The rain hides the plate. As it leaves, only its right taillight glows.'},
      {t:'Marcus\'s phone',v:{k:'text',from:'Unknown number',msgs:[['in','11:31 PM','Outside. 11:40. Come alone. Don\'t air it.'],['out','11:33 PM','fine. 5 min.']]},d:'Marcus\'s last messages, from a number nobody recognizes. Calling it back goes straight to "this number is no longer in service."'},
      {t:'Map of the harbor',v:{k:'map'},d:'Harbor Road runs along the water past the diner. To the west, Cliff Road comes down the hill. To the east, Mill Lane turns off and loops up behind the diner, past its back lot, to Cliff Road. Past Mill Lane, Harbor Road runs by the Gas & Go and on to the highway. From the diner\'s back lot to the bottom of Cliff Road is about three minutes\' drive.'}],
-  3:[{t:'Gas & Go camera, 11:38 to 11:52',v:{k:'cctv',s:'gas'},d:'The gas station camera sees every vehicle on Harbor Road east of Mill Lane. In those fourteen minutes exactly one vehicle passes: Grant\'s tow truck, driving west toward the diner at 11:46. Nothing drives east.'},
+  3:[{t:'Gas & Go camera, 11:38 to 11:52',v:{k:'clip',src:'media/mm/harbor-gas.mp4',poster:'media/mm/harbor-gas.jpg',dur:13,look:'cctv',cam:'GAS & GO  CAM 2  ROAD',t0:'2026-12-14T23:38:00',clock:[[0,0,'\u25b6\u25b6 \u00d790'],[5,450,'\u25b6\u25b6 \u00d728'],[6,478,'\u25b6 \u00d71'],[10,482,'\u25b6\u25b6 \u00d7120'],[13,842,'\u25b6\u25b6 \u00d7120']]},d:'The gas station camera sees every vehicle on Harbor Road east of Mill Lane. In those fourteen minutes exactly one vehicle passes: Grant\'s tow truck, driving west toward the diner at 11:46. Nothing drives east.'},
      {t:'Back lot, 12:10 AM',v:{k:'photo',s:'car'},d:'Logan\'s dark hatchback in the diner\'s back lot: hood still warm, a fresh dent in the front bumper, the left taillight already broken from a fender-bender last week. It\'s a six-speed manual. The driver\'s seat is pushed all the way forward. The keys hang on their usual hook inside the back door.'},
-     {t:'Register receipts',v:{k:'receipt',rows:[['HARBOR DINER','PORT WREN'],['11:41:30 PM','CASHIER: OWEN'],['2 x DRAFT BEER','$14.00'],['CARD **** 8812','L. REYES'],['THANK YOU','COME BACK SOON']]},d:'The register\'s last receipt of the night: 11:41:30 PM, rung up by Owen, two beers paid by card by Logan Reyes, at the counter.'}]},
+     {t:'Register receipts',v:{k:'receipt',rows:[['HARBOR DINER','PORT WREN'],['11:41:30 PM','CASHIER: OWEN'],['2 x DRAFT BEER','$14.00'],['CARD **** 8812','L. REYES'],['THANK YOU','COME BACK SOON']]},d:'The register\'s last receipt of the night: 11:41:30 PM, rung up by Owen, two beers paid by card by Logan Reyes, at the counter.'},{t:'Deputy\'s body camera, 11:58 PM',v:{k:'clip',src:'media/mm/harbor-bodycam.mp4',poster:'media/mm/harbor-bodycam.jpg',dur:11,look:'body',cam:'PWPD  BWC-0417',t0:'2026-12-14T23:58:10'},d:'The town deputy walks out of the diner to the taped-off road in the rain. Evidence markers sit by scattered pieces of dark bumper plastic and a sneaker. Marcus\'s phone lies face-up, the screen cracked, still showing the last text on the lock screen. Marcus is under a sheet further down the road.'}]},
  cast:[
  {id:'tess',name:'Tess Morgan',killer:true,who:'Producer of "Cold Open." Five foot one in boots',
   intro:'Tess Morgan, producer. Marcus and Logan are the voices. I\'m the one who makes them sound smart. I cut the tape, book the guests, and fix everything at 3 AM.',
@@ -2730,6 +2801,111 @@ MYST.harbor={
   ['Ruling people out','Logan and Owen were face to face at the register at 11:41:30, thirty-seven seconds before the hit, and the car had to come all the way around from Cliff Road. Grant\'s tow truck is on the Gas & Go camera at 11:46, coming from the highway. Harper can\'t drive a stick, and her call log runs 11:34 to 11:49. The seat was jammed forward for a short driver. Only Tess is left: short, drives stick, borrowed the car before, and missing from the office at 11:38.'],
   ['How it happened','At 11:31 Tess texted Marcus from a prepaid phone. At 11:35 she took Logan\'s keys from the hook and drove up Mill Lane to Cliff Road. At 11:42 she rolled down with the lights off and hit Marcus, drove east, turned into Mill Lane, parked in the back lot, hung up the keys and walked out the front at 11:46 with muddy boots.']]
 };
+MYST.foundry={
+ title:'Launch Night at the Foundry',stars:5,adv:true,vis:true,
+ blurb:'A music app hits number one at midnight. Ten minutes later its founder is dead at the bottom of the garage stairs. Two cameras, one elevator, one staircase nobody films. Every second counts.',
+ min:5,max:8,mins:'60 to 90 min',
+ victim:'Theo',ask1:'where you were between 12:03 and 12:13',ask2:'Watch both cameras again. When did that stair door open, and who could have been behind it?',ask3:'Use the photo booth, the livestream and the logs. Rule people out one by one. Who is left?',end:'the detectives finish in the garage',
+ prologue:[
+  'Encore is the app that matches people by their music. Tonight its team threw a launch party in their loft on the sixth floor of the Foundry, an old brick factory turned into offices, with one elevator, one set of fire stairs and a garage underneath.',
+  'At 11:58 the founder, Theo Lane, climbed on a chair: "Two minutes. In two minutes we are number one." At midnight the App Store refreshed. Encore was number one. Confetti everywhere.',
+  'At 12:02 Theo grinned: "One more surprise. It\'s in my car." He took the elevator down to the garage.',
+  'At 12:14 his best friend found him at the bottom of the garage stairwell. Theo was dead.',
+  'The police say he was pushed. Whoever did it is at this party. The detectives will be done in the garage soon. Work it out first.'],
+ timeline:[['11:58','Theo\'s countdown toast'],['12:00','Encore hits number one'],['12:03','Theo rides the elevator down to the garage'],['12:13','Sam rides down to look for him'],['12:14','Sam calls 911']],
+ ev:{
+  2:[{t:'Elevator camera, 12:03 to 12:13',v:{k:'clip',src:'media/mm/foundry-elevator.mp4',poster:'media/mm/foundry-elevator.jpg',dur:15,look:'cctv',cam:'FOUNDRY  ELEV 1',t0:'2026-12-15T00:03:02',clock:[[0,0,'12:03 \u00b7 6 \u2192 G'],[5,5,''],[5.001,360,'12:09 \u00b7 6 \u2192 L'],[10,365,''],[10.001,600,'12:13 \u00b7 6 \u2192 G'],[15,605,'']]},d:'The only camera in the elevator. Three rides in ten minutes. 12:03: Theo, white jacket, alone, from 6 down to G, carrying nothing. 12:09: Jules, yellow jacket, alone, filming herself, from 6 down to L, the lobby. 12:13: Sam, red hoodie, headphones round his neck, alone, from 6 down to G. Nobody else used the elevator between 12:00 and 12:15.'},
+     {t:'Garage camera, 12:04 to 12:14',v:{k:'clip',src:'media/mm/foundry-garage.mp4',poster:'media/mm/foundry-garage.jpg',dur:39,look:'cctv',cam:'FOUNDRY  P1  CAM 2',t0:'2026-12-15T00:04:00',clock:[[0,0,''],[6,6,''],[6.001,158,''],[12,164,''],[12.001,188,''],[17,193,''],[17.001,228,''],[22,233,''],[22.001,243,''],[28,249,''],[28.001,557,''],[34,563,''],[34.001,587,''],[39,592,'']]},d:'The garage camera sees the elevator doors and Theo\'s car. It cannot see the stair door, which is in the corner just off the right edge. But when that door opens, the bright stairwell light spills across the floor in frame. 12:04 Theo walks to his car and opens the trunk. 12:06:40 the stair light spills across the floor for three seconds. 12:07:10 Theo walks off to the right, toward the stairs, carrying a box. 12:07:50 a crash, off camera. 12:08:05 the stair light spills again, for four seconds. 12:13:20 Sam comes out of the elevator, walks right, and runs back with his phone to his ear.'},
+     {t:'Building directory',v:{k:'receipt',rows:[['THE FOUNDRY','BUILDING'],['6','ENCORE LOFT'],['L','LOBBY, SECURITY DESK'],['G','GARAGE'],['ELEVATOR','CAMERA'],['FIRE STAIRS','NO CAMERAS'],['STAIRS G TO 6','ABOUT 3 MIN']]},d:'The fire stairs connect every floor, the garage included, and have no cameras. On 6 the stair door is at the end of the hallway by the restrooms. Walking six floors of stairs takes about three minutes. Even sprinting, nobody does it in under two.'}],
+  3:[{t:'Photo booth strips',v:{k:'receipt',rows:[['ENCORE PHOTO BOOTH','LOFT, FLOOR 6'],['12:01:40','SAM, JULES'],['12:06:12','ELENA, DEV'],['12:08:30','ELENA, DEV']]},d:'The booth in the loft prints the time on every strip. Elena and Dev are in two strips together, at 12:06:12 and 12:08:30, pulling faces. Jules and Sam have one earlier, at 12:01:40.'},
+     {t:'Sam\'s DJ livestream',v:{k:'text',from:'Stream chat',msgs:[['in','12:04 AM','THIS DROP'],['in','12:07 AM','dj sam is cooking rn'],['in','12:11 AM','is that the encore guy dancing on the table??'],['in','12:12 AM','set over already?? :(']]},d:'Sam livestreamed his whole set from the decks in the loft. The recording shows him on camera, playing, without a break from 11:55 until 12:12.'},
+     {t:'Deploy log',v:{k:'receipt',rows:[['ENCORE SERVERS','DEPLOY LOG'],['12:07:00','FIX: LOGIN CRASH'],['STATUS','SUCCESS'],['TRIGGER','SCHEDULED'],['SCHEDULED AT','11:52:18'],['SCHEDULED BY','NADIA COLE']]},d:'At 12:07 a fix for the launch-night login crash went live. The log says it was not pushed by hand at 12:07. It was set up at 11:52 to run on its own.'}]},
+ cast:[
+ {id:'nadia',name:'Nadia Cole',killer:true,who:'Co-founder and CTO. Wrote the code that matches people',
+  intro:'Nadia Cole, co-founder. Theo is the face. I\'m the one who built the thing. Every match Encore makes, my code made it.',
+  secret:'You killed Theo. At 11:50 his lawyer emailed you by mistake: Theo had filed the patent for your matching code in his name alone, and on Monday he planned to "restructure" engineering, meaning you. Your share of the company would be nearly nothing.',
+  night:['11:52 · Scheduled a fix for the login crash to deploy by itself at 12:07, so you\'d have a reason to be "working."',
+   '12:03 · Theo went down to his car. You told Cass at the bar you felt sick and walked down the hallway to the restrooms, then into the fire stairs.',
+   '12:06:40 · Opened the stair door at the garage and called Theo over: "Come look at this."',
+   '12:07:50 · In the stairwell, you shoved him down the stairs.',
+   '12:08:05 · Back through the stair door and up six floors.',
+   '12:11 · Came out of the restroom hallway, out of breath, and told Cass you\'d been throwing up.'],
+  cover:'Say you were in the empty server closet off the restroom hallway from 12:03 until about 12:11, pushing a fix for the login crash from your laptop. The deploy log shows a fix went live at 12:07. Point at Elena (she wanted Theo gone as CEO), Dev (Theo fired him yesterday) and Sam (he owed Theo money).',
+  knows:['Elena told Theo at 11:45, at the bar: "Monday\'s board meeting will go my way."','Theo fired Dev yesterday, and Dev came to the party anyway.','Sam borrowed $40,000 from Theo last year and hasn\'t paid back a cent.'],
+  goal:'Don\'t get caught. You win if the group accuses anyone but you. You may lie as much as you like.',
+  a2:['If anyone asks about the stairs, say anyone could use them. Jules disappeared too, and she left the party in the elevator.','Say the 12:07 deploy proves you were at your laptop.'],
+  a3:['If the deploy log comes up, say you always schedule fixes, it\'s "best practice." Then say you were still in the server closet watching it go live.','If anyone says you were out of breath at 12:11, say you\'d been sick. Point out Jules was missing for ages too.']},
+ {id:'elena',name:'Elena Voss',who:'The investor. Owns a big piece of Encore',
+  intro:'Elena Voss. I put four million dollars into this company when it was two kids and a whiteboard. Tonight that bet paid off.',
+  secret:'You were going to remove Theo as CEO at Monday\'s board meeting and hire Dev back to run engineering. Tonight you and Dev were quietly planning it.',
+  night:['11:45 · Told Theo at the bar: "Monday\'s board meeting will go my way."','12:05 to 12:10 · With Dev at the photo booth in the loft, talking business between strips.','12:15 · Rode down with everyone after word came up that something was wrong.'],
+  cover:'Say the board meeting is about "growth plans." Keep the plan to replace Theo secret.',
+  knows:['Nadia found out something tonight. At about 11:50 you saw her reading her phone by the bar, white as a sheet.','Theo told you last week the patent was "handled." He wouldn\'t say how.','Dev was with you the whole time from 12:05 to 12:10.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The elevator camera shows you never left floor 6. Say so.','Ask: who\'s missing from the elevator camera but also missing from the party?'],
+  a3:['The photo booth strips show you and Dev at 12:06 and 12:08. Nobody can be in two places at once.','Theo told you at 11:55 that Nadia would "be fine, she\'ll land somewhere." You didn\'t know what he meant until now.']},
+ {id:'sam',name:'Sam Ortiz',who:'Theo\'s best friend and roommate. DJ for the night',
+  intro:'Sam Ortiz. Theo\'s roommate since college. He builds apps. I play records. Tonight I was supposed to play the best set of my life.',
+  secret:'You owe Theo $40,000 from a failed food truck. Last week he said he wanted it back by New Year\'s, or he\'d tell your parents.',
+  night:['11:55 to 12:12 · DJing, livestreaming the whole set.','12:12 · Theo still wasn\'t back. Texted him. No answer.','12:13 · Took the elevator down to the garage.','12:13:50 · Found him at the bottom of the stairs. Called 911.'],
+  cover:'Keep the $40,000 quiet. Say you and Theo were all good.',
+  knows:['At 12:03, from the decks, you saw Nadia say something to Cass at the bar and walk down the hallway toward the restrooms.','When you got to the garage, the trunk of Theo\'s car was open and the surprise box was gone.','At the bottom of the stairs there was a smashed framed record: a gold "#1" plaque. That was the surprise.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Your livestream recording proves you were on the decks the whole time, 11:55 to 12:12.','The stair door at the garage was closed when you got there. Theo couldn\'t have closed it after he fell.'],
+  a3:['The stair door on 6 is right next to the restrooms. Anyone "in the restroom" could have been in the stairs.','At 12:11 you saw Nadia come out of the restroom hallway with her sleeves pushed up, breathing hard.']},
+ {id:'jules',name:'Jules Park',who:'Head of marketing. Always filming',
+  intro:'Jules Park, marketing. If you\'ve seen an Encore ad, I made it. Tonight I filmed everything. Well, almost everything.',
+  secret:'A rival app offered you a job and you\'ve been sending them Encore\'s launch plans for a month. At 12:09 you went down to the lobby to meet their recruiter outside.',
+  night:['12:01 · Photo booth with Sam.','12:02 to 12:09 · Filming the party for socials, all over the loft.','12:09 · Elevator down to the lobby, filming yourself.','12:09:40 to 12:15 · Outside the front door with the recruiter. Kat at the security desk saw you go out.'],
+  cover:'Say you went down to the lobby to "get some air."',
+  knows:['Your party videos from 12:02 to 12:09 show Elena and Dev at the booth, Sam on the decks, Cass at the bar. You never caught Nadia once after 12:03.','Theo and Nadia had a tense whisper at 11:56, right before the countdown.','Dev was furious about being fired. He kept saying Theo "will get what\'s coming."'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The elevator camera shows you got in on floor 6 at 12:09. The crash was 12:07:50. Nobody runs up six floors in a minute.','Ask everyone to say exactly where they were at 12:07.'],
+  a3:['Kat can confirm you walked out the front door at 12:09:40 and stayed outside until everyone came down.','Ask Nadia how she pushed a fix at 12:07 if the log says it was scheduled at 11:52.']},
+ {id:'dev',name:'Dev Malik',who:'Encore\'s first engineer. Fired yesterday',
+  intro:'Dev Malik. I was employee number one. Yesterday Theo fired me by text. Tonight I came anyway. I still have the hoodie.',
+  secret:'You posted "some people will get what\'s coming" online last night. Tonight Elena offered you your job back, as soon as Theo was gone as CEO.',
+  night:['11:40 · Arrived uninvited.','12:05 to 12:10 · At the photo booth with Elena.','12:15 · Rode down with everyone after Sam called.'],
+  cover:'Say you came to "make peace." Delete nothing, but don\'t bring up the post.',
+  knows:['Nadia scheduled every fix. She once told you, "Never push by hand at a party."','Nadia was the only person Theo was scared of. He said she "could rebuild Encore from scratch over a weekend."','On launch night the fire stairs are the only way to get between floors off camera.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['You were in the booth with Elena at 12:06 and 12:08. The strips will prove it.','Theo was fit. Someone he trusted would have had to call him over. He wouldn\'t walk into a dark corner for a stranger.'],
+  a3:['A scheduled deploy runs by itself. It proves nothing about where the person who scheduled it was.','Elena told you at 12:07 that Nadia was "the problem nobody\'s solved yet." You thought she meant the board.']},
+ {id:'cass',name:'Cass Rivera',extra:true,who:'Bartender for the night',
+  intro:'Cass, bartender. I pour, I listen, I don\'t forget a face.',
+  secret:'You\'re a struggling actor and you\'ve been pitching yourself to Jules for an ad all night.',
+  night:['11:30 to 12:15 · Behind the bar.'],
+  cover:'Keep the pitching quiet.',
+  knows:['At 12:03 Nadia said "I feel sick" and walked toward the restrooms.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['From 12:03 to 12:11 you didn\'t see Nadia anywhere in the loft.'],
+  a3:['At 12:11 Nadia came back out of the hallway red-faced and breathing hard. She asked for water, not a ginger ale.']},
+ {id:'kat',name:'Kat Owens',extra:true,who:'Night security guard in the lobby',
+  intro:'Kat Owens, night security. I watch the lobby and the screens. Mostly I watch nothing.',
+  secret:'You were asleep at the desk from 11:50 until about 12:09.',
+  night:['12:09 · Woke up when the elevator dinged. Saw Jules go out the front door at 12:09:40.'],
+  cover:'Say you were watching the screens all night.',
+  knows:['The garage camera can\'t see the stair door. It never could. You\'ve complained about it for a year.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['The lobby stair door chirps when it opens. It didn\'t chirp all night.'],
+  a3:['Jules was outside the front door with someone from 12:09:40 until everyone came down after 12:15.']},
+ {id:'riley',name:'Riley Chen',extra:true,who:'The party photographer',
+  intro:'Riley, photographer. Two thousand photos tonight, give or take.',
+  secret:'You were selling party photos to a gossip account as you took them.',
+  night:['12:00 to 12:15 · Shooting the dance floor.'],
+  cover:'Don\'t mention the gossip account.',
+  knows:['The photo booth clock is synced to the internet. Its times are exact.'],
+  goal:'Clear your name and catch the killer.',
+  a2:['Your 12:05 shot of the whole loft shows everyone but Theo and Nadia.'],
+  a3:['Your 12:11 shot shows Nadia by the restroom hallway, one sneaker untied, hair stuck to her forehead.']}
+ ],
+ solution:[
+  ['Motive','Theo filed the patent for Nadia\'s matching code in his own name and planned to push her out on Monday. She learned it from a misdirected email at 11:50.'],
+  ['The stairs','The elevator camera shows only three rides: Theo down at 12:03, Jules to the lobby at 12:09, Sam down at 12:13. So the killer used the fire stairs. The garage camera shows the stair light spill at 12:06:40 (someone arriving), the crash at 12:07:50 and the spill again at 12:08:05 (someone leaving). Six floors take about three minutes.'],
+  ['Ruling people out','Sam is on his livestream, playing, until 12:12. Elena and Dev are in the photo booth at 12:06:12 and 12:08:30. Jules got into the elevator on floor 6 at 12:09, one minute after the killer left the garage, far too soon to have run up six floors. Nadia is the only one nobody saw between 12:03 and 12:11, and her "alibi," the 12:07 deploy, was scheduled at 11:52 to run by itself.'],
+  ['How it happened','At 12:03 Nadia slipped into the fire stairs by the restrooms and walked down to the garage. At 12:06:40 she opened the stair door and called Theo over. At 12:07:50 she pushed him down the stairs, went back up and came out of the restroom hallway at 12:11, out of breath, saying she had been sick.']]
+};
+
 Object.values(MYST).forEach(s=>s.adv=true);
 /* ---------- Murder Mystery: game ---------- */
 cfg.mystery=Object.assign({mode:'pass',story:'marlow',mins:15},cfg.mystery||{});
@@ -2977,9 +3153,77 @@ const VIS={
  text(v){return `<div class="v-phone"><div class="v-ph"><span class="v-av">?</span><b>${esc(v.from)}</b></div>${v.msgs.map((m,i)=>`<div class="v-msg ${m[0]}" style="animation-delay:${.4+i*1.3}s"><small>${esc(m[1])}</small><span>${esc(m[2])}</span></div>`).join('')}</div>`},
  receipt(v){return `<div class="v-rcpt">${v.rows.map((r,i)=>`<p style="animation-delay:${.2+i*.25}s"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></p>`).join('')}<div class="v-tear"></div></div>`}
 };
-function mmVis(e){const v=e&&e.v;if(!v)return '';
+function mmVis(e){const v=e&&e.v;if(!v)return '';if(v.k==='clip')return '<div class="v-box v-clip">'+CLIP.html(v)+'</div>';
   const body=v.k==='cctv'?VIS[v.s]():v.k==='map'?VIS.map():v.k==='photo'?VIS.car():v.k==='text'?VIS.text(v):v.k==='receipt'?VIS.receipt(v):'';
   return body?`<div class="v-box v-${v.k}">${body}</div>`:''}
+/* ---------- Evidence footage (realistic AI clips) ----------
+   CLIP.html(c) -> markup for one clip, or a content-warning card first.
+   c = {src, look:'cctv'|'body'|'news'|'intv'|'phone', cam, t0:'YYYY-MM-DDTHH:MM:SS',
+        name, sub, head, ticker, warn, poster, v916}
+   CLIP.level() -> 'pg' | 'intense'   (saved in localStorage ptp.mmLevel)
+   CLIP.picker() -> settings markup for the PG-13 / Intense choice.
+   One delegated listener handles play, clocks, warnings and the picker. */
+const CLIP=(()=>{
+  const K='ptp.mmLevel',seen=new Set();
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const level=()=>{try{return localStorage.getItem(K)==='intense'?'intense':'pg'}catch(e){return 'pg'}};
+  const setLevel=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+  const pad=n=>String(n).padStart(2,'0');
+  // c.clock = [[videoSec, clockSec, label?], ...] for time-lapse footage; default is real time
+  function clockAt(map,v){if(!map)return [Math.floor(v),''];let i=0;while(i<map.length-1&&map[i+1][0]<=v)i++;
+    const a=map[i],b=map[i+1];const s=b?a[1]+(b[1]-a[1])*Math.min(1,(v-a[0])/(b[0]-a[0])):a[1]+(v-a[0]);return [Math.floor(s),a[2]||''];}
+  function clock(look,t0,sec){
+    const d=new Date((t0?Date.parse(t0):Date.now())+sec*1000);
+    const D=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear(),T=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+    if(look==='body')return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' T'+T;
+    if(look==='phone'){let h=d.getHours()%12||12;return h+':'+pad(d.getMinutes())+' '+(d.getHours()<12?'AM':'PM')}
+    return D+'  '+T;
+  }
+  function chrome(c){
+    const ck='<span class="tx ck" data-look="'+c.look+'" data-t0="'+esc(c.t0||'')+'"'+(c.clock?' data-map="'+esc(JSON.stringify(c.clock))+'"':'')+'>'+clock(c.look,c.t0,0)+'</span>';
+    switch(c.look){
+      case 'cctv':return '<div class="scan"></div><div class="vig"></div><div class="ov"><span class="tx tl rec">'+esc(c.cam||'CAM 01')+'</span>'+ck.replace('tx ck','tx tr ck')+'<span class="tx bl rt">'+esc(c.clock&&c.clock[0][2]||c.sub||'')+'</span></div>';
+      case 'body':return '<div class="vig"></div><div class="ov">'+ck.replace('tx ck','tx tr ck')+'<span class="tx br">'+esc(c.cam||'BWC-0417')+'</span></div>';
+      case 'news':return '<div class="ov"><span class="live">LIVE</span><span class="bug">'+esc(c.cam||'WREN 4')+'</span><div class="lt"><b>BREAKING</b><span>'+esc(c.head||'')+'</span></div><div class="tick"><i>'+esc(c.ticker||'')+'</i></div></div>';
+      case 'intv':return '<div class="vig"></div><div class="ov"><div class="lb t"></div><div class="lb b"></div><div class="name"><b>'+esc(c.name||'')+'</b><small>'+esc(c.sub||'')+'</small></div></div>';
+      case 'phone':return '<div class="ov">'+ck.replace('tx ck','tx tr ck')+'<span class="tx bl">'+esc(c.sub||'')+'</span></div>';
+    }
+    return '';
+  }
+  function player(c){
+    const lbl={cctv:'Play camera footage',body:'Play body camera',news:'Play news clip',intv:'Play interview',phone:'Play phone video'}[c.look]||'Play clip';
+    return '<div class="cx cx-'+c.look+(c.v916||c.look==='phone'?' v916':'')+'" data-cx>'+
+      '<video playsinline webkit-playsinline preload="metadata" src="'+esc(c.src)+'"'+(c.poster?' poster="'+esc(c.poster)+'"':'')+'></video>'+
+      '<div class="grain"></div>'+chrome(c)+
+      '<button class="gate" type="button" data-cx-play><span class="pl"></span>'+lbl+'<small>Sound on</small></button>'+'</div>';
+  }
+  function html(c){
+    if(c.warn&&!seen.has(c.src))
+      return '<div class="cxw" data-cxw="'+esc(encodeURIComponent(JSON.stringify(c)))+'"><h4>Content warning</h4><p>'+esc(c.warn)+'</p>'+
+        '<div class="row"><button type="button" data-cxw-skip>Skip, read it</button><button type="button" class="go" data-cxw-go>Watch</button></div></div>';
+    return player(c);
+  }
+  function picker(){
+    const v=level(),o=(val,t,s)=>'<label><input type="radio" name="cxlvl" value="'+val+'"'+(v===val?' checked':'')+'><span><b>'+t+'</b><small>'+s+'</small></span></label>';
+    return '<div class="cxlvl">'+o('pg','PG-13','Animated evidence, like now')+o('intense','Intense','Realistic footage, with a warning first')+'</div>';
+  }
+  if(typeof document!=='undefined'){
+    document.addEventListener('click',e=>{
+      const p=e.target.closest('[data-cx-play]');
+      if(p){const box=p.closest('[data-cx]'),v=box.querySelector('video');box.classList.remove('ended');box.classList.add('playing');v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play()});return}
+      const w=e.target.closest('[data-cxw]');
+      if(w&&e.target.closest('[data-cxw-go]')){const c=JSON.parse(decodeURIComponent(w.dataset.cxw));seen.add(c.src);w.outerHTML=player(c);return}
+      if(w&&e.target.closest('[data-cxw-skip]')){w.innerHTML='<p style="margin:0;font-size:13px;opacity:.7">Clip skipped. The written description below has everything you need.</p>';return}
+    });
+    document.addEventListener('change',e=>{if(e.target.name==='cxlvl')setLevel(e.target.value)});
+    document.addEventListener('timeupdate',e=>{const v=e.target;if(v.tagName!=='VIDEO')return;const box=v.closest('[data-cx]');if(!box)return;
+      box.querySelectorAll('.ck').forEach(ck=>{const m=ck.dataset.map?JSON.parse(ck.dataset.map):null,[sec,lab]=clockAt(m,v.currentTime);
+        ck.textContent=clock(ck.dataset.look,ck.dataset.t0,sec);const rt=box.querySelector('.rt');if(m&&rt)rt.textContent=lab})},true);
+    document.addEventListener('ended',e=>{const box=e.target.closest&&e.target.closest('[data-cx]');if(box){box.classList.remove('playing');box.classList.add('ended')}},true);
+  }
+  return {html,player,picker,level,setLevel};
+})();
+
 /* ---------- Murder Mystery: advanced stories, cinematic layer synced across phones ---------- */
 const ACTN={1:'Who are you?',2:'The evidence',3:'The last clues'};
 const mmAdv=()=>!!(MM&&mmS(MM.s).adv);
@@ -3017,7 +3261,7 @@ const cEvidence=(list,n,guest)=>mmCine(async(el,W)=>{
   for(let i=0;i<list.length;i++){const e=list[i];
     el.innerHTML=`<div class="c-card${e.v?' has-v':''}"><p class="c-lab">Evidence ${n}.${i+1}</p><h2 class="c-et"></h2>${mmVis(e)}<p class="c-ed c-late">${esc(e.d)}</p></div>`;
     tone(196,.25,.12,'triangle');await W(700);el.querySelectorAll('svg').forEach(v=>{try{v.setCurrentTime(0)}catch(x){}});await mmType(el.querySelector('.c-et'),e.t,W,50);el.classList.add('go');
-    await W(Math.min(e.v?16000:8000,(e.v&&e.v.k==='cctv'?9000:e.v?4500:1800)+e.d.length*32));el.classList.add('flipout');await W(450);el.classList.remove('go','flipout')}
+    await W(Math.min(e.v?(e.v.k==='clip'?70000:16000):8000,(e.v&&e.v.k==='clip'?(e.v.dur||15)*1000+5000:e.v&&e.v.k==='cctv'?9000:e.v?4500:1800)+e.d.length*32));el.classList.add('flipout');await W(450);el.classList.remove('go','flipout')}
   if(guest){el.innerHTML=`<p class="c-kick">Your booklet</p><h1 class="c-title">Act ${['','I','II','III'][n]} unlocked</h1><p class="c-sub">You just remembered something. Read it before you say a word.</p>`;el.classList.add('go');mmThud();await W(2400)}});
 const cFlash=(c,n)=>mmCine(async(el,W)=>{
   el.classList.add('sepia');
