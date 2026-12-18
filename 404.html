@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Party Games</title><meta http-equiv="refresh" content="3;url=/pass-the-phone/">
+<title>Party Games</title>
 <style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#161c1a;color:#e3e2da;font:17px/1.5 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}h1{font-size:44px;letter-spacing:-.04em;margin:0 0 6px}a{display:inline-block;margin-top:18px;background:#9fc7b8;color:#0f1513;padding:14px 22px;border-radius:16px;font-weight:700;text-decoration:none}</style></head>
-<body><div><div style="font-size:54px">🎲</div><h1>Wrong room.</h1><p>That page isn't here. Taking you back to the games.</p><a href="/pass-the-phone/">Back to Party Games</a></div>
-<script>setTimeout(()=>location.replace('/pass-the-phone/'+location.hash),1200)</script></body></html>
+<body><div><div style="font-size:54px">🎲</div><h1>Wrong room.</h1><p>That page isn't here. Taking you back to the games.</p><a id="b" href="/">Back to Party Games</a></div>
+<script>const root=location.hostname.endsWith('github.io')?'/pass-the-phone/':'/';document.getElementById('b').href=root;setTimeout(()=>location.replace(root+location.hash),1200)</script></body></html>
