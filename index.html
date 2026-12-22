@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797577499">
+<meta name="ptp-version" content="1797924117">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -317,6 +317,7 @@ button:not(.tile):not(:disabled):active,.btn:active{transform:scale(.97)}
 .gh-keys li{display:flex;flex-direction:column;gap:2px;border-top:1px dashed color-mix(in srgb,var(--ink) 22%,transparent);padding-top:8px}
 .gh-keys span{font-size:13px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .gh-keys b{font-size:19px;color:var(--ink)}.gh-keys small{color:var(--mute);font-size:13px}
+.gh-film{margin:12px 0}.gh-film .grain{display:none}.gh-film .gate{background:rgba(0,0,0,.35)}
 .gh-story summary{color:var(--acc);font-weight:700;cursor:pointer}.gh-story p,.gh-tell{line-height:1.5;margin:8px 0 0}
 .gh-open{background:var(--card);border-radius:20px;padding:22px 20px;font-family:"DM Serif Display",Georgia,serif;font-size:21px;line-height:1.45;box-shadow:0 0 50px rgba(125,255,196,.10)}
 .gh-open p{margin:0}
@@ -3190,7 +3191,7 @@ const CLIP=(()=>{
     return '';
   }
   function player(c){
-    const lbl={cctv:'Play camera footage',body:'Play body camera',news:'Play news clip',intv:'Play interview',phone:'Play phone video'}[c.look]||'Play clip';
+    const lbl={cctv:'Play camera footage',body:'Play body camera',news:'Play news clip',intv:'Play interview',film:'Watch how it happened',phone:'Play phone video'}[c.look]||'Play clip';
     return '<div class="cx cx-'+c.look+(c.v916||c.look==='phone'?' v916':'')+'" data-cx>'+
       '<video playsinline webkit-playsinline preload="metadata" src="'+esc(c.src)+'"'+(c.poster?' poster="'+esc(c.poster)+'"':'')+'></video>'+
       '<div class="grain"></div>'+chrome(c)+
@@ -3674,8 +3675,12 @@ const ghResult=(S,st)=>{const e=st.end,team=S.m==='team';
   if(e.won)return team?`<p class="k gh-k">Solved with ${st.q} question${st.q===1?'':'s'}</p><p class="disp gh-title">${GHTITLES.find(([n])=>st.q<=n)[1]}</p><p class="mute">The ghost can finally rest. Everyone wins, the ghost too.</p>`:`<p class="k gh-k">Case closed</p><p class="disp gh-title">${esc(e.w)} solved it</p><p class="mute">${esc(e.w)} and the ghost win.</p>`;
   const b=Object.entries(st.best).sort((p,q)=>q[1]-p[1]);
   return `<p class="k gh-k">Unsolved</p><p class="disp gh-title">The ghost haunts you forever</p>${!team&&b.length?`<p class="mute">Closest: <b>${esc(b[0][0])}</b> with ${b[0][1]} of 5.</p>`:''}`};
+/* filmed replays: media/dg/ID.mp4 + ID.jpg. Only on the reveal, they give everything away */
+const GHCLIPS=['pickle','friday'];
+const ghClip=C=>GHCLIPS.includes(C.id)?`<div class="gh-film">${CLIP.html({look:'film',src:`media/dg/${C.id}.mp4`,poster:`media/dg/${C.id}.jpg`})}</div>`:'';
+document.addEventListener('error',e=>{const f=e.target.closest&&e.target.tagName==='VIDEO'&&e.target.closest('.gh-film');if(f)f.remove()},true);
 const ghRevealHTML=(S,st)=>{const C=GHCARDS.find(c=>c.id===st.end.c)||ghCard(S);
-  return `${ghResult(S,st)}<div class="secret gh-card"><p class="k">How ${esc(S.gh)} died</p><h2>${esc(C.title)}</h2><ul class="gh-keys">${GHKEYS.map(([k,l])=>`<li><span>${l}</span><b>${esc(C[k][0])}</b></li>`).join('')}</ul><p class="gh-tell">${esc(C.story)}</p></div>`};
+  return `${ghResult(S,st)}<div class="secret gh-card"><p class="k">How ${esc(S.gh)} died</p><h2>${esc(C.title)}</h2>${ghClip(C)}<ul class="gh-keys">${GHKEYS.map(([k,l])=>`<li><span>${l}</span><b>${esc(C[k][0])}</b></li>`).join('')}</ul><p class="gh-tell">${esc(C.story)}</p></div>`};
 function ghReveal(){
   const S=GH,st=ghState(S);GHV='end';if(st.end.won){ding();haptic(true)}
   show(`<div class="full">${ghRevealHTML(S,st)}<p class="mute">Ghost, read the story out loud.</p>${S.key==='ptp.gh'?'<button data-a="again">Play again, new ghost</button><button class="ghost" data-a="nav" data-v="ghost">Change settings</button>':'<button class="ghost" data-a="home">Open the games</button>'}</div>`,'ghost');
