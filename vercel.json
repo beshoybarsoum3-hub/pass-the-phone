@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/.well-known/change-password", "destination": "/?account=password", "permanent": false }
+  ]
+}
