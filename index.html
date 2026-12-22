@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797926174">
+<meta name="ptp-version" content="1797926397">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -757,6 +757,33 @@ body[data-ghn=left] .ghn-h b,body[data-ghn=right] .ghn-h b{font-size:14px;letter
 .cxlvl label:has(input[value=intense]:checked){background:#1a0f0f;color:#ffb3a8;border-color:#ffb3a8}
 
 .v-clip{border-radius:10px}
+/* ---------- Needle Drop ---------- */
+.nd{display:flex;flex-direction:column;gap:14px;padding:4px 0 20px;overflow-x:clip}
+.nd-head{display:flex;align-items:center;min-height:36px;margin-top:-50px;padding-right:100px}
+.nd-ask{font-size:clamp(28px,8.4vw,40px);text-align:center;text-wrap:balance}
+.nd-deck{position:relative;width:min(68vw,270px);margin:4px auto 6px;padding-right:0}
+.nd-ring{--p:0;aspect-ratio:1;border-radius:50%;padding:7px;background:conic-gradient(var(--acc) calc(var(--p)*360deg),rgba(255,246,228,.18) 0)}
+.nd-vinyl{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,246,228,.16) 13%,transparent 19% 58%,rgba(255,246,228,.16) 63%,transparent 69%),repeating-radial-gradient(circle,#120e3a 0 3px,#1e1950 3px 4px);animation:ndspin 2.4s linear infinite paused}
+.nd-ring.spin .nd-vinyl{animation-play-state:running}
+@keyframes ndspin{to{transform:rotate(360deg)}}
+.nd-label{width:42%;aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;overflow:hidden;font:400 clamp(38px,12vw,54px)/1 var(--disp)}
+.nd-label img{width:100%;height:100%;object-fit:cover;display:block}
+.nd-arm{position:absolute;top:-6px;right:-34px;width:32%;transform-origin:70% 12%;transform:rotate(-13deg);transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.nd-ring.spin+.nd-arm{transform:rotate(4deg)}
+.nd .nd-pp{background:var(--ink);color:var(--on);align-self:center;min-width:190px;gap:10px;justify-content:center}
+.nd #ndmore,.nd-peek{align-self:center}
+.nd [hidden]{display:none}
+.nd-peek{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.nd-msg{text-align:center;color:var(--mute)}.nd-msg:empty{display:none}.nd-msg a{color:var(--ink)}
+.nd-ans{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}.nd-ans h2{overflow-wrap:anywhere;text-wrap:balance}.nd-ans p{font-size:18px}
+.nd-ans a{color:var(--mute);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.nd-solo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.nd-solo span{background:var(--card);border-radius:14px;padding:8px 14px}.nd-solo b{font-family:var(--disp);font-weight:400;font-size:20px;color:var(--acc);margin-left:6px}
+.nd input[type=search]{flex:none;width:100%;height:52px;-webkit-appearance:none;appearance:none}
+.nd-list{display:flex;flex-direction:column;gap:6px}.nd-list .lab{margin-top:10px}
+.nd-row{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left;background:var(--card);color:var(--ink);padding:9px 16px;min-height:58px;line-height:1.25}
+.nd-row b{font-size:17px}.nd-row span{font-size:14px;font-weight:500;color:var(--mute)}
+.nd-row.done{opacity:.55}
+@media (prefers-reduced-motion:reduce){.nd-vinyl{animation:none}.nd-arm{transition:none}}
 /* accounts */
 .acbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 12px 12px 16px}
 .acbar div{flex:1;font-size:14px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}.acbar b{display:block;font-size:16px;color:var(--ink)}
@@ -872,7 +899,7 @@ forehead:{bg:'#ff3f8e',card:'#ff6aa8',ink:'#23001a',mute:'#5e0b3a',acc:'#23001a'
 };
 function theme(id){const t=THEMES[id]||THEMES.home,r=document.documentElement;r.dataset.g=id;for(const k of ['bg','card','ink','mute','acc','on'])r.style.setProperty('--'+k,t[k]);r.style.setProperty('--disp',`"${t.disp}"`);r.style.setProperty('--deco',t.deco);r.style.colorScheme=t.light||['faker','potato','forehead','gibberish','mystery'].includes(id)?'light':'dark';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg}
 let menu=false;
-function show(html,id,keep){clearTimers();document.body.classList.remove('ghd');acts={};const ex=$('#exit');ex.hidden=menu;document.body.classList.toggle('ingame',!menu);ex.classList.remove('sure');ex.textContent='✕ Exit';menu=false;const y=window.scrollY;if(id)theme(id);app.innerHTML=html;window.scrollTo(0,keep?y:0)}
+function show(html,id,keep){clearTimers();ndHush();document.body.classList.remove('ghd');acts={};const ex=$('#exit');ex.hidden=menu;document.body.classList.toggle('ingame',!menu);ex.classList.remove('sure');ex.textContent='✕ Exit';menu=false;const y=window.scrollY;if(id)theme(id);app.innerHTML=html;window.scrollTo(0,keep?y:0)}
 
 /* ================= games ================= */
 const GAMES=[
@@ -4841,6 +4868,798 @@ ${[0,1,2,3,4,5].map(i=>{const c=i%2,r=Math.floor(i/2),x=44+c*58,y=14+r*20,open=i
 <g transform="rotate(-8 160 50)"><text x="162" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="30" fill="#ff4d6d" stroke="#1b0a2b" stroke-width="3" paint-order="stroke">✕</text></g></svg>`;
 GAMES.push({id:'feud',name:'Poll Position',min:2,max:24,tag:'Guess what everyone else said. Top answers only.',
  how:['Split into two teams. Each round has one question, like "Name something people lose all the time", and a board of the most popular answers.','Face-off: one player from each team. The first to slap the table answers. Higher on the board wins, and that team can play the question or pass it.','The playing team takes turns guessing, one person at a time. Every answer you find adds to the bank. A wrong answer is a strike.','Three strikes and the other team gets one guess to steal the whole bank. Find every answer and the bank is yours. The last round counts double.']});
+
+/* ---------- Needle Drop: songs (Apple track id|title|artist) ---------- */
+const NDSONGS={
+"Y2K & 2000s":`
+268284600|...Baby One More Time|Britney Spears
+267954487|Oops!... I Did It Again|Britney Spears
+251948354|Toxic|Britney Spears
+372647101|Womanizer|Britney Spears
+990422391|Circus|Britney Spears
+1635637376|Gimme More|Britney Spears
+303171368|Bye Bye Bye|*NSYNC
+303095646|It's Gonna Be Me|*NSYNC
+283567164|I Want It That Way|Backstreet Boys
+533020725|Everybody (Backstreet's Back)|Backstreet Boys
+1308542773|Genie in a Bottle|Christina Aguilera
+965879736|Beautiful|Christina Aguilera
+266809802|Say My Name|Destiny's Child
+217363250|Survivor|Destiny's Child
+201274644|Crazy in Love|Beyoncé ft. JAŸ-Z
+296790943|Irreplaceable|Beyoncé
+296016893|Halo|Beyoncé
+296016899|Single Ladies (Put a Ring on It)|Beyoncé
+296016892|If I Were a Boy|Beyoncé
+1441154437|Umbrella|Rihanna ft. JAŸ-Z
+1440867324|Pon de Replay|Rihanna
+1472000531|SOS|Rihanna
+1441154439|Don't Stop the Music|Rihanna
+1441154571|Disturbia|Rihanna
+1441154580|Take a Bow|Rihanna
+1817217063|Hips Don't Lie|Shakira ft. Wyclef Jean
+188261029|Whenever, Wherever|Shakira
+1770929777|She Wolf|Shakira
+1440818665|Poker Face|Lady Gaga
+1440818653|Just Dance|Lady Gaga ft. Colby O'Donis
+1476095084|Bad Romance|Lady Gaga
+1440818663|Paparazzi|Lady Gaga
+1440818656|LoveGame|Lady Gaga
+715891620|I Kissed a Girl|Katy Perry
+715891658|Hot N Cold|Katy Perry
+1452859410|Love Story|Taylor Swift
+1452859427|You Belong with Me|Taylor Swift
+1445007713|Party in the U.S.A.|Miley Cyrus
+1440632860|The Climb|Miley Cyrus
+1549921503|See You Again|Miley Cyrus
+275765380|Since U Been Gone|Kelly Clarkson
+275765399|Because of You|Kelly Clarkson
+301664592|My Life Would Suck Without You|Kelly Clarkson
+315025823|Complicated|Avril Lavigne
+315025826|Sk8er Boi|Avril Lavigne
+356980430|Girlfriend|Avril Lavigne
+315025828|I'm with You|Avril Lavigne
+1440865959|A Thousand Miles|Vanessa Carlton
+430514893|Unwritten|Natasha Bedingfield
+1429194116|Pocketful of Sunshine|Natasha Bedingfield
+1440745635|Bubbly|Colbie Caillat
+303682849|Bleeding Love|Leona Lewis
+1440891171|Mr. Brightside|The Killers
+1122773680|Viva la Vida|Coldplay
+1122782283|Yellow|Coldplay
+1122776156|Clocks|Coldplay
+1123076826|Fix You|Coldplay
+1440851719|This Love|Maroon 5
+1440851722|She Will Be Loved|Maroon 5
+1440850458|Makes Me Wonder|Maroon 5
+1440889785|Apologize|OneRepublic
+821031488|How to Save a Life|The Fray
+301537185|You Found Me|The Fray
+1161539476|Boulevard of Broken Dreams|Green Day
+1440749374|Sugar, We're Goin Down|Fall Out Boy
+6789737479|Dirty Little Secret|The All-American Rejects
+6808272867|Gives You Hell|The All-American Rejects
+1442825350|Hey There Delilah|Plain White T's
+63816165|Bad Day|Daniel Powter
+714601673|You're Beautiful|James Blunt
+277635828|I'm Yours|Jason Mraz
+1558743916|Drops of Jupiter|Train
+425320500|Hey, Soul Sister|Train
+214475478|How You Remind Me|Nickelback
+590431785|In the End|LINKIN PARK
+590423552|Numb|LINKIN PARK
+1440666111|Bring Me to Life|Evanescence
+1450030115|The Middle|Jimmy Eat World
+712721787|Stacy's Mom|Fountains Of Wayne
+1774799818|Hey Ya!|Outkast
+1536682928|Ms. Jackson|Outkast
+386153478|Yeah!|USHER ft. Lil Jon & Ludacris
+1765605482|Burn|USHER
+1440903439|Lose Yourself|Eminem
+1440821643|Without Me|Eminem
+1440906589|The Real Slim Shady|Eminem
+1440723552|Stan|Eminem ft. Dido
+1440723744|Mockingbird|Eminem
+1440877090|In da Club|50 Cent
+1444007299|Candy Shop|50 Cent ft. Olivia
+1440735156|Hot in Herre|Nelly
+1440735612|Dilemma|Nelly ft. Kelly Rowland
+1440763833|Gold Digger|Kanye West ft. Jamie Foxx
+1442846328|Stronger|Kanye West
+1441410309|Heartless|Kanye West
+1440932018|Empire State of Mind|JAY-Z ft. Alicia Keys
+275496141|Low|Flo Rida ft. T-Pain
+1826847228|Right Round|Flo Rida ft. Kesha
+1443190324|Crank That (Soulja Boy)|Soulja Boy
+1444005356|Kiss Me Thru the Phone|Soulja Boy ft. Sammie
+1444055863|Smack That|Akon ft. Eminem
+1444055876|Don't Matter|Akon
+1556722419|Buy U a Drank|T-Pain ft. Yung Joc
+1258981728|Whatever You Like|T.I.
+1258981727|Live Your Life|T.I. ft. Rihanna
+1440738657|Lollipop|Lil Wayne ft. Static Major
+257524515|Let Me Love You|Mario
+1440783502|So Sick|Ne-Yo
+1440757476|Because of You|Ne-Yo
+1445834188|Miss Independent|Ne-Yo
+267264889|With You|Chris Brown
+1634925060|Forever|Chris Brown
+267264869|Kiss Kiss|Chris Brown ft. T-Pain
+268314585|No Air|Jordin Sparks & Chris Brown
+275820157|Beautiful Girls|Sean Kingston
+312051360|Fire Burning|Sean Kingston
+294461792|No One|Alicia Keys
+6773483556|Fallin'|Alicia Keys
+1714012402|If I Ain't Got You|Alicia Keys
+1476731889|We Belong Together|Mariah Carey
+190849540|Jenny from the Block|Jennifer Lopez ft. Jadakiss & Styles P
+6806436964|Promiscuous|Nelly Furtado ft. Timbaland
+6806437217|Say It Right|Nelly Furtado
+1440781293|I'm Like a Bird|Nelly Furtado
+6806436962|Maneater|Nelly Furtado
+400946435|SexyBack|Justin Timberlake ft. Timbaland
+252606592|Cry Me a River|Justin Timberlake
+252606598|Rock Your Body|Justin Timberlake
+400946439|My Love|Justin Timberlake ft. T.I.
+1619001616|Fergalicious|Fergie ft. will.i.am
+1440659919|Big Girls Don't Cry|Fergie
+1619001760|Glamorous|Fergie ft. Ludacris
+1619001756|London Bridge|Fergie
+1440769310|I Gotta Feeling|Black Eyed Peas
+1443060256|Boom Boom Pow|Black Eyed Peas
+1615142635|Where Is the Love?|Black Eyed Peas
+1440632597|My Humps|Black Eyed Peas
+1440632348|Pump It|Black Eyed Peas
+1894115226|Don't Cha|The Pussycat Dolls & Busta Rhymes
+1894116280|Buttons|The Pussycat Dolls
+1450065538|When I Grow Up|The Pussycat Dolls
+316742052|Temperature|Sean Paul
+1652782418|Get Busy|Sean Paul
+1449315876|It Wasn't Me|Shaggy ft. Ricardo Ducent
+326644034|Replay|Iyaz
+1440783289|Fireflies|Owl City
+1852627148|TiK ToK|Kesha
+1445002842|Down|Jay Sean
+1459185350|Get the Party Started|P!nk
+6793253949|So What|P!nk
+604742152|Who Knew|P!nk
+1741403966|Crazy|Gnarls Barkley
+1422677781|Rehab|Amy Winehouse
+1545382295|Chasing Pavements|Adele
+1440817530|Family Affair|Mary J. Blige
+724693357|Suddenly I See|KT Tunstall
+1440746199|Mercy|Duffy
+726320692|Can't Get You Out of My Head|Kylie Minogue
+1814131969|Year 3000|Jonas Brothers
+1814619125|Burnin' Up|Jonas Brothers
+1814619567|S.O.S.|Jonas Brothers
+1440915195|Beautiful Soul|Jesse McCartney`,
+"2010s pop":`
+626205216|Love On Top|Beyoncé
+780519961|Drunk in Love|Beyoncé ft. JAŸ-Z
+1460472036|Formation|Beyoncé
+1443062143|We Found Love|Rihanna ft. Calvin Harris
+1440896009|Only Girl (In the World)|Rihanna
+1444321282|Diamonds|Rihanna
+1440896000|What's My Name?|Rihanna ft. Drake
+1440924927|Work|Rihanna ft. Drake
+1440925067|Needed Me|Rihanna
+1440925284|Love On the Brain|Rihanna
+1440857424|Born This Way|Lady Gaga
+1434371887|Shallow|Lady Gaga & Bradley Cooper
+1476727675|Telephone|Lady Gaga ft. Beyoncé
+716602067|Firework|Katy Perry
+716192601|Teenage Dream|Katy Perry
+716602065|California Gurls|Katy Perry ft. Snoop Dogg
+716192614|Last Friday Night (T.G.I.F.)|Katy Perry
+1440871461|Roar|Katy Perry
+1440871474|Dark Horse|Katy Perry ft. Juicy J
+1440936016|Shake It Off|Taylor Swift
+1440935808|Blank Space|Taylor Swift
+1440935812|Style|Taylor Swift
+1440936028|Bad Blood|Taylor Swift
+1440935564|We Are Never Ever Getting Back Together|Taylor Swift
+1440935349|I Knew You Were Trouble.|Taylor Swift
+1440935562|22|Taylor Swift
+1440934255|Look What You Made Me Do|Taylor Swift
+1440934254|Delicate|Taylor Swift
+1468058171|Cruel Summer|Taylor Swift
+1468058173|Lover|Taylor Swift
+1692243280|Wrecking Ball|Miley Cyrus
+1691453303|We Can't Stop|Miley Cyrus
+726373148|Paradise|Coldplay
+829910927|A Sky Full of Stars|Coldplay
+1440859510|Moves Like Jagger|Maroon 5 ft. Christina Aguilera
+1440855562|Sugar|Maroon 5
+1381582728|Girls Like You|Maroon 5 ft. Cardi B
+1440806731|Payphone|Maroon 5 ft. Wiz Khalifa
+1440855552|Animals|Maroon 5
+1571176664|Memories|Maroon 5
+1440854619|Counting Stars|OneRepublic
+923691611|DJ Got Us Fallin' in Love|USHER ft. Pitbull
+1637717485|Love the Way You Lie|Eminem ft. Rihanna
+1445120597|Not Afraid|Eminem
+1440858784|The Monster|Eminem ft. Rihanna
+613867349|Good Feeling|Flo Rida
+613867346|Whistle|Flo Rida
+1440622264|On the Floor|Jennifer Lopez ft. Pitbull
+1154239184|Can't Stop the Feeling!|Justin Timberlake
+1634884847|Mirrors|Justin Timberlake
+592364996|Die Young|Kesha
+1852627379|We R Who We R|Kesha
+381237321|Your Love Is My Drug|Kesha
+1544491233|Rolling in the Deep|Adele
+1544491998|Someone Like You|Adele
+1544491988|Set Fire to the Rain|Adele
+1544494392|Hello|Adele
+1461478389|Sucker|Jonas Brothers
+1442897002|Dynamite|Taio Cruz
+943946671|Uptown Funk|Mark Ronson ft. Bruno Mars
+576670459|Just the Way You Are|Bruno Mars
+576655094|Grenade|Bruno Mars
+576655098|The Lazy Song|Bruno Mars
+573962551|Locked Out of Heaven|Bruno Mars
+573962555|When I Was Your Man|Bruno Mars
+581806439|Treasure|Bruno Mars
+1161504024|24K Magic|Bruno Mars
+1161504043|That's What I Like|Bruno Mars
+1193701392|Shape of You|Ed Sheeran
+1050204631|Thinking Out Loud|Ed Sheeran
+1193701400|Perfect|Ed Sheeran
+1193701328|Castle on the Hill|Ed Sheeran
+1050204626|Photograph|Ed Sheeran
+1472491703|Baby|Justin Bieber ft. Ludacris
+1440829610|Sorry|Justin Bieber
+1440829613|Love Yourself|Justin Bieber
+1440829606|What Do You Mean?|Justin Bieber
+1440650857|Boyfriend|Justin Bieber
+1440650961|Beauty and a Beat|Justin Bieber ft. Nicki Minaj
+505055781|What Makes You Beautiful|One Direction
+695318302|Story of My Life|One Direction
+695318301|Best Song Ever|One Direction
+914556579|Night Changes|One Direction
+1040171616|Drag Me Down|One Direction
+1442997912|Call Me Maybe|Carly Rae Jepsen
+1440818664|Royals|Lorde
+1440818672|Team|Lorde
+1429663163|Green Light|Lorde
+1440852549|Problem|Ariana Grande ft. Iggy Azalea
+1440852687|Break Free|Ariana Grande ft. Zedd
+1440835649|Side to Side|Ariana Grande ft. Nicki Minaj
+1568020292|Into You|Ariana Grande
+1440843916|Dangerous Woman|Ariana Grande
+1450334169|thank u, next|Ariana Grande
+1450334168|7 rings|Ariana Grande
+1399204228|no tears left to cry|Ariana Grande
+1450334170|break up with your girlfriend, i'm bored|Ariana Grande
+1440873126|Radioactive|Imagine Dragons
+1440873339|Demons|Imagine Dragons
+1411628233|Believer|Imagine Dragons
+1411629089|Thunder|Imagine Dragons
+974485474|Stressed Out|twenty one pilots
+974485805|Ride|twenty one pilots
+1125281487|Heathens|twenty one pilots
+435761212|Pumped Up Kicks|Foster the People
+1440754487|Somebody That I Used to Know|Gotye ft. Kimbra
+1754031516|Ho Hey|The Lumineers
+1623014090|Let Her Go|Passenger
+900672609|Take Me to Church|Hozier
+1441844542|All of Me|John Legend
+1440814425|Stay with Me|Sam Smith
+1763638898|I'm Not the Only One|Sam Smith
+735301552|Say Something|A Great Big World
+863835363|Happy|Pharrell Williams
+791354166|Blurred Lines|Robin Thicke ft. T.I. & Pharrell Williams
+617154366|Get Lucky|Daft Punk, Pharrell Williams & Nile Rodgers
+1445840683|Party Rock Anthem|LMFAO ft. Lauren Bennett & GoonRock
+1445840685|Sexy and I Know It|LMFAO
+1443158019|Sorry for Party Rocking|LMFAO
+693226464|Titanium|David Guetta ft. Sia
+1440872929|Wake Me Up|Avicii
+1440873108|Hey Brother|Avicii
+1440861976|Clarity|Zedd ft. Foxes
+1445043157|Stay|Zedd & Alessia Cara
+1444896450|The Middle|Zedd, Maren Morris & Grey
+1170699703|Closer|The Chainsmokers ft. Halsey
+1170699706|Don't Let Me Down|The Chainsmokers ft. Daya
+1207120448|Something Just Like This|The Chainsmokers & Coldplay
+1696639397|Lean On|Major Lazer ft. DJ Snake & MØ
+971262282|Where Are Ü Now|Skrillex, Diplo & Justin Bieber
+1055074640|Cheap Thrills|Sia
+882945383|Chandelier|Sia
+1321217032|Havana|Camila Cabello ft. Young Thug
+1468910018|Señorita|Shawn Mendes & Camila Cabello
+1440843848|Stitches|Shawn Mendes
+6812063232|Treat You Better|Shawn Mendes
+6812063229|There's Nothing Holdin' Me Back|Shawn Mendes
+1440892706|Mercy|Shawn Mendes
+1293229677|Attention|Charlie Puth
+1031416185|We Don't Talk Anymore|Charlie Puth ft. Selena Gomez
+966411602|See You Again|Wiz Khalifa ft. Charlie Puth
+410746673|Black and Yellow|Wiz Khalifa
+1447401620|Despacito|Luis Fonsi & Daddy Yankee
+1228739609|New Rules|Dua Lipa
+1228742329|IDGAF|Dua Lipa
+1450695739|bad guy|Billie Eilish
+1450695872|when the party's over|Billie Eilish
+1369380479|lovely|Billie Eilish & Khalid
+1440899467|ocean eyes|Billie Eilish
+1481418646|Without Me|Halsey
+1440880507|Bad at Love|Halsey
+1468166468|Old Town Road|Lil Nas X
+1498195354|Truth Hurts|Lizzo
+1150159755|Good as Hell|Lizzo
+1452619054|Someone You Loved|Lewis Capaldi
+1445949267|Sunflower|Post Malone & Swae Lee
+1477880561|Circles|Post Malone
+1373506170|rockstar|Post Malone ft. 21 Savage
+1440889023|Congratulations|Post Malone ft. Quavo
+1373506178|Psycho|Post Malone ft. Ty Dolla $ign
+1440858500|Can't Feel My Face|The Weeknd
+1440858495|The Hills|The Weeknd
+1440870375|Starboy|The Weeknd ft. Daft Punk
+1440872309|I Feel It Coming|The Weeknd ft. Daft Punk
+1440845641|Earned It|The Weeknd
+1440872304|Die For You|The Weeknd
+1440843974|Hotline Bling|Drake
+1440841384|One Dance|Drake ft. Wizkid & Kyla
+1406109863|God's Plan|Drake
+1406109901|In My Feelings|Drake
+1440820222|Started From the Bottom|Drake
+1440829630|Hold On, We're Going Home|Drake ft. Majid Jordan
+1440882165|HUMBLE.|Kendrick Lamar
+1421658123|SICKO MODE|Travis Scott
+1151481750|goosebumps|Travis Scott
+1440910489|Super Bass|Nicki Minaj
+1442868833|Starships|Nicki Minaj
+1781361804|Anaconda|Nicki Minaj
+1444896442|Bang Bang|Jessie J, Ariana Grande & Nicki Minaj
+1440808354|Price Tag|Jessie J ft. B.o.B
+1440809113|Domino|Jessie J
+1443825091|Fancy|Iggy Azalea ft. Charli XCX
+1368105797|Bodak Yellow|Cardi B
+1368105802|I Like It|Cardi B, Bad Bunny & J Balvin
+560097550|Thrift Shop|Macklemore & Ryan Lewis ft. Wanz
+560097694|Can't Hold Us|Macklemore & Ryan Lewis ft. Ray Dalton
+1440842851|Black Beatles|Rae Sremmurd ft. Gucci Mane
+1445306492|Panda|Desiigner
+1039540875|Trap Queen|Fetty Wap
+1039447863|679|Fetty Wap ft. Monty
+1445036897|Watch Me (Whip / Nae Nae)|Silentó
+1141509249|Cheerleader|Omi
+881629103|Rude|MAGIC!
+929826911|All About That Bass|Meghan Trainor
+929825616|Dear Future Husband|Meghan Trainor
+1089260138|NO|Meghan Trainor
+1634842634|Ex's & Oh's|Elle King
+1061182684|Fight Song|Rachel Platten
+443232565|Give Me Everything|Pitbull ft. Ne-Yo, Afrojack & Nayer
+1027167646|Timber|Pitbull & Kesha
+933984097|Fireball|Pitbull ft. John Ryan
+1443173519|Glad You Came|The Wanted
+1440502295|Come & Get It|Selena Gomez
+1537481282|Lose You to Love Me|Selena Gomez
+1440502296|Love You Like a Love Song|Selena Gomez & The Scene
+1440649311|Cool for the Summer|Demi Lovato
+1405228707|Sorry Not Sorry|Demi Lovato
+1440620921|Heart Attack|Demi Lovato
+1440651715|Give Your Heart a Break|Demi Lovato
+1087445213|Work from Home|Fifth Harmony ft. Ty Dolla $ign
+909767585|Worth It|Fifth Harmony ft. Kid Ink
+1016217388|Black Magic|Little Mix
+1164491471|Shout Out to My Ex|Little Mix
+486040195|We Are Young|Fun. ft. Janelle Monáe
+601186061|Some Nights|Fun.
+1440829820|Geronimo|Sheppard
+961298418|Shut Up and Dance|WALK THE MOON
+1022164261|Riptide|Vance Joy
+1440812085|Summertime Sadness|Lana Del Rey
+1440857081|Young and Beautiful|Lana Del Rey
+635016640|Sweater Weather|The Neighbourhood
+663097965|Do I Wanna Know?|Arctic Monkeys
+947999963|Budapest|George Ezra
+1331589486|Shotgun|George Ezra
+1081573445|7 Years|Lukas Graham
+1445144527|Gangnam Style|PSY
+1475930045|Dance Monkey|Tones And I
+467980724|A Thousand Years|Christina Perri
+511504020|Jar of Hearts|Christina Perri
+1440626764|Let It Go|Idina Menzel
+821412562|I Love It|Icona Pop ft. Charli XCX
+1440819532|Burn|Ellie Goulding
+1440845808|Love Me Like You Do|Ellie Goulding
+1445887622|Lights|Ellie Goulding
+1027563268|Rather Be|Clean Bandit ft. Jess Glynne
+1418704737|Rockabye|Clean Bandit ft. Sean Paul & Anne-Marie
+1436738923|Symphony|Clean Bandit ft. Zara Larsson
+1147252591|Say You Won't Let Go|James Arthur
+1326292867|Redbone|Childish Gambino
+1200868875|Location|Khalid
+1200868874|Young Dumb & Broke|Khalid
+1455151648|Talk|Khalid ft. Disclosure
+1440838488|The Less I Know the Better|Tame Impala
+1175094463|Makeba|Jain
+439618071|Sure Thing|Miguel`,
+"2020s pop":`
+1730410734|TEXAS HOLD 'EM|Beyoncé
+1636790292|CUFF IT|Beyoncé
+1630005854|BREAK MY SOUL|Beyoncé
+1762656732|Die With A Smile|Lady Gaga & Bruno Mars
+1792667005|Abracadabra|Lady Gaga
+1500952424|Rain On Me|Lady Gaga & Ariana Grande
+1649434293|Anti-Hero|Taylor Swift
+1524801580|cardigan|Taylor Swift
+1649435543|Karma|Taylor Swift
+1742057775|Fortnight|Taylor Swift ft. Post Malone
+1838810951|The Fate of Ophelia|Taylor Swift
+1838810953|Opalite|Taylor Swift
+1702906535|Flowers|Miley Cyrus
+1541088828|Midnight Sky|Miley Cyrus
+1621817894|I Ain't Worried|OneRepublic
+1590036021|Easy On Me|Adele
+1612867242|Leave the Door Open|Bruno Mars & Anderson .Paak
+1866732800|I Just Might|Bruno Mars
+1581087034|Shivers|Ed Sheeran
+1571330212|Bad Habits|Ed Sheeran
+1803412611|Azizam|Ed Sheeran
+1556170101|Peaches|Justin Bieber ft. Daniel Caesar & GIVĒON
+1556170100|Ghost|Justin Bieber
+1825994649|DAISIES|Justin Bieber
+1825994651|YUKON|Justin Bieber
+1537486846|positions|Ariana Grande
+1725878242|we can't be friends (wait for your love)|Ariana Grande
+1726293025|yes, and?|Ariana Grande
+1735414394|Too Sweet|Hozier
+1643168566|Unholy|Sam Smith & Kim Petras
+1642788728|I'm Good (Blue)|David Guetta & Bebe Rexha
+1538003843|Levitating|Dua Lipa
+1484636829|Don't Start Now|Dua Lipa
+1714502827|Houdini|Dua Lipa
+1689238922|Dance the Night|Dua Lipa
+1739659142|BIRDS OF A FEATHER|Billie Eilish
+1689239800|What Was I Made For?|Billie Eilish
+1564530710|Happier Than Ever|Billie Eilish
+1739659144|WILDFLOWER|Billie Eilish
+1739659140|LUNCH|Billie Eilish
+1559318719|MONTERO (Call Me By Your Name)|Lil Nas X
+1577414972|INDUSTRY BABY|Lil Nas X & Jack Harlow
+1586182264|THATS WHAT I WANT|Lil Nas X
+1634655870|About Damn Time|Lizzo
+1744452425|I Had Some Help|Post Malone ft. Morgan Wallen
+1499378607|Blinding Lights|The Weeknd
+1499386369|Save Your Tears|The Weeknd
+1770393194|Timeless|The Weeknd & Playboi Carti
+6814098030|NOKIA|Drake
+1511049970|Toosie Slide|Drake
+1781353929|Not Like Us|Kendrick Lamar
+1781270323|luther|Kendrick Lamar
+1781316884|squabble up|Kendrick Lamar
+1560735480|drivers license|Olivia Rodrigo
+1560735856|good 4 u|Olivia Rodrigo
+1560735847|deja vu|Olivia Rodrigo
+1694768031|vampire|Olivia Rodrigo
+1889992113|drop dead|Olivia Rodrigo
+1615585008|As It Was|Harry Styles
+1485802967|Watermelon Sugar|Harry Styles
+1485802970|Adore You|Harry Styles
+1615585006|Late Night Talking|Harry Styles
+1870984036|American Girls|Harry Styles
+1744253558|Espresso|Sabrina Carpenter
+1752214912|Please Please Please|Sabrina Carpenter
+1750307079|Taste|Sabrina Carpenter
+1631579019|Nonsense|Sabrina Carpenter
+1677892279|Feather|Sabrina Carpenter
+1819377511|Manchild|Sabrina Carpenter
+1737497080|Good Luck, Babe!|Chappell Roan
+1675173768|Pink Pony Club|Chappell Roan
+1698723221|HOT TO GO!|Chappell Roan
+1657869393|Kill Bill|SZA
+1658650499|Snooze|SZA
+1546390013|Good Days|SZA
+1574968888|STAY|The Kid LAROI & Justin Bieber
+1508562516|Heat Waves|Glass Animals
+1773452221|APT.|ROSÉ & Bruno Mars
+1724488124|Beautiful Things|Benson Boone
+1691699836|Lose Control|Teddy Swims
+1771020950|Bad Dreams|Teddy Swims
+1689825330|Stick Season|Noah Kahan
+1793663645|Ordinary|Alex Warren
+1820264150|Golden|HUNTR/X
+1817609509|Man I Need|Olivia Dean
+1817609507|So Easy (To Fall In Love)|Olivia Dean
+1838737598|WHERE IS MY HUSBAND!|RAYE
+1668176885|Escapism.|RAYE & 070 Shake
+1817499251|Midnight Sun|Zara Larsson
+1806614783|Stateside|PinkPantheress
+1656745398|Boy's a liar|PinkPantheress
+1786481197|back to friends|sombr
+1842444457|Dracula|Tame Impala
+1746042186|Messy|Lola Young
+1742275653|Stargazing|Myles Smith
+1770187510|Sailor Song|Gigi Perez
+1775581103|That's So True|Gracie Abrams
+1770861177|I Love You, I'm Sorry|Gracie Abrams
+1719661252|greedy|Tate McRae
+1779319634|Sports car|Tate McRae
+1507810181|you broke me first|Tate McRae
+1749591722|A Bar Song (Tipsy)|Shaboozey
+1818408858|Last Night|Morgan Wallen
+1844932150|Choosin' Texas|Ella Langley
+1486465101|Say So|Doja Cat
+1577637152|Kiss Me More|Doja Cat ft. SZA
+1573475829|Woman|Doja Cat
+1699832214|Paint The Town Red|Doja Cat
+1577636702|Need to Know|Doja Cat
+1486465107|Streets|Doja Cat
+1707937781|Agora Hills|Doja Cat
+1501739781|Savage|Megan Thee Stallion
+1622624618|First Class|Jack Harlow
+1715920580|Lovin On Me|Jack Harlow
+1596532400|Dynamite|BTS
+1627575769|Butter|BTS
+1762365714|Cupid|FIFTY FIFTY
+1610618872|abcdefu|GAYLE
+1559066401|Mood|24kGoldn ft. iann dior
+1568740033|Astronaut In The Ocean|Masked Wolf
+1614063459|Calm Down|Rema
+1699082734|Water|Tyla
+1486925302|Supalonely|BENEE ft. Gus Dapperton
+1497581631|Blueberry Faygo|Lil Mosey
+1508028869|ROCKSTAR|DaBaby ft. Roddy Ricch
+1874258775|What You Know Bout Love|Pop Smoke
+1594677760|We Don't Talk About Bruno|Encanto cast
+1581702085|Until I Found You|Stephen Sanchez
+6836234740|Glimpse of Us|Joji
+1604657975|Ceilings|Lizzy McAlpine
+1762679426|360|Charli xcx
+1739080645|Apple|Charli xcx
+1750469221|Guess|Charli xcx
+1743852427|Love Me Not|Ravyn Lenae
+1749616863|MILLION DOLLAR BABY|Tommy Richman
+1885055409|Folded|Kehlani
+1761678083|MUTT|Leon Thomas`,
+"Egyptian & Arabic":`
+1295177332|3 Daqat|Abu ft. Yousra
+1483038650|Habibi Ya Leil|Abu
+1759421981|Habeeby Leh|TUL8TE
+1759421966|Mateegy A3ady Aleiky|TUL8TE
+1828448343|Heseeny|TUL8TE
+1839480736|El Hob Gany|TUL8TE
+1828447931|Narein|TUL8TE
+6797577057|Garee2a Awy|TUL8TE
+1759421976|Leh Bnkhaby|TUL8TE
+1794759301|Qesm El Shakawy|TUL8TE
+1828448360|Shedeeny|TUL8TE
+1759422388|Eineeky Loon El Sama Belleil|TUL8TE
+1828448338|Habeeby Da|TUL8TE
+1759421986|Nafs El Kalam|TUL8TE
+1763742980|Layalina|TUL8TE
+6771043152|Nano|TUL8TE & Saint Levant
+6797577072|Haneish|TUL8TE & Elyanna
+1794082567|Kalamantina|Saint Levant & Marwan Moussa
+1675190510|Very Few Friends|Saint Levant
+1731364196|Deira|Saint Levant & MC Abdul
+1677048155|From Gaza, With Love|Saint Levant
+1834262075|Nari Nari Nari|Saint Levant
+1685235141|Nails|Saint Levant
+1743140340|Galbi|Saint Levant
+1792093192|Wazira|Saint Levant
+1779793813|Daloona|Saint Levant & 47SOUL
+1737514465|5am in Paris|Saint Levant
+1834262078|Do You Love Me?|Saint Levant & Fares Sokar
+1786651420|Exile|Saint Levant
+880940097|Tamally Maak|Amr Diab
+878251626|Nour El Ain|Amr Diab
+533091076|Amarain|Amr Diab
+1823922808|Khatfoony|Amr Diab ft. Jana Diab
+1599365493|El Leila|Amr Diab
+1599532428|Leily Nahary|Amr Diab
+1599585685|Wayah|Amr Diab
+880940096|El Alem Allah|Amr Diab
+1823923096|Baba|Amr Diab
+532924488|Heya Di|Tamer Hosny
+1599352384|180 Daraga|Tamer Hosny
+534449396|Nour Einy|Tamer Hosny
+322854854|Come Back to Me|Tamer Hosny
+1816235224|Maleket Gamal El Kon|Al Shami & Tamer Hosny
+1756739178|Wein|Al Shami
+1790094283|Doctor|Al Shami
+1730187300|Sabran|Al Shami
+1645863673|Basrah w Atooh|Cairokee
+1645863195|James Dean|Cairokee
+1589081629|Kan Lak Ma'aya|Cairokee
+1589081630|Ya Abyad Ya Eswed|Cairokee
+1624372885|Layla|Cairokee
+1627369175|Marboot Be Astek|Cairokee
+1266812283|Dinosaur|Cairokee
+1851322099|El Bakht|Wegz
+1851321784|Dorak Gai|Wegz
+6795346508|Amira|Wegz & Ash
+1591280474|Keify Keda|Wegz ft. Disco Misr
+1537248243|Salka|Hassan Shakosh ft. Wegz
+1496825130|Bent El Geran|Hassan Shakosh & Omar Kamal
+1630205955|Batal 3alam|Marwan Moussa
+1547081138|Sheraton|Marwan Moussa
+1636752911|Brazil|Afroto ft. Marwan Moussa
+1750470208|Free|Marwan Pablo
+1750470179|El Gemeza|Marwan Pablo
+1750471485|Ghaba|Marwan Pablo
+1348130389|Dari Ya Alby|Hamza Namira
+1544979653|Fady Shewaya|Hamza Namira
+1098154133|Cherophobia|Massar Egbari
+1445849806|Nehayat El Hakawy|Massar Egbari
+1633451308|El Youm El Helw Dah|Ahmed Saad
+1633108057|Wasa3 Wasa3|Ahmed Saad
+1698143337|Ya Layaly|Ahmed Saad ft. Ruby
+1609878382|Aleky Eyoun|Ahmed Saad
+878649215|Boshret Kheir|Hussain Al Jassmi
+1403389638|Number One|Mohamed Ramadan
+1448358571|Mafia|Mohamed Ramadan
+1599349097|Bum Bum|Mohamed Ramadan
+1474373951|Ensay|Saad Lamjarred & Mohamed Ramadan
+992389153|Lm3allem|Saad Lamjarred
+1361097791|Ghazali|Saad Lamjarred
+1421235406|Casablanca|Saad Lamjarred
+713933144|Inta Eyh|Nancy Ajram
+713764116|Ah W Noss|Nancy Ajram
+859141345|Ya Tabtab|Nancy Ajram
+1435611367|Badna Nwalee El Jaw|Nancy Ajram
+1632288405|Sah Sah|Nancy Ajram & Marshmello
+1440053111|Kalam Eineh|Sherine
+538287781|Sabry Aalil|Sherine
+534964912|Ala Bali|Sherine
+769936740|Masha'er|Sherine
+1467668518|Men Alby Baghany|Mohamed Hamaki
+1868440985|Om El Donia|Mohamed Hamaki
+1450235133|Oddam El Nas|Mohamed Hamaki
+1743879748|Helm Baeed|Mahmoud El Esseily
+1604793079|Ta3ala Adalla3ak|Bahaa Sultan
+534917344|El Wad Albo Beyewga3o|Bahaa Sultan
+1553383144|Hadal Ahbek|Issam Alnajjar
+1736841202|Ganeni|Elyanna
+1694598738|Mama Eh|Elyanna
+1611275082|Ala Bali|Elyanna
+1736841203|Callin' U (Tamally Maak)|Elyanna
+1599325207|Halet Hob|Elissa
+1652230229|Ayshalak|Elissa
+1599613972|El Wawa|Haifa Wehbe
+838173058|Nasini El Donya|Ragheb Alama
+1138424338|Habiby Da (Nari Narein)|Hesham Abbas
+1547122750|Allah Aleik Ya Seedy|Ehab Tawfik
+1400381293|Didi|Khaled
+1400381844|Aicha|Khaled
+1438214618|Nassam Alayna El Hawa|Fairuz
+713560979|Kifak Inta|Fairuz
+423864309|Enta Omri|Umm Kulthum
+843314763|Sawah|Abdel Halim Hafez
+844361504|Ahwak|Abdel Halim Hafez
+1687716082|La|DYSTINCT
+1844850964|Yama|DYSTINCT
+1625117430|Ghazali|DYSTINCT
+1755915026|El Neyya|Lege-Cy
+1596114949|Ahla Wahda|Disco Misr
+557164617|Fi Eshk El Banat|Mohamed Mounir
+557566898|So Ya So|Mohamed Mounir
+1894622543|Yemken Kheir|Ramy Sabry`};
+
+/* ---------- Needle Drop: game code ---------- */
+cfg.song=Object.assign({pick:'shuffle',who:'teams',cats:[],clip:30,rounds:10},cfg.song||{});
+const NDCATS=Object.keys(NDSONGS),NDALL=[];
+NDCATS.forEach(c=>{NDSONGS[c]=NDSONGS[c].trim().split('\n').map(l=>{const [id,t,a]=l.split('|'),s={id,t,a,c};NDALL.push(s);return s})});
+const ndPool=()=>{const s=cfg.song.cats.filter(c=>NDCATS.includes(c));return (s.length?s:NDCATS).flatMap(c=>NDSONGS[c])};
+const ndCats=sel=>{sel=sel.filter(c=>NDCATS.includes(c));return `<div class="sec"><p class="lab">Songs ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${NDCATS.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`};
+
+/* clips: short previews streamed from Apple's public search service, never stored */
+const ndUrl={};let ndEl=null,ndLim=30,ndHold=false,ND=null;
+function ndJsonp(u){return new Promise((ok,no)=>{const n='ndcb'+Math.random().toString(36).slice(2),s=document.createElement('script'),end=(f,v)=>{clearTimeout(t);s.remove();window[n]=()=>{};f(v)},t=setTimeout(()=>end(no,new Error('timeout')),9000);window[n]=d=>end(ok,d);s.onerror=()=>end(no,new Error('blocked'));s.src=u+'&callback='+n;document.head.appendChild(s)})}
+const ndGet=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t)).catch(()=>ndJsonp(u))};
+const ndTake=(id,r)=>{ndUrl[id]={u:r.previewUrl,art:(r.artworkUrl100||'').replace('100x100','400x400'),link:r.trackViewUrl||''}};
+/* the service allows about 20 requests a minute, so ask for many songs at once and never twice */
+const ndBusy={};
+function ndLoad(list){const need=list.filter(s=>!ndUrl[s.id]&&!ndBusy[s.id]);
+  for(let i=0;i<need.length;i+=100){const part=need.slice(i,i+100),ids=part.map(s=>s.id),p=ndGet('https://itunes.apple.com/lookup?id='+ids.join(',')).then(d=>(d.results||[]).forEach(r=>{if(r.previewUrl)ndTake(r.trackId,r)})).finally(()=>ids.forEach(k=>delete ndBusy[k]));p.catch(()=>{});ids.forEach(k=>ndBusy[k]=p)}
+  return Promise.all([...new Set(list.map(s=>ndBusy[s.id]).filter(Boolean))])}
+const ndKey=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+/* the exact recording can leave the store: look for the same song by the same artist */
+async function ndClip(s){
+  if(!ndUrl[s.id])await ndLoad([s]);
+  if(!ndUrl[s.id]){const d=await ndGet('https://itunes.apple.com/search?media=music&entity=song&limit=15&term='+encodeURIComponent(s.t+' '+s.a)),k=ndKey(s.t),a=ndKey(s.a.split(/,| & | ft /)[0]);
+    const r=(d.results||[]).find(r=>r.previewUrl&&ndKey(r.trackName).startsWith(k)&&ndKey(r.artistName).includes(a));if(r)ndTake(s.id,r)}
+  if(!ndUrl[s.id])throw new Error('gone');return ndUrl[s.id]}
+function ndAudio(){if(ndEl)return ndEl;ndEl=new Audio();ndEl.preload='auto';
+  ndEl.addEventListener('timeupdate',()=>{if(ndEl.currentTime>=ndLim)ndEl.pause();ndTick()});
+  ['play','playing','pause','ended','waiting'].forEach(e=>ndEl.addEventListener(e,ndTick));
+  ndEl.addEventListener('error',()=>{if(ND&&ND.ph==='play'&&ndEl.getAttribute('src'))ndFail()});return ndEl}
+/* called by show(): any screen that isn't part of this song stops the music */
+function ndHush(){if(ndHold){ndHold=false;return}if(ndEl)ndEl.pause();if(ND)ND.tok=0}
+function ndTick(){const d=$('#nddisc');if(!d||!ndEl)return;const on=!ndEl.paused&&!ndEl.ended,L=Math.min(ndLim,ndEl.duration||30);
+  d.classList.toggle('spin',on);d.style.setProperty('--p',Math.min(1,ndEl.currentTime/L)||0);
+  const b=$('#ndpp');if(b&&!ND.wait){b.innerHTML=on?'❚❚<span>Pause</span>':'▶<span>'+(ndEl.currentTime>=L-.3?'Play again':'Play')+'</span>';b.disabled=false}
+  const m=$('#ndmore');if(m)m.hidden=!(ndLim<30&&!on&&ndEl.currentTime>=ndLim-.3)}
+function ndPlay(){const p=ndEl.play();if(p)p.catch(()=>ndTick())}
+const ndNow=()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song',artist:'Needle Drop'})}catch(e){}};
+
+/* scores: two teams, or everyone for themselves */
+const ndSides=()=>ND.solo?ND.pl:teams;
+const ndScore=()=>ND.solo?`<div class="nd-solo">${ND.pl.slice().sort((a,b)=>b.score-a.score).map(p=>`<span>${esc(p.name)} <b>${p.score}</b></span>`).join('')}</div>`:teamCard(teams);
+function ndStart(){
+  const ps=playing().map(p=>p.name),solo=cfg.song.who==='solo'&&ps.length>1;
+  if(!solo){ensureTeams();teams.forEach(t=>{t.score=0;t.turn=0})}
+  ND={solo,pl:ps.map(n=>({name:n,score:0})),dj:cfg.song.pick==='dj',n:0,max:cfg.song.rounds,done:[],q:'',ph:'',tok:0,fails:0};
+  const pool=ndPool();
+  /* bless the player inside this tap so later songs may start on their own (iPhone) */
+  const el=ndAudio();el.pause();keepAwake();
+  if(ND.dj){ndLoad(pool).catch(()=>{});return ndList()}
+  ND.up=[];ndQueue();ndNext()}
+function ndQueue(){if(ND.up.length>4)return;const pool=ndPool(),ids=pool.map(s=>s.id),want=Math.min(ND.max?ND.max-ND.n+3:24,24,pool.length);let g=0;while(ND.up.length<want&&g++<60){const id=draw('song',ids);if(!ND.up.some(s=>s.id===id))ND.up.push(pool.find(s=>s.id===id))}
+  ndLoad(ND.up).catch(()=>{})}
+function ndNext(){
+  if(ND.dj)return ndList();
+  if(ND.max&&ND.n>=ND.max)return ndEnd();
+  const s=ND.up.shift();ndQueue();ndSong(s)}
+
+/* DJ mode: the person holding the phone picks */
+function ndList(){
+  const pool=ndPool();ND.ph='list';
+  show(`<div class="nd"><div class="nd-head"><span class="tag">${ND.done.length} played</span></div><h2>Pick a song</h2><p class="mute">Only you should see this screen. The song starts as soon as you tap it.</p>${ndScore()}
+  <input id="ndq" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists" autocomplete="off" autocorrect="off" value="${esc(ND.q)}">
+  <div class="nd-list" id="ndl"></div><button class="ghost" data-a="end">Finish and see scores</button></div>`,'song');
+  const paint=()=>{const k=ndKey(ND.q),r=pool.filter(s=>!k||ndKey(s.t+s.a).includes(k));let c='';
+    $('#ndl').innerHTML=r.map(s=>`${s.c!==c?(c=s.c,`<p class="lab">${esc(c)}</p>`):''}<button class="nd-row ${ND.done.includes(s.id)?'done':''}" data-a="song" data-v="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.a)}${ND.done.includes(s.id)?' · played':''}</span></button>`).join('')||'<p class="mute">Nothing matches that. Try fewer letters.</p>'};
+  paint();$('#ndq').addEventListener('input',e=>{ND.q=e.target.value;paint()});
+  acts={...navActs,song:v=>{ND.q='';ndSong(NDALL.find(s=>s.id===v))},end:ndEnd}}
+
+function ndSong(s){
+  const tok=Math.random();ND.n++;ND.s=s;ND.ph='play';ND.won={song:[],artist:[]};ND.wait=true;ndLim=cfg.song.clip;
+  if(ndEl){ndEl.pause();ndEl.removeAttribute('src')}
+  ndHold=true;show(`<div class="nd nd-play"><div class="nd-head"><span class="tag">Song ${ND.n}${!ND.dj&&ND.max?' of '+ND.max:''}</span></div>
+  <p class="disp nd-ask">What song is this?</p>${ndDisc()}
+  <button id="ndpp" class="nd-pp" data-a="pp" disabled>Loading…</button><button id="ndmore" class="ghost small" data-a="more" hidden>Play the rest of the clip</button>
+  <p class="nd-msg" id="ndm" role="status"></p>
+  ${ND.dj?`<button class="ghost small nd-peek" id="ndpk">Hold to peek at the title</button>`:''}
+  <button data-a="rev">Show the answer</button><button class="ghost" data-a="skip">${ND.dj?'Pick a different song':'Skip this song'}</button></div>`,'song');
+  ND.tok=tok;
+  acts={...navActs,pp:()=>{if(!ndEl.paused)return ndEl.pause();const L=Math.min(ndLim,ndEl.duration||30);if(ndEl.ended||ndEl.currentTime>=L-.3)ndEl.currentTime=0;ndPlay()},
+    more:()=>{ndLim=30;ndPlay()},rev:ndReveal,skip:()=>{ND.n--;ndNext()},retry:()=>{ND.n--;ndSong(s)}};
+  const pk=$('#ndpk');if(pk){const t=pk.textContent,on=e=>{e.preventDefault();pk.textContent=s.t+' · '+s.a},off=()=>pk.textContent=t;pk.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(v=>pk.addEventListener(v,off));pk.addEventListener('contextmenu',e=>e.preventDefault())}
+  const begin=c=>{if(ND.tok!==tok)return;ND.wait=false;ND.fails=0;ndEl.src=c.u;ndNow();ndPlay();ndTick()};
+  if(ndUrl[s.id])begin(ndUrl[s.id]);
+  else{ndEl.load();ndClip(s).then(begin,()=>{if(ND.tok===tok)ndFail()})}}
+const ndDisc=art=>`<div class="nd-deck"><div class="nd-ring" id="nddisc"><div class="nd-vinyl"><div class="nd-label">${art?`<img src="${esc(art)}" alt="Album cover">`:'<span>?</span>'}</div></div></div><svg class="nd-arm" viewBox="0 0 60 150" aria-hidden="true"><circle cx="42" cy="18" r="14" fill="#fff6e4"/><circle cx="42" cy="18" r="6" fill="#17115c"/><path d="M42 18 V92 L20 126" fill="none" stroke="#fff6e4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="9" y="120" width="15" height="22" rx="3" fill="#ffb3c7" transform="rotate(33 16 131)"/></svg></div>`;
+function ndFail(){ND.wait=true;ND.fails++;const b=$('#ndpp'),m=$('#ndm');if(!b)return;b.hidden=true;
+  m.innerHTML=navigator.onLine===false?'You\'re offline. This game needs internet for the music. <button class="chip" data-a="retry">Try again</button>':ND.fails>2||!ONSITE?`The music isn't loading here. Open the game at <a href="${NEW_SITE}">${NEW_SITE.replace(/^https:\/\/|\/$/g,'')}</a> and check your signal. <button class="chip" data-a="retry">Try again</button>`:'That song wouldn\'t load. Skip it, or <button class="chip" data-a="retry">try again</button>'}
+
+function ndReveal(){
+  const s=ND.s,c=ndUrl[s.id]||{};ND.ph='rev';if(!ND.done.includes(s.id))ND.done.push(s.id);
+  ndLim=30;const row=k=>`<div class="sec"><p class="lab">Who got the ${k}? <small>+1</small></p><div class="chips">${ndSides().map((p,i)=>`<button class="chip ${ND.won[k].includes(i)?'on':''}" aria-pressed="${ND.won[k].includes(i)}" data-a="pt" data-v="${k}|${i}">${esc(p.name)}</button>`).join('')}</div></div>`;
+  const last=!ND.dj&&ND.max&&ND.n>=ND.max;
+  const paint=keep=>{const tk=ND.tok;ndHold=true;show(`<div class="nd"><div class="nd-head"><span class="tag">Song ${ND.n}${!ND.dj&&ND.max?' of '+ND.max:''}</span></div>${ndDisc(c.art)}
+    <div class="nd-ans"><h2 dir="auto">${esc(s.t)}</h2><p dir="auto">${esc(s.a)}</p>${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Listen on Apple Music</a>`:''}</div>
+    ${row('song')}${row('artist')}${ndScore()}
+    <button data-a="next">${last?'Final scores':ND.dj?'Pick the next song':'Next song'}</button>${last?'':'<button class="ghost" data-a="end">Finish and see scores</button>'}</div>`,'song',keep);ND.tok=tk;ndTick();
+    acts={...navActs,next:ndNext,end:ndEnd,pt:v=>{const [k,i]=v.split('|'),w=ND.won[k],p=ndSides()[+i],at=w.indexOf(+i);if(at>=0){w.splice(at,1);p.score--}else{w.push(+i);p.score++;tone(880,.1);haptic(false)}paint(true)}}};
+  paint(false);if(ndEl.getAttribute('src')&&ndEl.paused&&!ND.wait){if(ndEl.ended||ndEl.currentTime>=29)ndEl.currentTime=0;ndPlay()}}
+
+function ndEnd(){
+  const r=ndSides().slice().sort((a,b)=>b.score-a.score),top=r.filter(x=>x.score===r[0].score);ND.ph='end';
+  show(`<div class="full"><p class="lab">Final scores · ${ND.done.length} song${ND.done.length===1?'':'s'}</p><h2>${!r[0].score?'No points yet':top.length>1?`It's a tie!`:`${esc(r[0].name)} wins!`}</h2>${ndScore()}<button data-a="again">Play again</button><button class="ghost" data-a="nav" data-v="song">Settings</button></div>`,'song');
+  if(r[0].score){ding();setTimeout(ding,300);setTimeout(ding,600)}
+  acts={...navActs,again:ndStart}}
+XG.song={label:()=>cfg.song.pick==='dj'?'Open the song list':'Drop the needle',
+  page:(c,ps)=>`<div class="sec"><p class="lab">Who picks the songs?</p><div class="modes"><button class="mode ${c.pick==='shuffle'?'on':''}" data-a="xopt" data-v="pick|shuffle"><b>Shuffle</b><span>The app plays one surprise song after another. Everyone can guess.</span></button><button class="mode ${c.pick==='dj'?'on':''}" data-a="xopt" data-v="pick|dj"><b>I'll pick</b><span>You choose each song from the list. Everyone else guesses.</span></button></div></div>`
+    +ndCats(c.cats)+`<div class="card"><p class="lab">Who gets the points?</p>${xChips('who',[['teams','Two teams'],['solo','Every player']],c.who)}${c.who==='solo'&&ps.length<2?'<p class="note">Select at least 2 players above, or it will use two teams.</p>':''}</div>`
+    +(c.who==='solo'&&ps.length>1?'':xTeams())
+    +`<div class="card"><p class="lab">Seconds of music</p>${opts('clip',[5,10,30],c.clip)}<p class="note">Shorter is harder. You can always play the rest of the clip.</p></div>`
+    +(c.pick==='dj'?'':`<div class="card"><p class="lab">Songs per game</p><div class="chips">${[10,20,30,0].map(v=>`<button class="chip ${v===c.rounds?'on':''}" data-a="opt" data-v="rounds|${v}">${v||'No limit'}</button>`).join('')}</div></div>`)
+    +'<p class="note">Needs internet. Clips are 30 seconds and come from Apple Music. Turn your volume up.</p>',
+  start:ndStart};
+
+/* ---------- Needle Drop: look and game entry ---------- */
+THEMES.song={bg:'#2230c9',card:'#3542dd',ink:'#fff6e4',mute:'#ccd1ff',acc:'#ffb3c7',on:'#17115c',disp:'Righteous',
+  deco:'radial-gradient(70% 40% at 100% 0,rgba(255,179,199,.22),transparent 70%),radial-gradient(60% 34% at 0 100%,rgba(23,17,92,.55),transparent 75%)'};
+ART.song=`<svg viewBox="0 0 200 130" role="img" aria-label="A record spinning on a turntable with a question mark on its label"><rect width="200" height="130" fill="#2230c9"/><circle cx="172" cy="8" r="46" fill="#ffb3c7"/><g fill="none" stroke="#fff6e4" stroke-width="5" stroke-linecap="round"><path d="M14 96v-20M25 104v-36M36 94v-16"/></g><circle cx="98" cy="74" r="50" fill="#120e3a"/><g fill="none" stroke="#3a348a" stroke-width="1"><circle cx="98" cy="74" r="44"/><circle cx="98" cy="74" r="38"/><circle cx="98" cy="74" r="32"/><circle cx="98" cy="74" r="26"/></g><path d="M98 74 L62 40 A50 50 0 0 1 80 27Z M98 74 L134 108 A50 50 0 0 1 116 121Z" fill="#fff6e4" opacity=".12"/><circle cx="98" cy="74" r="20" fill="#ffb3c7"/><text x="98" y="83" text-anchor="middle" font-family="Righteous,Arial,sans-serif" font-size="25" fill="#17115c">?</text><circle cx="166" cy="34" r="10" fill="#fff6e4"/><circle cx="166" cy="34" r="4" fill="#17115c"/><path d="M166 34 V80 L141 97" fill="none" stroke="#fff6e4" stroke-width="4" stroke-linejoin="round"/><rect x="131" y="93" width="14" height="9" rx="2" fill="#ff5b4a" transform="rotate(-34 138 97)"/></svg>`;
+GAMES.push({id:'song',name:'Needle Drop',max:24,tag:'The song plays. First to name it scores.',
+ how:['Pick Shuffle to have the app play surprise songs, or pick the songs yourself from the list while everyone else guesses.','The song starts playing. Shout out the title, the artist, or both.','Tap Show the answer, then tap whoever got it. One point for the song and one for the artist.','Tapped the wrong name? Tap it again to take the point back. Finish whenever you like to see who won.']});
 
 /* ---------- Imposter ---------- */
 function impPlay(){
