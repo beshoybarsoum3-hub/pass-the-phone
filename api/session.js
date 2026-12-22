@@ -5,7 +5,7 @@ module.exports = (req, res) => {
   const end = (code, body) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(body)); };
   const h = req.headers;
   let from = ''; try { from = new URL(h.origin).host; } catch (e) {}
-  if (req.method !== 'POST' || from !== h.host || !/^application\/json/.test(h['content-type'] || '')) return end(403, { error: 'no' });
+  if (req.method !== 'POST' || (from !== h.host && h['sec-fetch-site'] !== 'same-origin') || !/^application\/json/.test(h['content-type'] || '')) return end(403, { error: 'no' });
   let b = {}; try { b = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) || {}; } catch (e) {}
   const cookie = (v, age) => res.setHeader('Set-Cookie', `ptp_s=${v}; Path=/api/session; Max-Age=${age}; HttpOnly; Secure; SameSite=Strict`);
   if (b.op === 'get') {
