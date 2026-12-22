@@ -841,6 +841,16 @@ body.ingame.scrolled::before{content:"";position:fixed;left:0;right:0;top:0;heig
 .tile .sec{font-size:11px;opacity:1}
 .full>button:not(.small){width:min(340px,100%)}
 @media (prefers-reduced-motion:reduce){.stampin,.drumart .stk,.spud,.spark,.spud.boom{animation:none}}
+/* accounts */
+.acbar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:12px 12px 12px 16px}
+.acbar div{flex:1;font-size:14px;color:var(--mute);line-height:1.4;overflow-wrap:anywhere}.acbar b{display:block;font-size:16px;color:var(--ink)}
+.acbar button{flex:none}
+.acf{flex-direction:column;gap:14px}.acf label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+.acf input{flex:none;width:100%}.acf small{font-weight:400;color:var(--mute);font-size:14px;line-height:1.4}
+.acpw{position:relative;display:block}.acpw input{padding-right:76px}
+.acpw button{position:absolute;right:5px;top:6px;min-height:44px;padding:0 12px;background:transparent;color:var(--mute);font-size:15px}
+.acerr{color:#ff9aa5;font-size:15px;min-height:1.4em}.acerr:empty{display:none}
+.aclink{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:16px;font-weight:500;min-height:44px}
 </style>
 </head>
 <body>
@@ -1681,7 +1691,7 @@ function applyCustom(){
 applyCustom();
 /* cloud copy of players, groups and settings (same account on any device) */
 let cloud=null,syncT=null,gdb=null;
-function syncUp(){store.set('ptp.t',Date.now());if(!cloud)return;clearTimeout(syncT);syncT=setTimeout(()=>{cloud.set({players,groups,cfg,t:Date.now()}).catch(()=>{})},600)}
+function syncUp(){store.set('ptp.t',Date.now());AC.changed();if(!cloud)return;clearTimeout(syncT);syncT=setTimeout(()=>{cloud.set({players,groups,cfg,t:Date.now()}).catch(()=>{})},600)}
 function redrawMenu(){const g=document.documentElement.dataset.g;if($('#exit')&&!$('#exit').hidden)return;if($('.brand'))home();else if($('#f')&&$('#nm'))editPlayers();else if($('.poster')&&G(g))gamePage(g)}
 function applyRemote(r){
   const localNewer=store.get('ptp.t',0)>(r.t||0);
@@ -1814,13 +1824,14 @@ function suView(t,k){
   return true}
 function editPlayers(back_to){
   if((store.get('ptp.signup2',null)||store.get('ptp.signup',null))&&!editPlayers.pulling){const ask0=suAsk.length;editPlayers.pulling=1;suPull().then(n=>{editPlayers.pulling=0;if(suAsk.length>ask0&&!n&&$('#f')&&!$('#nm').value)editPlayers(back_to);if(n&&$('#f')){editPlayers(back_to);const e=$('#su');if(e){e.open=true;$('#sumsg').innerHTML=`<p class="note">✓ ${n} friend${n>1?'s':''} added themselves.</p>`}}})}
-  back_to=back_to||'home';
+  back_to=back_to||'home';editPlayers.bt=back_to;if(AC.on)AC.pull();
   menu=true;show(`${back(back_to,'Done')}<h1>Players</h1>
   <p class="mute">Add everyone once. A phone number is only needed if you want to text roles.</p>
-  <p class="note">${cloud?'✓ Saved to your Claude account, private to you, on any device.':'Saved on this device.'}</p>
+  ${AC.signedIn()?'':`<p class="note">${cloud?'✓ Saved to your Claude account, private to you, on any device.':'Saved on this device.'}</p>`}
   <form id="f"><input id="nm" placeholder="Name" maxlength="24" autocomplete="off" aria-label="Name"><input id="ph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="off" aria-label="Phone number"><p class="note ferr" id="ferr" role="alert" hidden></p><button type="submit" style="flex:1 1 100%">Add player</button></form>
   ${suAsk.map((a,i)=>`<div class="card" role="alert"><p><b>${esc(a.name)}</b> signed up with a different number: <b>${esc(a.phone)}</b>. Check with them before you switch, because their secret roles go there.</p><div class="row"><button class="small" data-a="numy" data-v="${i}">Use the new number</button><button class="ghost small" data-a="numn" data-v="${i}">Keep the old one</button></div></div>`).join('')}
   <ul class="plist">${players.map((p,i)=>`<li><div><b>${esc(p.name)}</b><small>${p.phone?esc(p.phone):'No phone'}</small></div><button data-a="edit" data-v="${i}" aria-label="Edit ${esc(p.name)}">✎</button><button data-a="del" data-v="${i}" data-sure="Remove?" aria-label="Remove ${esc(p.name)}">×</button></li>`).join('')}</ul>
+  ${AC.barHTML()}
   ${players.length>1?'<p class="note">Tip: add people in the order you sit. Hot Potato and Charades use it for turns.</p>':''}
   <details id="su"><summary>Let friends add themselves</summary><div class="sec" style="padding-bottom:14px">
     <p class="note">Send this link to the group chat. Each friend types their name and number, and they show up here next time you open Players. Their info is locked so only this phone can read it. Open this page within 12 hours of them signing up.</p>
@@ -1840,7 +1851,7 @@ function editPlayers(back_to){
     ${groups.length?`<ul class="plist">${groups.map((g,i)=>`<li><div><b>${esc(g.name)}</b><small>${g.m.map(esc).join(', ')}</small></div><button data-a="gdel" data-v="${i}" data-sure="Delete?" aria-label="Delete group ${esc(g.name)}">×</button></li>`).join('')}</ul>`:''}
     <form id="gf"><input id="gn" placeholder="Group name" maxlength="24" aria-label="Group name"><button type="submit">Save group</button></form>
     <p class="note">Saves the players who are ticked right now (${playing().length}: ${playing().map(p=>esc(p.name)).join(', ')||'none'}). Tick people on any game page.</p></div>`,null,true);
-  acts={nav:v=>go(v),
+  acts={nav:v=>go(v),acct:()=>AC.view(),
     numy:v=>{const a=suAsk.splice(+v,1)[0],p=a&&players.find(x=>x.name===a.name);if(p){p.phone=a.phone;savePlayers()}editPlayers(back_to)},numn:v=>{suAsk.splice(+v,1);editPlayers(back_to)},
     del:v=>{players.splice(+v,1);if(!players.length)store.set('ptp.players.bak',[]);savePlayers();editPlayers(back_to)},
     gdel:v=>{groups.splice(+v,1);saveGroups();editPlayers(back_to)},
@@ -6086,6 +6097,235 @@ D.blank='radial-gradient(70% 35% at 50% 0,rgba(255,210,63,.13),transparent 70%),
 D.chain=(THEMES.chain&&THEMES.chain.deco?THEMES.chain.deco+',':'')+P(96,48,"<g fill='none' stroke='rgba(255,255,255,.07)' stroke-width='3'><rect x='6' y='14' width='36' height='20' rx='10'/><rect x='54' y='14' width='36' height='20' rx='10'/><path d='M34 24h28'/></g>");
 D.feud=(THEMES.feud&&THEMES.feud.deco?THEMES.feud.deco+',':'')+P(40,40,"<circle cx='20' cy='20' r='3' fill='rgba(255,194,74,.12)'/><circle cx='0' cy='0' r='2' fill='rgba(255,243,220,.06)'/><circle cx='40' cy='40' r='2' fill='rgba(255,243,220,.06)'/>");
 for(const k in D)if(THEMES[k])THEMES[k].deco=D[k];})();
+/* ================= accounts (optional): players, groups and own categories follow you between devices =================
+   Firebase Auth + Firestore over plain REST, no SDK.
+   - The password never leaves the phone. PBKDF2 turns it into two keys: `a` is what Firebase gets as the password,
+     `k` encrypts the saved players. So Firebase stores a blob it can't read.
+   - Signing in with a phone number: each linked number is its own small Firebase login (email = hash of the number) that can
+     only read one thing, the email of the real account. Numbers aren't verified, so they never reset or unlock anything. */
+const FB={key:'__FB_KEY__',project:'__FB_PROJECT__'};
+const AC=(()=>{
+  const on=ONSITE&&!FB.key.startsWith('__')&&!!(window.crypto&&crypto.subtle);
+  const ID='https://identitytoolkit.googleapis.com/v1/accounts:',FS=`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/`;
+  let S=on?store.get('ptp.acct',null):null;           // {uid,email,rt,k,last4,need,locked}
+  let base=S?store.get('ptp.acct.base',null):null;     // {uid,s}: what this phone and the account last agreed on
+  let idt=null,idtTill=0,busy=null,again=false,T=null,lastPull=0;
+  const te=new TextEncoder(),b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)},un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  class Err extends Error{constructor(c){super(c);this.code=c}}
+  const saveS=()=>{if(S)store.set('ptp.acct',S);else try{localStorage.removeItem('ptp.acct')}catch(e){}};
+
+  /* ---- network ---- */
+  async function http(url,opt){let r;try{r=await fetch(url,opt)}catch(e){throw new Err('OFFLINE')}
+    let j={};try{j=await r.json()}catch(e){}
+    if(!r.ok){const m=(j.error&&(j.error.message||j.error.status))||'HTTP_'+r.status,e=new Err(String(m).split(/[ :]/)[0]);e.http=r.status;e.st=j.error&&j.error.status;throw e}
+    return j}
+  const id=(m,b)=>http(ID+m+'?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+  const signIn=(email,password)=>id('signInWithPassword',{email,password,returnSecureToken:true});
+  const fs=(tok,path,method='GET',fields)=>http(FS+path,{method,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:fields?JSON.stringify({fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,{stringValue:v}]))}):undefined});
+  const flat=d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,v.stringValue||'']));
+  async function getDoc(tok,uid){try{const d=await fs(tok,'users/'+uid);return {f:flat(d),ut:d.updateTime}}catch(e){if(e.http===404)return null;throw e}}
+  const DEAD=['TOKEN_EXPIRED','USER_DISABLED','USER_NOT_FOUND','INVALID_REFRESH_TOKEN','INVALID_GRANT','MISSING_REFRESH_TOKEN'];
+  async function token(){
+    if(idt&&Date.now()<idtTill)return idt;const me=S;
+    try{const j=await http('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(me.rt)});
+      if(S!==me)throw new Err('SIGNED_OUT');
+      idt=j.id_token;idtTill=Date.now()+(+j.expires_in-300)*1000;if(j.refresh_token!==S.rt){S.rt=j.refresh_token;saveS()}return idt}
+    catch(e){if(S===me&&DEAD.includes(e.code)){S.need=1;saveS();bar()}throw e}}
+
+  /* ---- keys ---- */
+  async function derive(pw,who){
+    const m=await crypto.subtle.importKey('raw',te.encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('partygames-v1|'+who),iterations:600000},m,256);
+    const h=await crypto.subtle.importKey('raw',bits,'HKDF',false,['deriveBits']);
+    const get=async i=>b64(new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:te.encode(i)},h,256)));
+    return {a:await get('login'),k:await get('players')}}
+  const aes=k=>crypto.subtle.importKey('raw',un64(k),'AES-GCM',false,['encrypt','decrypt']);
+  async function seal(k,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aes(k),te.encode(JSON.stringify(o))));return b64(iv)+'.'+b64(c)}
+  async function open(k,d){try{const [iv,c]=d.split('.');return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(iv)},await aes(k),un64(c))))}catch(e){return null}}
+  const mailOf=s=>s.trim().toLowerCase();
+  function phoneOf(s){const t=s.trim(),d=t.replace(/\D/g,'');if(/^\+/.test(t)||/^00/.test(d)){const x=t[0]==='+'?d:d.slice(2);return x.length>=8&&x.length<=15?'+'+x:null}
+    if(d.length===10&&d[0]>'1')return '+1'+d;if(d.length===11&&d[0]==='1')return '+'+d;return null}
+  const phoneMail=async p=>'p'+bHex(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('partygames-phone|'+p))))+'@phone.partygamesapp.invalid';
+
+  /* ---- merging: compare both sides with what they last agreed on, so adds, edits and removals all carry over ---- */
+  const key=x=>x.name.trim().toLowerCase(),J=JSON.stringify;
+  const tidy=o=>({p:cleanPlayers(o.p).map(p=>({name:p.name,phone:p.phone})),g:cleanGroups(o.g),c:cleanCustom(o.c)});
+  const local=()=>tidy({p:players,g:groups,c:cfg.custom});
+  function m3(b,l,r,both){const M=a=>new Map(a.map(x=>[key(x),x])),B=M(b),L=M(l),R=M(r),out=new Map();
+    for(const k of new Set([...L.keys(),...R.keys()])){const x=L.get(k),y=R.get(k),z=B.get(k),sx=x&&J(x),sy=y&&J(y),sz=z&&J(z);
+      if(x&&y)out.set(k,sx===sy||sy===sz?x:sx===sz?y:both(x,y,z));
+      else if(!z||(sx||sy)!==sz)out.set(k,x||y)}
+    const seq=(m,a)=>[...m.keys()].filter(k=>B.has(k)&&a.has(k)).join('\n');
+    const moved=seq(L,L)!==[...B.keys()].filter(k=>L.has(k)).join('\n'),first=!B.size||moved?L:R,second=first===L?R:L;
+    return [...new Set([...first.keys(),...second.keys()])].filter(k=>out.has(k)).map(k=>out.get(k))}
+  function merge(b,l,r){b=b||{p:[],g:[],c:[]};const A=(o,k)=>Array.isArray(o[k])?o[k].filter(x=>x&&x.name):[];
+    return {p:m3(A(b,'p'),A(l,'p'),A(r,'p'),(x,y,z)=>({name:x.name,phone:z?x.phone||y.phone:y.phone||x.phone})),
+      g:m3(A(b,'g'),A(l,'g'),A(r,'g'),(x,y)=>({name:x.name,m:[...new Set([...x.m,...y.m])]})),
+      c:m3(A(b,'c'),A(l,'c'),A(r,'c'),(x,y)=>({name:x.name,words:[...new Set([...x.words,...y.words])]}))}}
+  const keep=()=>{store.set('ptp.players',players);store.set('ptp.groups',groups);store.set('ptp.cfg',cfg);if(base)store.set('ptp.acct.base',base);else try{localStorage.removeItem('ptp.acct.base')}catch(e){}};
+  function adopt(m){
+    const old=new Map(players.map(p=>[key(p),p]));players=m.p.map(x=>{const o=old.get(key(x));return o?Object.assign(o,x):{...x,in:true}});
+    groups=m.g.map(g=>({name:g.name,m:[...g.m]}));cfg.custom=m.c.map(c=>({name:c.name,words:[...c.words]}));
+    store.set('ptp.players.bak',players);keep();applyCustom();redraw()}
+  const typing=()=>[...document.querySelectorAll('#app input,#app textarea')].some(e=>e.value&&!e.readOnly)||!!editPlayers.ed;
+  function redraw(){const x=$('#exit');if(x&&!x.hidden)return;const g=document.documentElement.dataset.g;
+    if($('.brand')){const p=$('.pp');if(p)p.innerHTML=players.length?`<b>${players.length}</b>${players.length===1?'player':'players'}`:'+ Add players'}
+    else if(typing())return;else if($('#f')&&$('#nm'))editPlayers(editPlayers.bt);else if($('.poster')&&G(g))gamePage(g)}
+
+  /* ---- sync ---- */
+  // fresh: the password was just typed on this phone, so it may replace a copy that only the old password opens
+  function sync(fresh){if(!S||S.need)return Promise.resolve();if(busy){again=true;return fresh?busy.then(()=>sync(true)):busy}
+    clearTimeout(T);busy=run(fresh).finally(()=>{busy=null;if(again){again=false;T=setTimeout(()=>sync().catch(()=>{}),300)}});return busy}
+  async function run(fresh){const me=S;
+    if(!store.get('ptp.acct',null)){S=null;base=null;return}
+    for(let n=0;n<5;n++){
+      const tok=await token(),doc=await getDoc(tok,me.uid);if(S!==me)return;
+      // kc: left by a phone that signed in after a reset. If this phone's key can't open it, the password has changed
+      if(!fresh&&doc&&doc.f.kc&&!await open(me.k,doc.f.kc)){me.need=1;saveS();bar();return}
+      let r=null;if(doc&&doc.f.d){r=await open(me.k,doc.f.d);if(S!==me)return;if(r)r=tidy(r);
+        if(!r&&!fresh){if(!me.locked){me.need=1;saveS();bar()}return}
+        if(!r&&!(base&&base.uid===me.uid)){me.locked=1;saveS();bar();await put(tok,me.uid,{kc:await seal(me.k,1)});return}}
+      if(me.locked){delete me.locked;saveS()}
+      const l=local(),m=/* an unreadable or missing copy is not an empty one: nothing gets removed because of it */merge(r&&base&&base.uid===me.uid?base.s:null,l,r||{});
+      if(J(m)!==J(l))adopt(m);
+      if(!r||J(m)!==J(r)){
+        try{const d=await seal(me.k,m);await put(tok,me.uid,doc&&doc.f.kc?{d,kc:null}:{d},doc?doc.ut:null)}
+        catch(e){if(e.http===409||e.st==='FAILED_PRECONDITION'||e.http===404)continue;throw e}
+      }
+      if(S!==me)return;base={uid:me.uid,s:m};store.set('ptp.acct.base',base);lastPull=Date.now();if(J(local())!==J(m))again=true;bar();return}
+    throw new Err('BUSY')}
+  const DOC=`projects/${FB.project}/databases/(default)/documents/`;
+  // writes only the named fields (a missing value clears it). ut: undefined = always, null = only if new, else only if unchanged since
+  const put=(tok,uid,f,ut)=>http(FS.slice(0,-1)+':commit',{method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:J({writes:[{
+    update:{name:DOC+'users/'+uid,fields:Object.fromEntries(Object.entries(f).filter(x=>x[1]!=null).map(([k,v])=>[k,{stringValue:v}]))},updateMask:{fieldPaths:Object.keys(f)},...(ut===undefined?{}:{currentDocument:ut?{updateTime:ut}:{exists:false}})}]})});
+  function changed(){if(!S)return;keep();clearTimeout(T);T=setTimeout(()=>sync().catch(()=>{}),1200)}
+  const pull=()=>{if(S&&!S.need&&Date.now()-lastPull>10000){lastPull=Date.now();sync().catch(()=>{})}};
+
+  /* ---- staying signed in: Safari clears page storage after a week away, but not a cookie set by the site's server ---- */
+  const jar=(op,s)=>http('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:J({op,s})});
+  const jarSave=()=>{if(S)return jar('set',S).then(()=>store.set('ptp.acct.jar',Date.now())).catch(()=>{})};
+  async function boot(){if(!on)return;
+    if(store.get('ptp.acct.out',0)){jar('del').then(()=>localStorage.removeItem('ptp.acct.out')).catch(()=>{});return}
+    if(!S){try{const s=(await jar('get')).s;if(s&&s.uid&&s.rt&&s.k&&!S){S=s;saveS();store.set('ptp.acct.jar',Date.now());bar()}}catch(e){}}
+    if(S){if(Date.now()-store.get('ptp.acct.jar',0)>864e5)jarSave();pull()}}
+
+  /* ---- account actions ---- */
+  function enter(j,k){const b=store.get('ptp.acct.base',null);S={uid:j.localId,email:j.email,rt:j.refreshToken,k};base=b&&b.uid===S.uid?b:null;
+    idt=j.idToken;idtTill=Date.now()+(+(j.expiresIn||3600)-300)*1000;try{localStorage.removeItem('ptp.acct.out')}catch(e){}saveS()}
+  async function phoneLogin(p,pw){const m=await phoneMail(p),d=await derive(pw,m),j=await signIn(m,d.a);return flat(await fs(j.idToken,'phones/'+j.localId)).e}
+  async function login(who,pw){let email=mailOf(who);
+    if(!email.includes('@')){const p=phoneOf(who);if(!p)throw new Err('BAD_PHONE');try{email=await phoneLogin(p,pw)}catch(e){throw e.http===404?new Err('INVALID_LOGIN_CREDENTIALS'):e}}
+    const d=await derive(pw,email),j=await signIn(email,d.a);enter({...j,email},d.k);await after(pw)}
+  async function after(pw){try{await sync(true)}catch(e){}try{await fixPhone(pw)}catch(e){}await jarSave()}
+  // after a new password, give the linked number's login the new password too
+  async function fixPhone(pw){const tok=await token(),doc=await getDoc(tok,S.uid),f=doc&&doc.f;if(!f||!f.pe){if(S.last4){delete S.last4;saveS()}return}
+    S.last4=f.pl;saveS();const d=await derive(pw,f.pe);if(d.a===f.ps)return;
+    let j;try{j=await signIn(f.pe,f.ps);await id('update',{idToken:j.idToken,password:d.a})}catch(e){await signIn(f.pe,d.a)}
+    await put(tok,S.uid,{ps:d.a})}
+  async function signup(mail,pw,phone){const email=mailOf(mail);let p=null;if(phone.trim()){p=phoneOf(phone);if(!p)throw new Err('BAD_PHONE')}
+    const d=await derive(pw,email),j=await id('signUp',{email,password:d.a,returnSecureToken:true});enter({...j,email},d.k);
+    id('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:j.idToken}).catch(()=>{});
+    await after(pw);if(p)try{await addPhone(p,pw)}catch(e){store.set('ptp.acct.msg',say(e))}await jarSave()}
+  async function addPhone(p,pw){await check(pw);const m=await phoneMail(p),d=await derive(pw,m),tok=await token(),doc=await getDoc(tok,S.uid),was=doc&&doc.f;
+    if(!(was&&was.pe===m)){let j;
+      try{j=await id('signUp',{email:m,password:d.a,returnSecureToken:true})}catch(e){if(e.code!=='EMAIL_EXISTS')throw e;
+        // already ours if an earlier try got cut off halfway
+        try{j=await signIn(m,d.a)}catch(x){throw new Err('PHONE_TAKEN')}
+        let o=null;try{o=flat(await fs(j.idToken,'phones/'+j.localId)).e}catch(x){if(x.http!==404)throw x}if(o&&o!==S.email)throw new Err('PHONE_TAKEN')}
+      await fs(j.idToken,'phones/'+j.localId,'PATCH',{e:S.email});await put(tok,S.uid,{pe:m,ps:d.a,pl:p.slice(-4)});await unphone(was)}
+    S.last4=p.slice(-4);saveS()}
+  async function unphone(f){if(!f||!f.pe)return;let j;try{j=await signIn(f.pe,f.ps)}catch(e){if(e.code==='OFFLINE'||/^TOO_MANY/.test(e.code))throw e;return}
+    await fs(j.idToken,'phones/'+j.localId,'DELETE');await id('delete',{idToken:j.idToken})}
+  async function dropPhone(){const tok=await token(),doc=await getDoc(tok,S.uid),f=doc&&doc.f;
+    if(f&&f.pe){await unphone(f);await put(tok,S.uid,{pe:null,ps:null,pl:null})}
+    delete S.last4;saveS()}
+  async function check(pw){const d=await derive(pw,S.email),j=await signIn(S.email,d.a);idt=j.idToken;idtTill=Date.now()+3300e3;S.rt=j.refreshToken;S.k=d.k;delete S.need;saveS();return j}
+  async function changePw(old,pw){const j=await check(old);await sync(true);if(S.locked)throw new Err('LOCKED');const d=await derive(pw,S.email);
+    const u=await id('update',{idToken:j.idToken,password:d.a,returnSecureToken:true});base=base||{uid:S.uid,s:null};S.k=d.k;
+    if(u.refreshToken){S.rt=u.refreshToken;idt=u.idToken;idtTill=Date.now()+3300e3;saveS()}else{const n=await signIn(S.email,d.a);enter({...n,email:S.email},d.k)}
+    await after(pw)}
+  async function reset(code,pw,email){const d=await derive(pw,email);await id('resetPassword',{oobCode:code,newPassword:d.a});const j=await signIn(email,d.a);enter({...j,email},d.k);await after(pw)}
+  async function unlock(old){const d=await derive(old,S.email),tok=await token(),doc=await getDoc(tok,S.uid),r=doc&&doc.f.d?await open(d.k,doc.f.d):{};if(!r)throw new Err('OLD_PW');
+    adopt(merge(null,local(),tidy(r)));await replace()}
+  async function replace(){base={uid:S.uid,s:{p:[],g:[],c:[]}};delete S.locked;saveS();keep();await sync(true)}
+  function forget(wipe){S=null;base=null;idt=null;saveS();store.set('ptp.acct.out',1);if(wipe){players=[];groups=[];cfg.custom=[];store.set('ptp.players.bak',[]);applyCustom()}keep();
+    return jar('del').then(()=>localStorage.removeItem('ptp.acct.out')).catch(()=>{})}
+  async function erase(pw){const j=await check(pw);await dropPhone();await fs(j.idToken,'users/'+S.uid,'DELETE');await id('delete',{idToken:j.idToken});await forget(false)}
+
+  /* ---- screens ---- */
+  const SAY={OFFLINE:'No connection right now. Check your signal and try again.',EMAIL_EXISTS:'There\'s already an account with that email. Sign in instead.',INVALID_EMAIL:'Check the email address.',MISSING_EMAIL:'Add your email first.',
+    BAD_PHONE:'Check the phone number. If it isn\'t a US or Canada number, start with + and the country code.',PHONE_TAKEN:'That number is already linked to another account, so it wasn\'t added.',OLD_PW:'That old password didn\'t open them.',LOCKED:'Unlock your saved players first.',
+    EXPIRED_OOB_CODE:'That link has expired. Ask for a new one.',INVALID_OOB_CODE:'That link was already used or has expired. Ask for a new one.',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many tries. Wait a few minutes, then try again.',SHORT:'Use at least 8 characters.'};
+  for(const c of ['INVALID_LOGIN_CREDENTIALS','INVALID_PASSWORD','EMAIL_NOT_FOUND'])SAY[c]='That login and password don\'t match.';
+  const say=e=>SAY[e&&e.code]||'That didn\'t work. Try again in a moment.';
+  const pwField=(id2,label,ac,small)=>`<label for="${id2}">${label}<span class="acpw"><input id="${id2}" name="${ac==='new-password'?'new-password':'password'}" type="password" autocomplete="${ac}" ${ac==='new-password'?'minlength="8" passwordrules="minlength: 8;"':''} autocapitalize="off" autocorrect="off" spellcheck="false" required><button type="button" data-a="eye" data-v="${id2}" aria-label="Show password">Show</button></span>${small?`<small>${small}</small>`:''}</label>`;
+  const hid=()=>`<input type="email" name="email" autocomplete="username" value="${esc(S?S.email:'')}" readonly hidden>`;
+  const page=(title,sub,body)=>{menu=true;show(`${back('players','Players')}<h1>${title}</h1>${sub?`<p class="mute">${sub}</p>`:''}${body}`,'home')};
+  const base0=()=>({nav:v=>go(v),eye:(v,b)=>{const i=$('#'+v),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show';b.setAttribute('aria-label',s?'Hide password':'Show password')},in:()=>viewIn(),up:()=>viewUp(),forgot:()=>viewForgot(),acct:()=>view()});
+  function form(sel,wait,fn,done){const f=$(sel),b=f.querySelector('button[type=submit]'),t=b.textContent,er=f.querySelector('.acerr');
+    f.addEventListener('submit',async e=>{e.preventDefault();if(b.disabled)return;er.textContent='';b.disabled=true;b.textContent=wait;
+      try{const n=f.querySelector('[autocomplete=new-password]');if(n&&n.value.length<8)throw new Err('SHORT');await fn();if(!done&&!f.isConnected)return;(done||landed)()}
+      catch(x){if(f.isConnected){er.textContent=say(x);b.disabled=false;b.textContent=t}}})}
+  // a real page load after signing in is what makes iPhone and Chrome offer to save the password
+  const landed=()=>location.replace(location.pathname+'?account');
+  const ERR='<p class="acerr" role="alert"></p>';
+  function viewUp(){page('Sync your players','Optional. An account puts your players, groups and your own categories on every phone and computer you sign in on.',`
+    <form id="acf" class="acf" method="post">
+      <label for="acm">Email<input id="acm" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+      ${pwField('acp','Password','new-password','At least 8 characters. Your players are locked with it, so nobody else can read them.')}
+      <label for="act">Phone (optional)<input id="act" name="tel" type="tel" inputmode="tel" autocomplete="tel"><small>Lets you sign in with your number too.</small></label>
+      ${ERR}<button type="submit">Create account</button></form>
+    <button class="aclink" data-a="in">I already have an account</button>`);
+    acts=base0();form('#acf','Creating your account…',()=>signup($('#acm').value,$('#acp').value,$('#act').value))}
+  function viewIn(){page('Sign in',S&&S.need?'Your password changed, so this phone needs the new one to keep syncing. The players on this phone are safe.':'You\'ll stay signed in on this device.',`
+    <form id="acf" class="acf" method="post">
+      <label for="acm">Email or phone<input id="acm" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required value="${esc(S?S.email:'')}"></label>
+      ${pwField('acp','Password','current-password')}${ERR}<button type="submit">Sign in</button></form>
+    <button class="aclink" data-a="forgot">Forgot password?</button>${S?'':'<button class="aclink" data-a="up">Create an account</button>'}`);
+    acts=base0();form('#acf','Signing in…',()=>login($('#acm').value,$('#acp').value))}
+  function viewForgot(){page('Reset password','We\'ll email you a link to choose a new one.',`
+    <form id="acf" class="acf" method="post"><label for="acm">Email<input id="acm" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required value="${esc(S?S.email:'')}"></label>${ERR}<button type="submit">Email me a link</button></form>
+    <p class="card note">Your players are locked with your password. After a reset, sign in on a device that still has them and they'll sync again.</p><button class="aclink" data-a="in">Back to sign in</button>`);
+    acts=base0();form('#acf','Sending…',async()=>{const email=mailOf($('#acm').value);try{await id('sendOobCode',{requestType:'PASSWORD_RESET',email})}catch(e){if(e.code!=='EMAIL_NOT_FOUND')throw e}},
+      ()=>{page('Check your email','If there\'s an account with that email, a reset link is on its way. Look in spam too.','<button data-a="in">Back to sign in</button>');acts=base0()})}
+  function viewReset(code){page('New password','One second…','');acts=base0();
+    id('resetPassword',{oobCode:code}).then(r=>{page('New password','For '+esc(r.email),`<form id="acf" class="acf" method="post"><input type="email" name="email" autocomplete="username" value="${esc(r.email)}" readonly hidden>${pwField('acp','New password','new-password','At least 8 characters.')}${ERR}<button type="submit">Save and sign in</button></form>`);
+      acts=base0();form('#acf','Saving…',()=>reset(code,$('#acp').value,mailOf(r.email)))},e=>{page('Link didn\'t work',say(e),'<button data-a="forgot">Send a new link</button>');acts=base0()})}
+  function viewLocked(){page('Unlock your players','Your saved players are still locked with your old password.',`
+    <p class="card">Easiest fix: open Party Games on a device that still has them and sign in there with your new password. They'll show up here too.</p>
+    <form id="acf" class="acf" method="post">${pwField('acp','Or type your old password','off')}${ERR}<button type="submit">Unlock</button></form>
+    <div class="sec"><p class="note">${players.length?`Or keep the ${players.length} on this device and drop the locked ones for good.`:'Or drop the locked ones for good and start a new list.'}</p><button class="ghost" data-a="fresh" data-sure="Tap again to drop the locked players">${players.length?'Use this device\'s players':'Start a new list'}</button></div>`);
+    acts={...base0(),fresh:(v,b)=>{b.disabled=true;replace().then(view,()=>{b.disabled=false;b.textContent='That didn\'t work. Try again'})}};
+    form('#acf','Unlocking…',()=>unlock($('#acp').value),view)}
+  function view(){if(!S)return viewUp();if(S.need)return viewIn();if(S.locked)return viewLocked();
+    const msg=store.get('ptp.acct.msg','');try{localStorage.removeItem('ptp.acct.msg')}catch(e){}
+    page('Your account','',`<div class="card"><b style="overflow-wrap:anywhere">${esc(S.email)}</b><p class="note">✓ Signed in. ${players.length} player${players.length===1?'':'s'}, your groups and your own categories sync to every device you sign in on.</p></div>
+    ${msg?`<p class="acerr" role="alert">${esc(msg)}</p>`:''}
+    <p class="note">On iPhone, Safari and the Home Screen app are separate, so sign in once in each.</p>
+    <details><summary>${S.last4?'Phone ending '+esc(S.last4):'Add a phone number'}</summary><form id="acph" class="acf" method="post" style="padding-bottom:14px"><p class="note">${S.last4?'You can sign in with this number. Type a new one to replace it, or leave it blank to remove it.':'Lets you sign in with your number as well as your email.'}</p>${hid()}
+      <label for="act">Phone<input id="act" name="tel" type="tel" inputmode="tel" autocomplete="tel" ${S.last4?'':'required'}></label>${pwField('acp1','Password','current-password')}${ERR}<button type="submit">Save</button></form></details>
+    <details id="acpwd"><summary>Change password</summary><form id="accp" class="acf" method="post" style="padding-bottom:14px">${hid()}${pwField('acp2','Current password','current-password')}${pwField('acp3','New password','new-password','Your other devices will ask for it once.')}${ERR}<button type="submit">Change password</button></form></details>
+    <details><summary>Sign out</summary><div class="sec" style="padding-bottom:14px"><button class="ghost" data-a="out">Sign out, keep players here</button><button class="ghost" data-a="wipe" data-sure="Tap again to clear this device">Sign out and clear this device</button></div></details>
+    <details><summary>Delete account</summary><form id="acdel" class="acf" method="post" style="padding-bottom:14px"><p class="note">Deletes your login and the synced copy for good. Players already on your devices stay there.</p>${hid()}${pwField('acp4','Password','current-password')}${ERR}<button type="submit">Delete account</button></form></details>`);
+    const bye=async w=>{if(!w)await forget(false);else{try{await sync()}catch(e){}await forget(true)}editPlayers()};
+    acts={...base0(),out:()=>bye(false),wipe:()=>bye(true)};
+    form('#acph','Saving…',async()=>{const v=$('#act').value,pw=$('#acp1').value;if(v.trim()){const p=phoneOf(v);if(!p)throw new Err('BAD_PHONE');await addPhone(p,pw)}else{await check(pw);await dropPhone()}await jarSave()},view);
+    form('#accp','Changing…',()=>changePw($('#acp2').value,$('#acp3').value));form('#acdel','Deleting…',()=>erase($('#acp4').value),()=>editPlayers())}
+
+  const barHTML=()=>!on?'':`<div class="acbar" id="acbar">${!S?'<div><b>Use more than one device?</b>Sign in to keep your players synced. It\'s optional.</div><button class="small" data-a="acct">Sync</button>'
+    :S.need?'<div><b>Syncing is paused</b>Sign in again to keep your devices matched.</div><button class="small" data-a="acct">Sign in</button>'
+    :S.locked?'<div><b>Your saved players are locked</b>They need your old password.</div><button class="small" data-a="acct">Unlock</button>'
+    :`<div><b>✓ Synced</b>${esc(S.email)}</div><button class="small ghost" style="background:var(--bg)" data-a="acct">Account</button>`}</div>`;
+  function bar(){const b=$('#acbar');if(b)b.outerHTML=barHTML()}
+  // links from emails, the Passwords app's "change password" link, and the page load after signing in
+  function route(){if(!on)return false;const q=new URLSearchParams(location.search),m=q.get('mode'),c=q.get('oobCode');if(!(m&&c)&&!q.has('account'))return false;
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+    if(m==='resetPassword'){viewReset(c);return true}
+    if(m){page('Confirming your email','One second…','');acts=base0();id('update',{oobCode:c}).then(()=>{page('Email confirmed','You\'re all set.','<button data-a="acct">Your account</button><button class="ghost" data-a="nav" data-v="home">Play a game</button>');acts=base0()},e=>{page('Link didn\'t work',say(e),'<button class="ghost" data-a="nav" data-v="home">Back to the games</button>');acts=base0()});return true}
+    if(q.get('account')==='password'&&!S)viewIn();else{view();const d=$('#acpwd');if(d&&q.get('account')==='password')d.open=true}return true}
+  if(on){document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull();else if(S&&T){clearTimeout(T);sync().catch(()=>{})}});addEventListener('online',()=>{lastPull=0;pull()})}
+  return {on,changed,boot,route,view,pull,barHTML,signedIn:()=>!!S};
+})();
 /* ---------- moving between addresses: players ride along in the link ---------- */
 function mergeBackup(d){
   d={p:cleanPlayers(d.p),g:cleanGroups(d.g),c:cleanCustom(d.c)};let n=0;for(const x of d.p){const ex=players.find(p=>p.name.toLowerCase()===x.name.toLowerCase());if(ex){if(!ex.phone&&x.phone)ex.phone=x.phone}else{players.push({name:x.name,phone:x.phone||'',in:true});n++}}
@@ -6108,9 +6348,10 @@ function openBundle(){const m=location.hash.match(/^#pb-([0-9a-f]+)(?:~(.*))?$/)
   menu=true;show(`<div class="full"><h2>Bring your players over?</h2><p class="mute">This link carries ${nu.length} player${nu.length===1?'':'s'}${nu.length?': '+nu.slice(0,12).map(p=>esc(p.name)).join(', ')+(nu.length>12?'…':''):''}. Only add them if the link is yours or from a friend.</p><button data-a="y">Add them</button><button class="ghost" data-a="n">No thanks</button></div>`,'home');
   acts={y:()=>{mergeBackup(d);boot()},n:()=>boot()};return true}
 function boot(){try{
-if(!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openChain()&&!openKey()&&!openDraw()&&!openSignup())home();}
+if(!AC.route()&&!openCode()&&!openLink()&&!openJoin()&&!openMystery()&&!openGhost()&&!openBlank()&&!openChain()&&!openKey()&&!openDraw()&&!openSignup())home();}
 catch(e){console.error(e);try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}home()}}
 if(!movedGate()&&!openBundle())boot();
+AC.boot();
 setTimeout(()=>{if(ONSITE&&(store.get('ptp.signup2',null)||store.get('ptp.signup',null)))suPull().then(n=>{if(n&&$('.brand'))home()})},1500);
 if(ONSITE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 /* Home Screen app: check for a newer version on open and whenever it comes back to the front */
