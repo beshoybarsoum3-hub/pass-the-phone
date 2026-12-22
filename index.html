@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1797926182">
+<meta name="ptp-version" content="1797926506">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -5022,7 +5022,11 @@ const NDSONGS={
 1814131969|Year 3000|Jonas Brothers
 1814619125|Burnin' Up|Jonas Brothers
 1814619567|S.O.S.|Jonas Brothers
-1440915195|Beautiful Soul|Jesse McCartney`,
+1440915195|Beautiful Soul|Jesse McCartney
+178360061|Baby I'm Yours|Arctic Monkeys
+273400021|Dancing in the Moonlight|Toploader
+1163449957|Kiss Me|Sixpence None the Richer
+668403430|Sway|Michael Bublé`,
 "2010s pop":`
 626205216|Love On Top|Beyoncé
 780519961|Drunk in Love|Beyoncé ft. JAŸ-Z
@@ -5268,7 +5272,10 @@ const NDSONGS={
 1455151648|Talk|Khalid ft. Disclosure
 1440838488|The Less I Know the Better|Tame Impala
 1175094463|Makeba|Jain
-439618071|Sure Thing|Miguel`,
+439618071|Sure Thing|Miguel
+1632336468|I Hear a Symphony|Cody Fry
+1288543890|Loving Is Easy|Rex Orange County ft. Benny Sings
+368016726|Nothin' on You|B.o.B ft. Bruno Mars`,
 "2020s pop":`
 1730410734|TEXAS HOLD 'EM|Beyoncé
 1636790292|CUFF IT|Beyoncé
@@ -5406,7 +5413,10 @@ const NDSONGS={
 1743852427|Love Me Not|Ravyn Lenae
 1749616863|MILLION DOLLAR BABY|Tommy Richman
 1885055409|Folded|Kehlani
-1761678083|MUTT|Leon Thomas`,
+1761678083|MUTT|Leon Thomas
+1764940884|her|JVKE
+1640157165|golden hour|JVKE
+1633282808|Photograph|Cody Fry`,
 "Egyptian & Arabic":`
 1295177332|3 Daqat|Abu ft. Yousra
 1483038650|Habibi Ya Leil|Abu
@@ -5529,7 +5539,33 @@ const NDSONGS={
 1596114949|Ahla Wahda|Disco Misr
 557164617|Fi Eshk El Banat|Mohamed Mounir
 557566898|So Ya So|Mohamed Mounir
-1894622543|Yemken Kheir|Ramy Sabry`};
+1894622543|Yemken Kheir|Ramy Sabry
+1566793623|Shou Helou|Ziad Bourji
+1440053120|El Watar El Hassas|Sherine
+834608044|Ma Tegi Hena|Nancy Ajram
+532924484|Ya Ta3ebny|Tamer Hosny
+1645863298|Costarica|Cairokee`,
+"Classics & love songs":`
+360749423|Can't Take My Eyes Off You|Frankie Valli
+1440951662|Fly Me to the Moon (In Other Words)|Frank Sinatra ft. Count Basie
+715748058|L-O-V-E|Nat King Cole
+6829016315|Isn't She Lovely|Stevie Wonder
+1184119192|Put Your Head on My Shoulder|Paul Anka
+1440839443|At Last|Etta James
+715770841|This Will Be (An Everlasting Love)|Natalie Cole
+840431935|I Wanna Dance with Somebody (Who Loves Me)|Whitney Houston
+1423301921|My Girl|The Temptations
+68210790|Stand By Me|Ben E. King
+310527535|Just the Two of Us|Grover Washington, Jr. ft. Bill Withers
+1422721989|Sweet Caroline|Neil Diamond
+806447979|Everybody Loves Somebody|Dean Martin
+118142866|We Belong Together|Ritchie Valens
+1443454173|Somethin' Stupid|Frank & Nancy Sinatra
+420123652|Be My Baby|The Ronettes
+821876713|It's Been a Long, Long Time|Harry James & Kitty Kallen
+949550091|Can't Help Falling in Love|Elvis Presley
+1440649028|Quando Quando Quando|Engelbert Humperdinck
+1440834224|Hey Jude|The Beatles`};
 
 /* ---------- Needle Drop: game code ---------- */
 cfg.song=Object.assign({pick:'shuffle',who:'teams',cats:[],clip:30,rounds:10},cfg.song||{});
@@ -5574,7 +5610,7 @@ const ndScore=()=>ND.solo?`<div class="nd-solo">${ND.pl.slice().sort((a,b)=>b.sc
 function ndStart(){
   const ps=playing().map(p=>p.name),solo=cfg.song.who==='solo'&&ps.length>1;
   if(!solo){ensureTeams();teams.forEach(t=>{t.score=0;t.turn=0})}
-  ND={solo,pl:ps.map(n=>({name:n,score:0})),dj:cfg.song.pick==='dj',n:0,max:cfg.song.rounds,done:[],q:'',ph:'',tok:0,fails:0};
+  ND={solo,pl:ps.map(n=>({name:n,score:0})),dj:cfg.song.pick==='dj',n:0,max:cfg.song.rounds&&Math.min(cfg.song.rounds,ndPool().length),done:[],q:'',ph:'',tok:0,fails:0};
   const pool=ndPool();
   /* bless the player inside this tap so later songs may start on their own (iPhone) */
   const el=ndAudio();el.pause();keepAwake();
