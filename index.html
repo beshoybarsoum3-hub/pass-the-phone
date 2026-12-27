@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1798351107">
+<meta name="ptp-version" content="1798351215">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -2076,7 +2076,7 @@ function dealX(id,ps,c){
 const joinUrl=()=>JOIN_BASE+'#j-'+enc(JSON.stringify({g:LK.g,p:LK.p,h:LK.h?1:0,r:LK.r,t:LK.t}));
 /* live relay: a Firebase Realtime Database reached with plain web requests (rules: database.rules.json).
    Each topic is a random or code-based name holding short messages; anything older than 12 hours is ignored and deleted. */
-const RELAY_DB='';
+const RELAY_DB='https://partygamesapp-web-default-rtdb.firebaseio.com';
 const RELAY_AGE=12*3600e3;
 const relayUrl=(path,q)=>RELAY_DB+'/r/'+path+'.json'+(q?'?'+q:'');
 const relayTail='orderBy=%22%24key%22&limitToLast=1000';
