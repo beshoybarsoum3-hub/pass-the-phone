@@ -1271,13 +1271,13 @@ const GC={h:{},AB:'ABCDEFGHJKLMNPQRSTUVWXYZ',
     try{if(!crypto.subtle)throw 0;const iv=crypto.getRandomValues(new Uint8Array(12)),k=await GC.key(code);
       const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({g:id,p:payload}))));
       const body=GC.b64(iv)+'.'+GC.b64(ct),N=Math.ceil(body.length/3000),nonce=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-      let ok=true;for(let i=0;i<N;i++){const r=await fetch(LIVE+GC.topic(code),{method:'POST',body:nonce+'|'+i+'|'+N+'|'+body.slice(i*3000,(i+1)*3000)}).catch(()=>null);if(!r||!r.ok)ok=false}
+      let ok=true;for(let i=0;i<N;i++){const r=await relayPost(GC.topic(code),nonce+'|'+i+'|'+N+'|'+body.slice(i*3000,(i+1)*3000)).catch(()=>null);if(!r||!r.ok)ok=false}
       const mine=store.get('ptp.codes',{});mine[code]={g:id,at:Date.now()};store.set('ptp.codes',Object.fromEntries(Object.entries(mine).slice(-20)));
       return {code,url,ok}}catch(e){return {code,url,ok:false}}},
   /* joiner: fetch the latest complete data for a code. Resolves {g,p} or null */
   async get(code){code=GC.clean(code);GC.off=GC.busy=false;if(code.length!==4||!crypto.subtle)return null;
-    try{const r=await fetch(LIVE+GC.topic(code)+'/json?poll=1&since=all');if(!r.ok){GC.off=true;return null}const sets=Object.create(null),order=[];
-      for(const line of (await r.text()).split('\n')){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message'||!m.message)continue;
+    try{const rows=await relayRead(GC.topic(code)),sets=Object.create(null),order=[];
+      for(const m of rows){if(!m.message)continue;
         GC.busy=true;const [n,i,N,...rest]=m.message.split('|');if(!int(+i,0,199)||!int(+N,1,200))continue;if(!sets[n]){sets[n]={N:+N,c:{}};order.push(n)}sets[n].c[+i]=rest.join('|')}
       const k=await GC.key(code);
       for(const n of order.reverse()){const s=sets[n];if(Object.keys(s.c).length!==s.N)continue;
@@ -1307,8 +1307,8 @@ function sgNew(){
 const sgLeft=i=>[...SG.k].filter((x,j)=>x===String(i)&&!SG.r[j]).length;
 const sgUrl=()=>JOIN_BASE+'#k-'+enc(JSON.stringify({w:SG.w,k:SG.k,t:SG.t,f:SG.f}));
 let sgES=null;
-function sgListen(){if(sgES)sgES.close();if(!SG.t||!window.EventSource)return;try{sgES=new EventSource(LIVE+SG.t+'/sse?since=all');sgES.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.message)sgApply(JSON.parse(m.message),true)}catch(e){}}}catch(e){}}
-function sgAct(e){e.id=Math.random().toString(36).slice(2,9);sgApply(e,false);if(SG.t)try{fetch(LIVE+SG.t,{method:'POST',body:JSON.stringify(e)}).catch(()=>{})}catch(_){}}
+function sgListen(){if(sgES)sgES.close();if(!SG.t||!window.EventSource)return;try{sgES=new RelayStream(SG.t);sgES.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.message)sgApply(JSON.parse(m.message),true)}catch(e){}}}catch(e){}}
+function sgAct(e){e.id=Math.random().toString(36).slice(2,9);sgApply(e,false);if(SG.t)try{relayPost(SG.t,JSON.stringify(e)).catch(()=>{})}catch(_){}}
 function sgApply(e,remote){const s=SG;if(!s||!e||!okStr(e.id,20)||(e.k!=='end'&&!(e.k==='r'&&int(e.i,0,24)))||s.seen[e.id])return;s.seen[e.id]=1;
   if(e.k==='end'){if(s.over==null){s.turn=1-s.turn;s.sel=-1}}
   if(e.k==='r'&&!s.r[e.i]&&s.over==null){const k=s.k[e.i],cur=s.turn;s.r[e.i]=true;s.sel=-1;
@@ -1462,7 +1462,7 @@ function tmHost(g){
     <p class="note" id="live">Checking the live connection…</p>
     <button data-a="me" style="min-height:60px">Open my own page</button>
     <button class="ghost" data-a="new">Start a new game</button>`,id,true);
-  try{fetch(LIVE+g.t,{method:'POST',body:JSON.stringify({k:'hi'})}).then(r=>{const e=$('#live');if(e)e.textContent=r.ok?'● Live connection works.':'The live connection failed. Open the app from the website and try again.'},()=>{const e=$('#live');if(e)e.textContent='This needs the website version of the app (Claude\'s viewer blocks the live connection). Open it from the website and start again.'})}catch(e){}
+  try{relayPost(g.t,JSON.stringify({k:'hi'})).then(r=>{const e=$('#live');if(e)e.textContent=r.ok?'● Live connection works.':'The live connection failed. Open the app from the website and try again.'},()=>{const e=$('#live');if(e)e.textContent='This needs the website version of the app (Claude\'s viewer blocks the live connection). Open it from the website and start again.'})}catch(e){}
   const fb=()=>{$('#lm').innerHTML=`<div class="card"><p>Press and hold the box, then tap Copy.</p><textarea class="copybox" readonly>${esc(url)}</textarea></div>`;$('#lm textarea').select()};
   const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{$('#lm').innerHTML='<p class="card">✓ Link copied. Paste it in your group chat.</p>'},fb)}catch(e){fb()}};
   if(!g.code&&!g.mk){const {cok,code,mk,...data}=g;g.mk=1;GC.make('telephone',data).then(r=>{delete g.mk;if(r.ok){g.code=r.code;g.cok=1;store.set('ptp.tmhost',g);url=r.url;const c=$('#gcwrap');if(c)c.innerHTML=GC.badge(r.code)}})}
@@ -1482,9 +1482,9 @@ function tmView(g,back){
   const onMsg=d=>{if(!d||d.k!=='e'||!int(d.c,0,N-1)||!int(d.s,0,R-1)||!int(d.n,1,60)||!int(d.i,0,d.n-1)||!okStr(d.d,4000)||(d.t!=='img'&&d.t!=='txt')||!g.p.includes(d.by)||d.by!==g.p[(d.c+d.s)%N])return;const kk=d.c+':'+d.s;if(st.e[kk])return;
     const pk=kk+':'+d.n;(parts[pk]=parts[pk]||[])[d.i]=d.d;if(parts[pk].filter(x=>x!=null).length<d.n)return;
     st.e[kk]={t:d.t,v:parts[pk].join(''),by:d.by};save();if(waiting&&$('#tmnet'))render()};
-  try{tmES=new EventSource(LIVE+g.t+'/sse?since=all');tmES.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.message)onMsg(JSON.parse(m.message))}catch(e){}};
+  try{tmES=new RelayStream(g.t);tmES.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.message)onMsg(JSON.parse(m.message))}catch(e){}};
     tmES.onerror=()=>{const e=$('#tmnet');if(e)e.textContent='Reconnecting…'};tmES.onopen=()=>{const e=$('#tmnet');if(e)e.textContent=''}}catch(e){}
-  const post=body=>fetch(LIVE+g.t,{method:'POST',body}).then(r=>{if(!r.ok)throw 0});
+  const post=body=>relayPost(g.t,body).then(r=>{if(!r.ok)throw 0});
   const flush=()=>{if(!st.q.length)return Promise.resolve();const b=st.q[0];return post(b).then(()=>{st.q.shift();save();return flush()})};
   const submit=(c,s,t,v)=>{st.e[c+':'+s]={t,v,by:st.me};const n=Math.ceil(v.length/2800)||1;
     for(let i=0;i<n;i++)st.q.push(JSON.stringify({k:'e',c,s,t,by:st.me,i,n,d:v.slice(i*2800,(i+1)*2800)}));save();
@@ -1788,8 +1788,7 @@ const suLink=i=>JOIN_BASE+'#s-'+i.t.slice(4)+i.pub;
 const suKey=k=>crypto.subtle.importKey('raw',hexB(k),'AES-GCM',false,['encrypt','decrypt']);
 let suAsk=[];
 async function suPull(){if(!crypto.subtle)return 0;const old=store.get('ptp.signup',null),cur=store.get('ptp.signup2',null);let n=0;const seen=store.get('ptp.signup.seen',[]);
-  const read=async(t,open)=>{try{const r=await fetch(LIVE+t+'/json?poll=1&since=all');if(!r.ok)return;
-    for(const line of (await r.text()).split('\n').slice(-300)){if(!line.trim())continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(m.event!=='message'||!okStr(m.message,2000)||seen.includes(m.id))continue;seen.push(m.id);
+  const read=async(t,open)=>{try{for(const m of (await relayRead(t)).slice(-300)){if(!okStr(m.message,2000)||seen.includes(m.id))continue;seen.push(m.id);
       try{const d=await open(m.message),nm=cleanName(d.n),ph=cleanPhone(d.p);if(!nm)continue;
         const ex=players.find(x=>x.name.toLowerCase()===nm.toLowerCase());
         if(ex){/* never swap a saved number without asking */if(ph&&digits(ph)!==digits(ex.phone)){suAsk=suAsk.filter(a=>a.name!==ex.name);suAsk.push({name:ex.name,phone:ph})}}
@@ -1808,7 +1807,7 @@ function suView(t,k){
     <form id="sf"><input id="snm" placeholder="Your name" maxlength="24" autocomplete="name" aria-label="Your name"><input id="sph" type="tel" inputmode="tel" placeholder="Phone (optional)" autocomplete="tel" aria-label="Phone number"><button type="submit" style="flex:1 1 100%">Add me</button></form><p class="note" id="smsg"></p>`,'home');
   $('#sf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#snm').value.trim();if(!n){$('#smsg').textContent='Add your name first.';return}
     try{let key,head='';if(k.length>32){const me=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveKey']);key=await suShared(me.privateKey,k);head=bHex(new Uint8Array(await crypto.subtle.exportKey('raw',me.publicKey)))+'.'}else key=await suKey(k);const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({n,p:$('#sph').value.trim()}))));
-      const r=await fetch(LIVE+t,{method:'POST',body:head+bHex(iv)+'.'+bHex(ct)});if(!r.ok)throw 0;
+      const r=await relayPost(t,head+bHex(iv)+'.'+bHex(ct));if(!r.ok)throw 0;
       show(`<div class="full"><h1>You're in</h1><p>Thanks, ${esc(n)}. You'll show up in your friend's player list.</p><button class="ghost" data-a="home">Open the games</button></div>`,'home');acts={home:()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()}}}
     catch(err){$('#smsg').textContent='That didn\'t go through. Check your connection and try again.'}});
   return true}
@@ -2058,15 +2057,43 @@ function dealX(id,ps,c){
   if(c.mode!=='link')return deal(id,ps,c);
   const o={...c};delete o.mode;const sig=id+'|'+ps.join(',')+'|'+JSON.stringify(o);
   if(LK&&LK.sig===sig&&LK.n<LK.r.length)LK.n++;
-  else{if(LK&&LK.t&&LK.cok)try{fetch(LIVE+LK.t,{method:'POST',body:'new'}).catch(()=>{})}catch(e){}
+  else{if(LK&&LK.t&&LK.cok)try{relayPost(LK.t,'new').catch(()=>{})}catch(e){}
     LK={sig,g:id,p:ps,h:!!c.hint,n:1,t:'ptp-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join(''),r:Array.from({length:id==='mafia'?12:30},()=>pack(id,deal(id,ps,c)))}}
   store.set('ptp.link',LK);
   return unpack(id,ps,LK.r[LK.n-1],LK.h);
 }
 const joinUrl=()=>JOIN_BASE+'#j-'+enc(JSON.stringify({g:LK.g,p:LK.p,h:LK.h?1:0,r:LK.r,t:LK.t}));
-const LIVE='https://ntfy.sh/';
+/* live relay: a Firebase Realtime Database reached with plain web requests (rules: database.rules.json).
+   Each topic is a random or code-based name holding short messages; anything older than 12 hours is ignored and deleted. */
+const RELAY_DB='';
+const RELAY_AGE=12*3600e3;
+const relayUrl=(path,q)=>RELAY_DB+'/r/'+path+'.json'+(q?'?'+q:'');
+const relayTail='orderBy=%22%24key%22&limitToLast=1000';
+/* newest 1000 messages, oldest first; also clears out expired ones, which the rules let anyone delete */
+function relayRows(topic,data){if(!data||typeof data!=='object')return [];const old=[],rows=[];
+  for(const id of Object.keys(data).sort()){const v=data[id];if(!v||typeof v.m!=='string'||!Number.isFinite(v.t))continue;if(Date.now()-v.t>RELAY_AGE)old.push(id);else rows.push({id,time:Math.floor(v.t/1000),event:'message',message:v.m})}
+  old.slice(0,60).forEach(id=>fetch(relayUrl(topic+'/'+id,'x-http-method-override=DELETE'),{method:'POST'}).catch(()=>{}));return rows}
+function relayPost(topic,body){if(!RELAY_DB)return Promise.resolve({ok:false});
+  const mine=store.get('ptp.topics',{});mine[topic]=Date.now();store.set('ptp.topics',Object.fromEntries(Object.entries(mine).slice(-60)));
+  return fetch(relayUrl(topic),{method:'POST',body:JSON.stringify({m:String(body),t:{'.sv':'timestamp'}})})}
+async function relayRead(topic){if(!RELAY_DB)throw 0;const res=await fetch(relayUrl(topic,relayTail));if(!res.ok)throw 0;return relayRows(topic,await res.json())}
+/* works like an EventSource: the whole history first, then each new message once */
+class RelayStream{
+  constructor(topic){this.onopen=this.onmessage=this.onerror=null;this.es=null;
+    if(!RELAY_DB||!window.EventSource){setTimeout(()=>this.onerror&&this.onerror(),0);return}
+    const seen=new Set(),es=this.es=new EventSource(relayUrl(topic,relayTail));
+    es.onopen=()=>this.onopen&&this.onopen();es.onerror=()=>this.onerror&&this.onerror();
+    const take=ev=>{let d;try{d=JSON.parse(ev.data)}catch(e){return}if(!d||d.data==null)return;
+      const id=d.path.slice(1);for(const m of relayRows(topic,id?{[id]:d.data}:d.data)){if(seen.has(m.id))continue;seen.add(m.id);if(this.onmessage)this.onmessage({data:JSON.stringify(m)})}};
+    es.addEventListener('put',take);es.addEventListener('patch',take);
+    es.addEventListener('cancel',()=>{es.close();if(this.onerror)this.onerror()})}
+  get readyState(){return this.es?this.es.readyState:2}
+  close(){if(this.es)this.es.close()}
+}
+/* tidy up this phone's old topics */
+setTimeout(async()=>{if(!RELAY_DB)return;const mine=store.get('ptp.topics',{});for(const t of Object.keys(mine).filter(t=>Date.now()-mine[t]>RELAY_AGE+6e5).slice(0,10)){try{if((await relayRead(t)).length)continue}catch(e){continue}const now=store.get('ptp.topics',{});delete now[t];store.set('ptp.topics',now)}},8000);
 function openCode(){const m=location.hash.match(/^#c-([A-Za-z]{4})(?:-([\w.~]+))?$/);if(!m)return false;GC.join(m[1],m[2]);return true}
-function liveSend(){if(!LK||!LK.t)return Promise.resolve(false);try{return fetch(LIVE+LK.t,{method:'POST',body:String(LK.n)}).then(r=>r.ok,()=>false)}catch(e){return Promise.resolve(false)}}
+function liveSend(){if(!LK||!LK.t)return Promise.resolve(false);try{return relayPost(LK.t,String(LK.n)).then(r=>r.ok,()=>false)}catch(e){return Promise.resolve(false)}}
 let liveES=null;
 function shareRoles(d,id,after){
   let url=LK.code&&LK.cok?GC.url(LK.code):joinUrl();const first=LK.n===1,maf=id==='mafia';
@@ -2095,7 +2122,7 @@ function joinView(J,key,back,force){
   const save=()=>store.set(key,st),id=J.g,name=G(id).name;
   const rows=()=>unpack(id,J.p,J.r[st.n-1],J.h);
   let onList=false,live=false,over=false;
-  if(!back&&J.t&&window.EventSource){try{if(liveES)liveES.close();liveES=new EventSource(LIVE+J.t+'/sse?since=all');
+  if(!back&&J.t&&window.EventSource){try{if(liveES)liveES.close();liveES=new RelayStream(J.t);
     liveES.onopen=()=>{live=true;const e=$('#livep');if(e)e.textContent='● Live: this page follows the host\'s rounds.'};
     liveES.onmessage=ev=>{try{const msg=JSON.parse(ev.data).message;if(msg==='new'){live=false;over=true;const e=$('#livep');if(e)e.innerHTML='<b>The host started a new game.</b> Ask them for the new code or link.';return}const n=+msg;if(n>=1&&n<=J.r.length&&n!==st.n){st.n=n;save();if(onList){list();tone(880,.1)}}}catch(e){}}}catch(e){}}
   const list=()=>{save();menu=!back;onList=true;
@@ -3389,7 +3416,7 @@ const CLIP=(()=>{
 const ACTN={1:'Who are you?',2:'The evidence',3:'The last clues'};
 const mmAdv=()=>!!(MM&&mmS(MM.s).adv);
 const mmTopic=c=>'pmm-q7x2-'+c;
-const mmLive=e=>{if(!MM||!MM.code||!mmAdv())return;try{fetch(LIVE+mmTopic(MM.code),{method:'POST',body:JSON.stringify(e)}).catch(()=>{})}catch(x){}};
+const mmLive=e=>{if(!MM||!MM.code||!mmAdv())return;try{relayPost(mmTopic(MM.code),JSON.stringify(e)).catch(()=>{})}catch(x){}};
 const mmSleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mmReduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 /* one full-screen scene. build(el,W) animates; W(ms) waits and throws once skipped */
@@ -3485,7 +3512,7 @@ function mmGuestLive(J,S,st,save,view){
       else if(e.st==='x')return mmGuestX();
       else return;
       view(n||undefined)})};
-  try{const es=new EventSource(LIVE+mmTopic(J.code)+'/sse?since=all');window.mmES=es;
+  try{const es=new RelayStream(mmTopic(J.code));window.mmES=es;
     const seen=new Set();es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event&&m.event!=='message')return;if(m.id){if(seen.has(m.id))return;seen.add(m.id)}const tm=m.time||0;if(tm<(st.lt||0))return;st.lt=tm;apply(JSON.parse(m.message),tm*1000>opened-4000)}catch(x){}}}catch(e){}
 }
 function mmGuestX(){menu=true;show(`<div class="full"><span class="stamp">Case closed</span><h2>The narrator ended this game</h2><p class="mute">Ask them for a new code to play again.</p><button class="ghost" data-a="home">Open the games</button></div>`,'mystery');acts={home:mmHome}}
@@ -3615,11 +3642,11 @@ function ghState(S){
 const ghId=()=>Math.random().toString(36).slice(2,10);
 function ghSave(S){store.set(S.key,S)}
 function ghEmit(S,e){e.i=ghId();S.ev.push(e);S.seen=S.seen||{};S.seen[e.i]=1;ghSave(S);
-  if(S.t){const b=JSON.stringify(e);try{fetch(LIVE+S.t,{method:'POST',body:b}).catch(()=>{})}catch(x){}}}
+  if(S.t){const b=JSON.stringify(e);try{relayPost(S.t,b).catch(()=>{})}catch(x){}}}
 /* follow a live game. onNew runs after each event this phone hasn't seen */
 function ghSub(S,onNew,onState){
   if(!S.t||!window.EventSource)return onState&&onState(false);
-  try{if(liveES)liveES.close();liveES=new EventSource(LIVE+S.t+'/sse?since=all');
+  try{if(liveES)liveES.close();liveES=new RelayStream(S.t);
     liveES.onopen=()=>onState&&onState(true);liveES.onerror=()=>{if(liveES&&liveES.readyState!==1)onState&&onState(false)};
     liveES.onmessage=m=>{try{const e=JSON.parse(JSON.parse(m.data).message);S.seen=S.seen||{};if(!okGhEv(e)||(e.w&&!S.d.includes(e.w))||S.seen[e.i])return;S.seen[e.i]=1;S.ev.push(e);ghSave(S);onNew(e)}catch(x){}}}catch(x){onState&&onState(false)}
 }
@@ -4005,7 +4032,7 @@ function bxMatch(st,D,a,b){
   const w=st.wild&&st.wild.w;return !!w&&((x===w[0]&&y===w[1])||(x===w[1]&&y===w[0]));
 }
 
-/* ----- events, live sync (ntfy), and a retry queue for when the relay says slow down ----- */
+/* ----- events, live sync, and a retry queue for when the relay says slow down ----- */
 const bxId=()=>Math.random().toString(36).slice(2,10);
 function bxSave(S){store.set(S.key,S)}
 function bxEmit(S,e){
@@ -4018,13 +4045,13 @@ let bxRetry=null,bxWait=1500;
 function bxFlush(S){
   if(!S.t||!S.q||!S.q.length||bxFlush.busy)return;bxFlush.busy=1;
   const e=S.q[0];
-  fetch(LIVE+S.t,{method:'POST',body:JSON.stringify(e)}).then(r=>{if(!r.ok)throw 0;S.q.shift();bxSave(S);bxWait=1500;bxFlush.busy=0;bxNet(true);bxFlush(S)})
+  relayPost(S.t,JSON.stringify(e)).then(r=>{if(!r.ok)throw 0;S.q.shift();bxSave(S);bxWait=1500;bxFlush.busy=0;bxNet(true);bxFlush(S)})
     .catch(()=>{bxFlush.busy=0;bxNet(false);clearTimeout(bxRetry);bxRetry=setTimeout(()=>bxFlush(S),bxWait);bxWait=Math.min(bxWait*2,20000)});
 }
 function bxNet(ok){const e=$('#bxnet');if(e)e.hidden=ok}
 function bxSub(S,onNew){
   if(!S.t||!window.EventSource)return;
-  try{if(liveES)liveES.close();liveES=new EventSource(LIVE+S.t+'/sse?since=all');
+  try{if(liveES)liveES.close();liveES=new RelayStream(S.t);
     liveES.onopen=()=>{bxNet(true);bxFlush(S)};
     liveES.onmessage=m=>{try{const e=JSON.parse(JSON.parse(m.data).message);S.seen=S.seen||{};if(!e||!['j','f','w','u','g','x','end'].includes(e.k)||!okStr(e.i,20)||!e.i||S.seen[e.i]||!Number.isFinite(e.L)||!Number.isFinite(e.ts)||(e.p!=null&&!S.o.includes(e.p))||(e.l!=null&&!S.o.includes(e.l))||(e.v!=null&&!okStr(e.v,40)))return;
       S.seen[e.i]=1;S.ev.push(e);S.L=Math.max(S.L||0,e.L||0);bxSave(S);onNew(e)}catch(x){}}}catch(x){}

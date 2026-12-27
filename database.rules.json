@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "r": {
+      "$topic": {
+        ".read": "$topic.matches(/^(ptp|pgc|pmm)-[A-Za-z0-9-]{4,44}$/)",
+        "$id": {
+          ".write": "$topic.matches(/^(ptp|pgc|pmm)-[A-Za-z0-9-]{4,44}$/) && ((!data.exists() && newData.exists() && $id.matches(/^-[A-Za-z0-9_-]{19}$/)) || (data.exists() && !newData.exists() && data.child('t').val() < now - 43200000))",
+          ".validate": "newData.hasChildren(['m', 't'])",
+          "m": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 8000" },
+          "t": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
