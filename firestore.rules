@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // One private document per account: `d` is the encrypted players blob, `kc` tells other
+    // devices the password was reset, pe/ps/pl describe the linked phone login.
+    match /users/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && okUser(request.resource.data);
+    }
+    // One document per linked phone login, readable only by that login: `e` is the email of the account it opens.
+    match /phones/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['e']) && request.resource.data.e is string && request.resource.data.e.size() < 321;
+    }
+    function okUser(x) {
+      return x.keys().hasOnly(['d', 'kc', 'pe', 'ps', 'pl'])
+        && x.get('d', '') is string && x.get('d', '').size() < 400000
+        && x.get('kc', '') is string && x.get('kc', '').size() < 200
+        && x.get('pe', '') is string && x.get('pe', '').size() < 200
+        && x.get('ps', '') is string && x.get('ps', '').size() < 200
+        && x.get('pl', '') is string && x.get('pl', '').size() < 5;
+    }
+  }
+}
