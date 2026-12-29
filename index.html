@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-title" content="Party Games">
-<meta name="ptp-version" content="1798525510">
+<meta name="ptp-version" content="1798580083">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Party Games</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -779,6 +779,11 @@ body.ndon #app .nd{padding-top:0}
 .nd-top{display:flex;align-items:center;min-height:36px;margin-bottom:12px;padding-right:100px}
 .nd-frame{aspect-ratio:16/9;min-height:200px;width:100%;background:#120e3a;border-radius:14px;overflow:hidden}.nd-frame iframe{display:block;width:100%;height:100%;border:0}
 .nd-host{text-align:center;color:var(--mute)}
+.nd-intro{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nd-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nd-cats button{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;text-align:left;background:var(--card);color:var(--ink);padding:14px 16px;min-height:88px;line-height:1.15}
+.nd-cats b{font-size:18px;text-wrap:balance}.nd-cats span{font-size:14px;font-weight:500;color:var(--mute)}
+.nd .nd-back{align-self:flex-start}
 /* ===== critic pass, Dec 2026 ===== */
 body{overflow-wrap:break-word}
 .note,.chip,.lab,.mute,.plist b,.plist small{overflow-wrap:anywhere}
@@ -5040,593 +5045,2003 @@ ${[0,1,2,3,4,5].map(i=>{const c=i%2,r=Math.floor(i/2),x=44+c*58,y=14+r*20,open=i
 GAMES.push({id:'feud',name:'Poll Position',min:2,max:24,tag:'Guess what everyone else said. Top answers only.',
  how:['Split into two teams. Each round has one question, like "Name something people lose all the time", and a board of the most popular answers.','Face-off: one player from each team. The first to slap the table answers. Higher on the board wins, and that team can play the question or pass it.','The playing team takes turns guessing, one person at a time. Every answer you find adds to the bank. A wrong answer is a strike.','Three strikes and the other team gets one guess to steal the whole bank. Find every answer and the bank is yours. The last round counts double.']});
 
-/* ---------- Needle Drop: songs (YouTube video id|title|artist) ---------- */
+/* ---------- Needle Drop: songs (YouTube video id|title|artist|channel number) ---------- */
 const NDSONGS={
-"Y2K & 2000s":`
-oHjQYLhvxuM|...Baby One More Time|Britney Spears
-0xJ1pvzQ-As|Oops!... I Did It Again|Britney Spears
-NuvxOtM6iv8|Toxic|Britney Spears
-cLpZwvl4kww|Womanizer|Britney Spears
-kUC-FV_DJKM|Circus|Britney Spears
-D_fP5tAsg-s|Bye Bye Bye|*NSYNC
-t1NGFOPxOyU|It's Gonna Be Me|*NSYNC
-NEfduW-vjVU|I Want It That Way|Backstreet Boys
-tX5OgOj9VFg|Genie in a Bottle|Christina Aguilera
-2NdCPJkagps|Beautiful|Christina Aguilera
--RwFOzjG6o0|Crazy in Love|Beyoncé ft. JAŸ-Z
-za5a8n_GU5o|Irreplaceable|Beyoncé
-Pj7KDeGkhH0|Halo|Beyoncé
-pAHRdGmxFiE|Single Ladies (Put a Ring on It)|Beyoncé
-e3pWWSNkwEs|If I Were a Boy|Beyoncé
-RTeGp-IXesI|Umbrella|Rihanna ft. JAŸ-Z
-tncNMtmmvfk|Pon de Replay|Rihanna
-HUlQkTWSEC4|SOS|Rihanna
-_852uI4VDRE|Don't Stop the Music|Rihanna
-AogQq1nkPVU|Disturbia|Rihanna
-HjR4u3T473E|Take a Bow|Rihanna
-OYmK2oI-ZPs|Hips Don't Lie|Shakira ft. Wyclef Jean
-8R_qI8itjNo|Whenever, Wherever|Shakira
-YWsh1f6xTFg|She Wolf|Shakira
-izxZ5uwI0Ok|Poker Face|Lady Gaga
-a4EecfTfRy8|Just Dance|Lady Gaga ft. Colby O'Donis
-YxF1apQfUxU|Bad Romance|Lady Gaga
-z9scyni-4oM|Paparazzi|Lady Gaga
-nVEWfcOhjB8|LoveGame|Lady Gaga
-2bPql_0pebQ|I Kissed a Girl|Katy Perry
-8VjUo37TizM|Hot N Cold|Katy Perry
-XnQbyr5vkFc|Love Story|Taylor Swift
-x-L4u4VeaOw|You Belong with Me|Taylor Swift
-Y2fwclcLmuU|Party in the U.S.A.|Miley Cyrus
-Dm1ZtgBe1lg|The Climb|Miley Cyrus
-WQgfX2Od0C8|See You Again|Miley Cyrus
-MUC-CqivaSs|Since U Been Gone|Kelly Clarkson
-P7dMCCubUEs|Because of You|Kelly Clarkson
-c7HBqC7ZmO0|My Life Would Suck Without You|Kelly Clarkson
-PJCWNWoALZo|Complicated|Avril Lavigne
-LuAP8R3LYeQ|Sk8er Boi|Avril Lavigne
-SoFOrJ_3BRE|Girlfriend|Avril Lavigne
-1z0SYD0NTJ0|I'm with You|Avril Lavigne
-CArwQ2G18xE|A Thousand Miles|Vanessa Carlton
-tV5udYE8Bkk|Unwritten|Natasha Bedingfield
-4Fp3_zzIZig|Bubbly|Colbie Caillat
-nKR0Vo3BFV8|Mr. Brightside|The Killers
-wcP5Z8Sw4nM|Viva la Vida|Coldplay
-r6ri_bVHAkA|Yellow|Coldplay
-BbaxinDH_C0|Clocks|Coldplay
-q6oRM2srLzo|Fix You|Coldplay
-Sec1Ki59bhE|This Love|Maroon 5
-zJmVq8-p1CE|She Will Be Loved|Maroon 5
-2LNcOM7H6DM|Apologize|OneRepublic
-1xnF8LGesGg|How to Save a Life|The Fray
-IG9gRiHxiLQ|Boulevard of Broken Dreams|Green Day
-1a0_zGVPMs4|Hey There Delilah|Plain White T's
-GnJeGGL2gic|Bad Day|Daniel Powter
-mXHhQA1YRZI|You're Beautiful|James Blunt
-ZyjPskd1Dmw|I'm Yours|Jason Mraz
-fjOrDT2ICrs|Drops of Jupiter|Train
-F1Q5F2IExzE|Hey, Soul Sister|Train
-1UJ__iUsWkU|How You Remind Me|Nickelback
-O7xFdFjW0nQ|In the End|LINKIN PARK
-P-MVmxrEjU4|Numb|LINKIN PARK
-xloshnjK0G8|Bring Me to Life|Evanescence
-D7dX3nYLKqI|Stacy's Mom|Fountains Of Wayne
-oReErpM6kQ0|Ms. Jackson|Outkast
-jhWeHMUKKFo|Yeah!|USHER ft. Lil Jon & Ludacris
-GN-bMQQtTKE|Burn|USHER
-x7eEwa0SzPA|Lose Yourself|Eminem
-gAHrz_sw3ns|Without Me|Eminem
-kXItUMJRAOE|The Real Slim Shady|Eminem
-askGnCvgSfs|Mockingbird|Eminem
-MerHmZa844A|In da Club|50 Cent
-Yda82H9UG24|Candy Shop|50 Cent ft. Olivia
-zZYwuvLGzvg|Dilemma|Nelly ft. Kelly Rowland
-VcaOg14k0e8|Heartless|Kanye West
-52WbRVGAUBI|Empire State of Mind|JAY-Z ft. Alicia Keys
-LhDVZVNiQlM|Low|Flo Rida ft. T-Pain
-kkAAPKQXP_4|Smack That|Akon ft. Eminem
-D2txpf6znac|Don't Matter|Akon
-j-LPhxAGMA0|Whatever You Like|T.I.
-f3-BI_-8ALM|Because of You|Ne-Yo
-NLr4PfYMEWw|Miss Independent|Ne-Yo
-Ye5SM-v5U1E|With You|Chris Brown
-4AzW9_fF0I0|Forever|Chris Brown
-2NA7u63nUbU|No One|Alicia Keys
-Fn0bzsj6zkA|Fallin'|Alicia Keys
-YhV-SF8jeHc|If I Ain't Got You|Alicia Keys
-xMt1vHky0m4|We Belong Together|Mariah Carey
-1JibWWJFHT0|Promiscuous|Nelly Furtado ft. Timbaland
-B_J2dB1_ftI|Say It Right|Nelly Furtado
--5X8-Dv90n0|I'm Like a Bird|Nelly Furtado
-zg9EU3bCyl0|SexyBack|Justin Timberlake ft. Timbaland
-afN2TilugTk|Cry Me a River|Justin Timberlake
--TTGZMDVuwY|Rock Your Body|Justin Timberlake
-vCj0pmYcctA|My Love|Justin Timberlake ft. T.I.
-GzoTgLGX7IM|I Gotta Feeling|Black Eyed Peas
-rPmcA5BtO6s|Boom Boom Pow|Black Eyed Peas
-3AW-ruxjtOc|Where Is the Love?|Black Eyed Peas
-mRZs7U9NO68|My Humps|Black Eyed Peas
-s082npiHRh0|Pump It|Black Eyed Peas
-mLJlUoPhjA8|Don't Cha|The Pussycat Dolls & Busta Rhymes
-tglS7XX0hYU|Buttons|The Pussycat Dolls
-7L8yDrnuIog|It Wasn't Me|Shaggy ft. Ricardo Ducent
-hBtYb56EcGk|Replay|Iyaz
-1lbWOZRtj2A|Fireflies|Owl City
-1NENLN0j1RY|Down|Jay Sean
-dlGgu4PzDZc|Get the Party Started|P!nk
-Iyy16BtOurU|So What|P!nk
-x7VXJl7w304|Who Knew|P!nk
-w42pSGRICag|Rehab|Amy Winehouse
-YEj-kAKCJ_Y|Chasing Pavements|Adele
-oQCzy5Te1nI|Suddenly I See|KT Tunstall
-qNXZHEXUs3A|Year 3000|Jonas Brothers
-ioVkelN0D5E|Beautiful Soul|Jesse McCartney
-4gSWftZycfw|Kiss Me|Sixpence None the Richer
-OL9lbs77kaY|Sway|Michael Bublé
-qJ1Xsiv82pQ|Live Your Life|T.I. ft. Rihanna
-KoJacQfAB3k|No Air|Jordin Sparks & Chris Brown
-`,
-"2010s pop":`
-G1vNG0HmtTY|Love On Top|Beyoncé
-sdttjmRwlTg|Drunk in Love|Beyoncé ft. JAŸ-Z
-RRC9ucTr0RA|We Found Love|Rihanna ft. Calvin Harris
-NkABGbJcR9U|Only Girl (In the World)|Rihanna
-h2yWeSnyK1M|Diamonds|Rihanna
-3n5mabxsdQY|What's My Name?|Rihanna ft. Drake
-Kv_4XD43-ZI|Work|Rihanna ft. Drake
-lj_rF0pcPZw|Needed Me|Rihanna
-QJdi8UFrjkY|Love On the Brain|Rihanna
-MI0amemj0lk|Born This Way|Lady Gaga
-ok2MHsXUmyI|Shallow|Lady Gaga & Bradley Cooper
-fV6MlYlQcDg|Telephone|Lady Gaga ft. Beyoncé
-EcZ4uLYRkcc|Firework|Katy Perry
-WyyN94g1iPQ|Teenage Dream|Katy Perry
-VNp-yn_a7KU|California Gurls|Katy Perry ft. Snoop Dogg
-qqYqcBc9rzY|Last Friday Night (T.G.I.F.)|Katy Perry
-mrwmKZQYpRg|Roar|Katy Perry
-NJ-HmvAZ3Co|Dark Horse|Katy Perry ft. Juicy J
-bgsrz04gd-c|Shake It Off|Taylor Swift
-4iP4rIzWbY4|Blank Space|Taylor Swift
-tMMiec_Vv0k|Style|Taylor Swift
-8W2wSQtUHQ4|Bad Blood|Taylor Swift
-gbLH2fx22XE|We Are Never Ever Getting Back Together|Taylor Swift
-VsWyxbQxOb0|I Knew You Were Trouble.|Taylor Swift
-FVRL1Bvzf0k|22|Taylor Swift
-yxV0wjrxl10|Look What You Made Me Do|Taylor Swift
-rLHleLq3Nvs|Delicate|Taylor Swift
-S6v19lLIn3o|Cruel Summer|Taylor Swift
-gaa5gKpFYEQ|Lover|Taylor Swift
-QgoU-2BXrfM|Wrecking Ball|Miley Cyrus
-XY_t_mvEOJM|We Can't Stop|Miley Cyrus
-zjNh2dBv5_s|Paradise|Coldplay
-UoWgwPWfr1c|A Sky Full of Stars|Coldplay
-cyQQIJmgpsk|Moves Like Jagger|Maroon 5 ft. Christina Aguilera
-s-IQseeGSyA|Sugar|Maroon 5
-VGKiz28UYRU|Girls Like You|Maroon 5 ft. Cardi B
-F6aN8hL_MXI|Payphone|Maroon 5 ft. Wiz Khalifa
-OA4dcR-Q__c|Animals|Maroon 5
-YY0-V2Yeiwc|Memories|Maroon 5
-KjzXIrx8skw|Counting Stars|OneRepublic
-YHy2rGymSDs|Love the Way You Lie|Eminem ft. Rihanna
-GDC2p7S6-jY|Not Afraid|Eminem
-rkbEdm129aI|The Monster|Eminem ft. Rihanna
-_Q_x5ElNM0U|Good Feeling|Flo Rida
-1hixrio_uq8|On the Floor|Jennifer Lopez ft. Pitbull
-Wg_rlzb3hYA|Can't Stop the Feeling!|Justin Timberlake
-EuYJtrctyfw|Mirrors|Justin Timberlake
-SRn4Fh47kok|Rolling in the Deep|Adele
-JXrrn87OlkM|Someone Like You|Adele
-vNEVVnagn4s|Set Fire to the Rain|Adele
-IhdC8GyGsIA|Hello|Adele
-8DgNQBKVDyM|Dynamite|Taio Cruz
-7MKliMVwqUY|Uptown Funk|Mark Ronson ft. Bruno Mars
-DIC1AzEgnnw|Just the Way You Are|Bruno Mars
-feBjWUrGGU8|Grenade|Bruno Mars
-qkm4-C476fw|The Lazy Song|Bruno Mars
-XswodyhBHTI|Locked Out of Heaven|Bruno Mars
-z4B8JIJusx4|When I Was Your Man|Bruno Mars
-Fi-DZACGtM0|Treasure|Bruno Mars
-37nMgFt37qc|24K Magic|Bruno Mars
-hNgjSnLfEsU|That's What I Like|Bruno Mars
-WJlyKXQKG4M|Shape of You|Ed Sheeran
-xmdSqRFr8tc|Thinking Out Loud|Ed Sheeran
-oUKMS4_V5s4|Perfect|Ed Sheeran
-DXAlsg7nS0Q|Castle on the Hill|Ed Sheeran
-jhLTLFOFJ3o|Photograph|Ed Sheeran
-iyYgJuZmDjk|Baby|Justin Bieber ft. Ludacris
-S_RfKsuGl7E|Sorry|Justin Bieber
-2E14b2CkwRI|Love Yourself|Justin Bieber
-k9obx_mG6cs|What Do You Mean?|Justin Bieber
-yBkLOoIOhLg|Boyfriend|Justin Bieber
-FfrKuxdRq6M|Beauty and a Beat|Justin Bieber ft. Nicki Minaj
-CVmHY3bA78U|What Makes You Beautiful|One Direction
-3OB0x9fPpeo|Story of My Life|One Direction
-5jmdj0xhv0c|Best Song Ever|One Direction
-yE6dhsQZNmc|Night Changes|One Direction
-M-s0Bbz4q5k|Drag Me Down|One Direction
-1GLPi3Ac7sI|Call Me Maybe|Carly Rae Jepsen
-ImaTNbChqz0|Royals|Lorde
-SrAWLW2zucQ|Team|Lorde
-YKaowBIgSog|Problem|Ariana Grande ft. Iggy Azalea
-L_SECkh_2ZI|Break Free|Ariana Grande ft. Zedd
-H3vTQqy-vok|Side to Side|Ariana Grande ft. Nicki Minaj
-NPZ7rcFagBc|Into You|Ariana Grande
-OkwI4aHGnGM|Dangerous Woman|Ariana Grande
-nQE5NBLSucY|thank u, next|Ariana Grande
-00UrlfCQD8Y|7 rings|Ariana Grande
-bpQT5y54twM|no tears left to cry|Ariana Grande
-YbraesgNgcQ|break up with your girlfriend, i'm bored|Ariana Grande
-gR6g5nYDLs8|Radioactive|Imagine Dragons
-oWcI3LqTidE|Demons|Imagine Dragons
-rzaFgupuzbU|Believer|Imagine Dragons
-iVg-t348WN0|Thunder|Imagine Dragons
-hFCk54DjZH0|Stressed Out|twenty one pilots
-QH4ozIW5enc|Ride|twenty one pilots
-lAoDvyW1lMo|Heathens|twenty one pilots
-pK5rRhqLJpo|Pumped Up Kicks|Foster the People
-FEVNzo810uE|Somebody That I Used to Know|Gotye ft. Kimbra
-O15jyppx3Qg|Ho Hey|The Lumineers
-L3JGEd-OHM0|Let Her Go|Passenger
-m3SCEHwaCqQ|Take Me to Church|Hozier
-TAyMK7Z618c|All of Me|John Legend
-ulCvbWza4vw|Stay with Me|Sam Smith
-MEpiHgG-38U|I'm Not the Only One|Sam Smith
-76vLNqL7-8w|Happy|Pharrell Williams
-7SkVdNK3qP4|Blurred Lines|Robin Thicke ft. T.I. & Pharrell Williams
-hCYuetj74nQ|Get Lucky|Daft Punk, Pharrell Williams & Nile Rodgers
-7DfLSnqsifI|Sexy and I Know It|LMFAO
-dc5JRevOzF8|Titanium|David Guetta ft. Sia
-lt_OgUHe1p4|Wake Me Up|Avicii
-7IhNiEk5xLE|Hey Brother|Avicii
-3B5p4Gqtu78|The Middle|Zedd, Maren Morris & Grey
-9oQyM00-360|Closer|The Chainsmokers ft. Halsey
-Sb3dbE_vqhc|Don't Let Me Down|The Chainsmokers ft. Daya
-kCGxzxwI2TY|Something Just Like This|The Chainsmokers & Coldplay
-OoT9UIWDFS0|Where Are Ü Now|Skrillex, Diplo & Justin Bieber
-4Cfy3k1JTG0|Cheap Thrills|Sia
-op3KWf0uxR0|Chandelier|Sia
-0Drt7CIaoUg|Havana|Camila Cabello ft. Young Thug
-QNCTzegcsdw|Señorita|Shawn Mendes & Camila Cabello
-wZ837DR_PY4|Stitches|Shawn Mendes
-xaFwPxmI2Xw|Treat You Better|Shawn Mendes
-pGVIHg2QYYo|There's Nothing Holdin' Me Back|Shawn Mendes
-ueWr3EtrkL8|Mercy|Shawn Mendes
-eqe8AN1laYc|Attention|Charlie Puth
-OW6nHp6mN4Y|We Don't Talk Anymore|Charlie Puth ft. Selena Gomez
-P38ZOQhetKA|See You Again|Wiz Khalifa ft. Charlie Puth
-hVW2G5CzrrI|Despacito|Luis Fonsi & Daddy Yankee
-aqmKQ3IKgCM|New Rules|Dua Lipa
-lTRjLgI7ptI|IDGAF|Dua Lipa
-FU_jInXvCfQ|bad guy|Billie Eilish
-0j_PfaDhzdU|when the party's over|Billie Eilish
-Gu0SHzcUQ0g|lovely|Billie Eilish & Khalid
-GrTiTSejCqs|ocean eyes|Billie Eilish
-ogKtXeHWNiY|Without Me|Halsey
-FOrx4KV_V68|Old Town Road|Lil Nas X
-R3Sb2D46S54|Truth Hurts|Lizzo
-qnXYQ-pnGfo|Good as Hell|Lizzo
-zciKDhD6e_Y|Someone You Loved|Lewis Capaldi
-xdSCQjDlj4o|Sunflower|Post Malone & Swae Lee
-9dEgvsfI5A8|Circles|Post Malone
-Cw4iSku9azA|rockstar|Post Malone ft. 21 Savage
-cDVtMXyzBSI|Congratulations|Post Malone ft. Quavo
-BksPOXDGuYc|Psycho|Post Malone ft. Ty Dolla $ign
-P17SRcm1Q7g|Can't Feel My Face|The Weeknd
-Fy8oAkXU8n4|The Hills|The Weeknd
-PHcbI5kCWIE|Starboy|The Weeknd ft. Daft Punk
-eO5E6Ug2yvc|I Feel It Coming|The Weeknd ft. Daft Punk
-O5s1ZBH3KVI|Earned It|The Weeknd
-CUX9lX7l82I|Die For You|The Weeknd
-3cPcjHTFUKc|One Dance|Drake ft. Wizkid & Kyla
-zO98td3jAIk|goosebumps|Travis Scott
-2DnxgPPiRZk|Super Bass|Nicki Minaj
-wZfX2YNaslk|Starships|Nicki Minaj
-CtKEIvmmaKk|Bang Bang|Jessie J, Ariana Grande & Nicki Minaj
-O5B2QnQEYwc|Domino|Jessie J
-6TtL05e-aFQ|I Like It|Cardi B, Bad Bunny & J Balvin
-T933EfOXfAA|Thrift Shop|Macklemore & Ryan Lewis ft. Wanz
-BCMmnvjdFFg|Can't Hold Us|Macklemore & Ryan Lewis ft. Ray Dalton
-8nNMunZbKLk|Cheerleader|Omi
-8csDpFM9VXA|Rude|MAGIC!
-eNYioaRQv1k|All About That Bass|Meghan Trainor
-ln932k0xOGk|Dear Future Husband|Meghan Trainor
-FjEAAN1_CuE|NO|Meghan Trainor
-14R0uaJjOXw|Fight Song|Rachel Platten
-mr-Bu9Gxp0A|Give Me Everything|Pitbull ft. Ne-Yo, Afrojack & Nayer
-SWlKOTBzTwQ|Timber|Pitbull & Kesha
-lfeqF6s0nwI|Fireball|Pitbull ft. John Ryan
-CRPLKn72b6M|Come & Get It|Selena Gomez
-SaqA86T65JI|Lose You to Love Me|Selena Gomez
-rirekNGAcAw|Love You Like a Love Song|Selena Gomez & The Scene
-aLVbtNXewkk|Cool for the Summer|Demi Lovato
-on2OEgFkF0k|Sorry Not Sorry|Demi Lovato
--3WN1qnQ4pw|Heart Attack|Demi Lovato
-odZZ-L_5eRc|Give Your Heart a Break|Demi Lovato
-Wa0xnLMdQGY|Work from Home|Fifth Harmony ft. Ty Dolla $ign
-6AlAVC6NVKg|Black Magic|Little Mix
-rP8L_7pH0_w|Shout Out to My Ex|Little Mix
-08sZpVDaZxo|We Are Young|Fun. ft. Janelle Monáe
-p0wfzvwhOJY|Some Nights|Fun.
-FA-LhXEZw4s|Riptide|Vance Joy
-MXlL4zcgBcY|Summertime Sadness|Lana Del Rey
-OUAUP6dmA_E|Do I Wanna Know?|Arctic Monkeys
-YFdnABr3FhM|Budapest|George Ezra
-i3WPjxoDxhM|7 Years|Lukas Graham
-95X691E088k|Gangnam Style|PSY
-Qp03USVQnwo|Dance Monkey|Tones And I
-xVgsSBIiSvc|A Thousand Years|Christina Perri
-7HAk3vPPX5U|Jar of Hearts|Christina Perri
-CSmaRJ5O9nQ|Let It Go|Idina Menzel
-G4t3Q64aaKo|Burn|Ellie Goulding
-cLf2lZA3C74|Love Me Like You Do|Ellie Goulding
-rL60YUOWyf4|Lights|Ellie Goulding
-HWYZwuT1gpM|Rockabye|Clean Bandit ft. Sean Paul & Anne-Marie
-RBSpHnVHhKo|Symphony|Clean Bandit ft. Zara Larsson
-utytyD6TNz8|Say You Won't Let Go|James Arthur
-Vkfqnk20oPw|Talk|Khalid ft. Disclosure
-DqPPSWRhbUY|Makeba|Jain
-AIu8rhsn2yE|Sure Thing|Miguel
-hkLx6I-t3b8|Nothin' on You|B.o.B ft. Bruno Mars
-0WM9Amg7F5s|Party Rock Anthem|LMFAO ft. Lauren Bennett & GoonRock
+"New hits":`
+HuIFMeueL3Y|Abracadabra|Lady Gaga|1
+uOPx3rggJK0|The Fate of Ophelia|Taylor Swift|2
+7itj68QEMtY|Opalite|Taylor Swift|2
+qnYUsRDg2Zo|I Just Might|Bruno Mars|1
+Q4KWw4nraQc|Azizam|Ed Sheeran|3
+WHlS827A_jw|DAISIES|Justin Bieber|4
+PZim8o8agVE|drop dead|Olivia Rodrigo|1
+mx3Iu2toTZ8|American Girls|Harry Styles|1
+xIhItHtB5ts|Manchild|Sabrina Carpenter|1
+QgjqJYcF4hY|Ordinary|Alex Warren|2
+29ySux6Gsrk|Golden|HUNTR/X|5
+13jaJuZHvtY|Man I Need|Olivia Dean|4
+Uo9cFcbO0-M|So Easy (To Fall In Love)|Olivia Dean|1
+AMExsH3pgZM|WHERE IS MY HUSBAND!|RAYE|1
+NzEHxKHOxcQ|Midnight Sun|Zara Larsson|1
+hFdHsjnJs0s|Stateside|PinkPantheress|1
+9hYb71ENEzI|back to friends|sombr|1
+4qtbwvHMhYA|Dracula|Tame Impala|1
+zi23g0wu6uQ|Sports car|Tate McRae|1
+voGSlHPivLQ|Choosin' Texas|Ella Langley|1
+pdhtOxUYRyg|Love Me Not|Ravyn Lenae|4
+Hlm8N--JH9c|Dai Dai|Shakira & Burna Boy|4
+nUKKdHJkEq4|hate that i made you love me|Ariana Grande|1
+8j7s0O3Tnk4|petal|Ariana Grande|1
+ZP5PJKtn0aM|kiss me|Ariana Grande|6
+HLNSVk38cA8|the cure|Olivia Rodrigo|6
+6LxVrfwz6xU|stupid song|Olivia Rodrigo|6
+wfa-zBKp3qM|honeybee|Olivia Rodrigo|6
+TCKQOY3hEEo|expectations|Olivia Rodrigo & Chappell Roan|1
+WFdugeBF8GE|I Knew It, I Knew You|Taylor Swift|2
+d034UycMG_M|Elizabeth Taylor|Taylor Swift|2
+1jyAL5Fw6_8|Cleveland|Taylor Swift|2
+rYI1gvWcutw|Dance No More|Harry Styles|1
+XrmPng0gdhc|Aperture|Harry Styles|1
+lNtvqCu9A0E|SWIM|BTS|6
+9CICr2iTmYM|Body to Body|BTS|1
+ipgaohFSAE0|Hooligan|BTS|7
+qxz6PaU0kvU|House Tour|Sabrina Carpenter|1
+MbTvndKvTeQ|Tears|Sabrina Carpenter|1
+0Du0vzv_hHQ|Homewrecker|sombr|1
+CyQvITM7KtY|undressed|sombr|4
+ZinyPRaSJdY|Potential|sombr|1
+0pZuEwNedsI|My Body Isn't Ready|sombr|6
+axS2goZl2AE|Janice STFU|Drake|7
+ZBsi4QlCj58|NOKIA|Drake|8
+FU-32GRDRCY|Hit the Wall|Gracie Abrams|1
+vUM_43aO9YA|Look at My Life|Gracie Abrams|6
+_FS8kUBWvrQ|Been By Now|Morgan Wallen|1
+KodpD0fBVoc|I Can't Love You Anymore|Ella Langley & Morgan Wallen|1
+Ln568ewixiY|Be Her|Ella Langley|1
+ulEnUalLBkI|Loser|Tame Impala|6
+OAxKrUVuYpk|Die On This Hill|Sienna Spiro|6
+hPlBk4lSHWA|Great Expectation|Sienna Spiro|6
+Zk3UQjQZqUw|Boston|Stella Lefty|4
+2p26U8Zpie0|Nicole Kidman|Adéla|1
+PCyh8DAEnMM|She Did It Again|Zara Larsson & Tyla|1
+SVe5XFcvwiU|Out Of My Mind|Kanye West|4
+sHEtwdXNAVo|FATHER|Kanye West|7
+DnIuZ6X-q58|The Great Divide|Noah Kahan|1
+F9853UxBWqQ|Doors|Noah Kahan|6
+jxn9-TzFUAo|Everything Hallelujah|Justin Bieber|6
+3KjP4lrh5pI|Risk It All|Bruno Mars|1
+k7niKqI1-M0|Sapphire|Ed Sheeran|8
+VKxnw_XAQhk|Anxiety|Doechii|1
+wyjolE8cpVU|Soda Pop|Saja Boys|8
+jM1tkZ7LPDo|Your Idol|Saja Boys|8
+wT9DSd1s6_8|Internet Girl|KATSEYE|1
+W0Cm-bm9EDc|PINKY UP|KATSEYE|8
+Vzfa1svJ57I|ExtraL|JENNIE|8
+U3eL-UQ6Z-o|Revolving Door|Tate McRae|1
+lOnvHY2E2Lc|Just Keep Watching|Tate McRae|4
+Ged_En-SaXg|TIT FOR TAT|Tate McRae|7
+3sZd4uq3DXI|Housewife|Tate McRae|4
+7qwhpqQ_U2Q|Mystical Magical|Benson Boone|1
+KHzLYjMW8-g|What I Want|Morgan Wallen & Tate McRae|7
+iG2Dor9gpa8|Just In Case|Morgan Wallen|1
+6Vb0igX0-Ss|The Giver|Chappell Roan|1
+NuCe0dwK3sY|The Subway|Chappell Roan|1
+1rDx0AmtwRM|Nice To Each Other|Olivia Dean|4
+fgy7lNTI5SM|A Couple Minutes|Olivia Dean|6
+l1O3foyjD8s|Blessings|Calvin Harris & Clementine Douglas|4
+878CCB4uvCs|Eternity|Alex Warren|2
+k77rwmqvPR8|FEVER DREAM|Alex Warren|2
+175ukU63p7w|Actually Romantic|Taylor Swift|2
+gq-kyo7hgIc|Father Figure|Taylor Swift|2
+wII15xpX4Z0|The Life of a Showgirl|Taylor Swift & Sabrina Carpenter|2
+hm6BjUQE0vE|CANCELLED!|Taylor Swift|2
+CzfLbuTI-no|Eldest Daughter|Taylor Swift|2
+NSsbeYKMYtw|Wood|Taylor Swift|2
+OtpQlLZb0uI|Jealous Type|Doja Cat|7
+XBeKDI4Oz-g|The Dead Dance|Lady Gaga|1
+ANICMLW3kDM|Man of the Year|Lorde|8
+wy43pEhR19M|What Was That|Lorde|4
+ctgrnfL-c38|Raindance|Dave & Tems|4
+dm-EecoXRQg|Love Sensation|Madonna & Kylie Minogue|4
+7SCO2lpSzAI|Stop The Wedding|Ashe|4
 `,
 "2020s pop":`
-PTDjke4i-v0|TEXAS HOLD 'EM|Beyoncé
-ct9E1ol-Z_s|Die With A Smile|Lady Gaga & Bruno Mars
-HuIFMeueL3Y|Abracadabra|Lady Gaga
-yGaLmxUQKCA|Rain On Me|Lady Gaga & Ariana Grande
-m3GmC2Adj_0|Anti-Hero|Taylor Swift
-6nQul2CAct8|cardigan|Taylor Swift
-n_dYmeUDMyY|Karma|Taylor Swift
-NNpcwICUFL8|Fortnight|Taylor Swift ft. Post Malone
-uOPx3rggJK0|The Fate of Ophelia|Taylor Swift
-7itj68QEMtY|Opalite|Taylor Swift
-44sUDIeocb8|Flowers|Miley Cyrus
-E5eGNvwB7Kg|Midnight Sky|Miley Cyrus
-A_p82uiUXPo|Easy On Me|Adele
-IztOpOpKDQ4|Leave the Door Open|Bruno Mars & Anderson .Paak
-qnYUsRDg2Zo|I Just Might|Bruno Mars
-w-mHQE40_Ko|Shivers|Ed Sheeran
-p3w_L1-WEJk|Bad Habits|Ed Sheeran
-Q4KWw4nraQc|Azizam|Ed Sheeran
-ocskW7Ir5gc|Peaches|Justin Bieber ft. Daniel Caesar & GIVĒON
-TfLihF1bfOU|Ghost|Justin Bieber
-WHlS827A_jw|DAISIES|Justin Bieber
-st4rv4jibGU|positions|Ariana Grande
-lCl0laRQ0aI|we can't be friends (wait for your love)|Ariana Grande
-yAtkm4Iva6s|yes, and?|Ariana Grande
-CEOOARe3V7k|Unholy|Sam Smith & Kim Petras
-Muur5gFzk5Q|I'm Good (Blue)|David Guetta & Bebe Rexha
-sE3KIuXtzTA|Levitating|Dua Lipa
-WkLVbLJtxCE|Don't Start Now|Dua Lipa
-aM586s7dnZ8|Houdini|Dua Lipa
-BHFcIej7_CU|BIRDS OF A FEATHER|Billie Eilish
-FJ5I2CU8QAY|What Was I Made For?|Billie Eilish
-Y9JNROXx4A4|Happier Than Ever|Billie Eilish
-K0cIc91_dVs|WILDFLOWER|Billie Eilish
-_4NGv4O8iZM|LUNCH|Billie Eilish
-Ymidn4gPLmU|MONTERO (Call Me By Your Name)|Lil Nas X
-qv-YyCnw5iY|INDUSTRY BABY|Lil Nas X & Jack Harlow
-XlvW_HYN1No|THATS WHAT I WANT|Lil Nas X
-XgWMWtRKF74|About Damn Time|Lizzo
-frXhRlWZJkQ|Blinding Lights|The Weeknd
-ttnwqSjino4|Save Your Tears|The Weeknd
-YqEcBMGf1K0|Timeless|The Weeknd & Playboi Carti
-S1VlvMhpgCg|Toosie Slide|Drake
-iJbi-nIK9B4|Not Like Us|Kendrick Lamar
-LbNl6O517q8|luther|Kendrick Lamar
--WswYreb5io|drivers license|Olivia Rodrigo
-a6Q0HuDGWME|good 4 u|Olivia Rodrigo
-uGTz6sEnEws|deja vu|Olivia Rodrigo
-zxZC6oRg8GA|vampire|Olivia Rodrigo
-PZim8o8agVE|drop dead|Olivia Rodrigo
-qRZ31dAKIe0|As It Was|Harry Styles
-Bnyqyg93v2A|Watermelon Sugar|Harry Styles
-JBKxaao70_w|Adore You|Harry Styles
-b22Sd5AtS3c|Late Night Talking|Harry Styles
-mx3Iu2toTZ8|American Girls|Harry Styles
-43PhCBPFNkE|Espresso|Sabrina Carpenter
-Vc7AfvSRNZ0|Please Please Please|Sabrina Carpenter
-CRavb6JLg-0|Taste|Sabrina Carpenter
-DHdIPS3A6mg|Nonsense|Sabrina Carpenter
-z7Z-tD_c7iE|Feather|Sabrina Carpenter
-xIhItHtB5ts|Manchild|Sabrina Carpenter
-wjOBOjl39II|Good Luck, Babe!|Chappell Roan
-jeoa6Jdwa_A|Pink Pony Club|Chappell Roan
-ZXmDX-ilgLA|HOT TO GO!|Chappell Roan
-eWadi-8RlDo|Good Days|SZA
-V2h2sXC-r8I|STAY|The Kid LAROI & Justin Bieber
-6rr8bvYei1w|Heat Waves|Glass Animals
-zIPfar5fIgY|APT.|ROSÉ & Bruno Mars
-geFcauqvN4E|Lose Control|Teddy Swims
-VmxlUXl45vo|Bad Dreams|Teddy Swims
-N0JpeQHnGqE|Stick Season|Noah Kahan
-QgjqJYcF4hY|Ordinary|Alex Warren
-29ySux6Gsrk|Golden|HUNTR/X
-13jaJuZHvtY|Man I Need|Olivia Dean
-Uo9cFcbO0-M|So Easy (To Fall In Love)|Olivia Dean
-AMExsH3pgZM|WHERE IS MY HUSBAND!|RAYE
-NzEHxKHOxcQ|Midnight Sun|Zara Larsson
-hFdHsjnJs0s|Stateside|PinkPantheress
-gmNMiGOT4As|Boy's a liar|PinkPantheress
-9hYb71ENEzI|back to friends|sombr
-4qtbwvHMhYA|Dracula|Tame Impala
-qX5K1ZPyPOg|Messy|Lola Young
-B7jsYRc_I-k|Stargazing|Myles Smith
-ffh_XHx-bf0|That's So True|Gracie Abrams
-s_1v9n9DdFQ|I Love You, I'm Sorry|Gracie Abrams
-XyhCKFu59Jg|greedy|Tate McRae
-zi23g0wu6uQ|Sports car|Tate McRae
-nEZfwURLi1I|you broke me first|Tate McRae
-M-_kpGgo4D0|A Bar Song (Tipsy)|Shaboozey
-mT7cEaYORsQ|Last Night|Morgan Wallen
-voGSlHPivLQ|Choosin' Texas|Ella Langley
-DaXgG9flgf0|Say So|Doja Cat
-tDSbCkKfTAE|Kiss Me More|Doja Cat ft. SZA
-UxQKERHTVAY|Woman|Doja Cat
-I6OtLV1ym4g|Paint The Town Red|Doja Cat
-YXwk23_A8vg|Need to Know|Doja Cat
-01-WBgmXNac|Agora Hills|Doja Cat
-Z4V3OB6nEGc|First Class|Jack Harlow
-TY1FQrgChgI|Dynamite|BTS
-UF7luu4Gz5A|Butter|BTS
-ExXNrvABVvU|Cupid|FIFTY FIFTY
-vU2tS4HquBI|abcdefu|GAYLE
-oulZv0YNMe0|Calm Down|Rema
-0v8ft-Ahae0|ROCKSTAR|DaBaby ft. Roddy Ricch
-0lOgDwk02Fc|Until I Found You|Stephen Sanchez
-4SB5xbJoYvI|Glimpse of Us|Joji
-pdhtOxUYRyg|Love Me Not|Ravyn Lenae
-vdJ9Q_nt9PA|MILLION DOLLAR BABY|Tommy Richman
-616oUlwZvx8|golden hour|JVKE
-Pp16c3UM5i8|Dance the Night|Dua Lipa
-a0GBFPj7LKQ|We Don't Talk About Bruno|Encanto cast
+PTDjke4i-v0|TEXAS HOLD 'EM|Beyoncé|2
+ct9E1ol-Z_s|Die With A Smile|Lady Gaga & Bruno Mars|1
+yGaLmxUQKCA|Rain On Me|Lady Gaga & Ariana Grande|2
+m3GmC2Adj_0|Anti-Hero|Taylor Swift|2
+6nQul2CAct8|cardigan|Taylor Swift|2
+n_dYmeUDMyY|Karma|Taylor Swift|2
+NNpcwICUFL8|Fortnight|Taylor Swift ft. Post Malone|2
+44sUDIeocb8|Flowers|Miley Cyrus|1
+E5eGNvwB7Kg|Midnight Sky|Miley Cyrus|2
+A_p82uiUXPo|Easy On Me|Adele|1
+IztOpOpKDQ4|Leave the Door Open|Bruno Mars & Anderson .Paak|1
+w-mHQE40_Ko|Shivers|Ed Sheeran|4
+p3w_L1-WEJk|Bad Habits|Ed Sheeran|9
+ocskW7Ir5gc|Peaches|Justin Bieber ft. Daniel Caesar & GIVĒON|1
+TfLihF1bfOU|Ghost|Justin Bieber|4
+st4rv4jibGU|positions|Ariana Grande|1
+lCl0laRQ0aI|we can't be friends (wait for your love)|Ariana Grande|1
+yAtkm4Iva6s|yes, and?|Ariana Grande|1
+CEOOARe3V7k|Unholy|Sam Smith & Kim Petras|8
+Muur5gFzk5Q|I'm Good (Blue)|David Guetta & Bebe Rexha|2
+sE3KIuXtzTA|Levitating|Dua Lipa|1
+WkLVbLJtxCE|Don't Start Now|Dua Lipa|6
+aM586s7dnZ8|Houdini|Dua Lipa|1
+BHFcIej7_CU|BIRDS OF A FEATHER|Billie Eilish|1
+FJ5I2CU8QAY|What Was I Made For?|Billie Eilish|6
+Y9JNROXx4A4|Happier Than Ever|Billie Eilish|1
+K0cIc91_dVs|WILDFLOWER|Billie Eilish|4
+_4NGv4O8iZM|LUNCH|Billie Eilish|1
+Ymidn4gPLmU|MONTERO (Call Me By Your Name)|Lil Nas X|1
+qv-YyCnw5iY|INDUSTRY BABY|Lil Nas X & Jack Harlow|1
+XlvW_HYN1No|THATS WHAT I WANT|Lil Nas X|1
+XgWMWtRKF74|About Damn Time|Lizzo|2
+frXhRlWZJkQ|Blinding Lights|The Weeknd|2
+ttnwqSjino4|Save Your Tears|The Weeknd|1
+YqEcBMGf1K0|Timeless|The Weeknd & Playboi Carti|7
+S1VlvMhpgCg|Toosie Slide|Drake|2
+iJbi-nIK9B4|Not Like Us|Kendrick Lamar|1
+LbNl6O517q8|luther|Kendrick Lamar|1
+-WswYreb5io|drivers license|Olivia Rodrigo|1
+a6Q0HuDGWME|good 4 u|Olivia Rodrigo|1
+uGTz6sEnEws|deja vu|Olivia Rodrigo|1
+zxZC6oRg8GA|vampire|Olivia Rodrigo|1
+qRZ31dAKIe0|As It Was|Harry Styles|1
+Bnyqyg93v2A|Watermelon Sugar|Harry Styles|2
+JBKxaao70_w|Adore You|Harry Styles|2
+b22Sd5AtS3c|Late Night Talking|Harry Styles|1
+43PhCBPFNkE|Espresso|Sabrina Carpenter|1
+Vc7AfvSRNZ0|Please Please Please|Sabrina Carpenter|1
+CRavb6JLg-0|Taste|Sabrina Carpenter|7
+DHdIPS3A6mg|Nonsense|Sabrina Carpenter|1
+z7Z-tD_c7iE|Feather|Sabrina Carpenter|7
+wjOBOjl39II|Good Luck, Babe!|Chappell Roan|2
+jeoa6Jdwa_A|Pink Pony Club|Chappell Roan|1
+ZXmDX-ilgLA|HOT TO GO!|Chappell Roan|1
+eWadi-8RlDo|Good Days|SZA|10
+V2h2sXC-r8I|STAY|The Kid LAROI & Justin Bieber|1
+6rr8bvYei1w|Heat Waves|Glass Animals|1
+zIPfar5fIgY|APT.|ROSÉ & Bruno Mars|2
+geFcauqvN4E|Lose Control|Teddy Swims|3
+VmxlUXl45vo|Bad Dreams|Teddy Swims|8
+N0JpeQHnGqE|Stick Season|Noah Kahan|1
+gmNMiGOT4As|Boy's a liar|PinkPantheress|4
+qX5K1ZPyPOg|Messy|Lola Young|1
+B7jsYRc_I-k|Stargazing|Myles Smith|1
+ffh_XHx-bf0|That's So True|Gracie Abrams|1
+s_1v9n9DdFQ|I Love You, I'm Sorry|Gracie Abrams|1
+XyhCKFu59Jg|greedy|Tate McRae|1
+nEZfwURLi1I|you broke me first|Tate McRae|1
+M-_kpGgo4D0|A Bar Song (Tipsy)|Shaboozey|6
+mT7cEaYORsQ|Last Night|Morgan Wallen|11
+DaXgG9flgf0|Say So|Doja Cat|2
+tDSbCkKfTAE|Kiss Me More|Doja Cat ft. SZA|1
+UxQKERHTVAY|Woman|Doja Cat|7
+I6OtLV1ym4g|Paint The Town Red|Doja Cat|7
+YXwk23_A8vg|Need to Know|Doja Cat|8
+01-WBgmXNac|Agora Hills|Doja Cat|7
+Z4V3OB6nEGc|First Class|Jack Harlow|1
+TY1FQrgChgI|Dynamite|BTS|5
+UF7luu4Gz5A|Butter|BTS|1
+ExXNrvABVvU|Cupid|FIFTY FIFTY|8
+vU2tS4HquBI|abcdefu|GAYLE|1
+oulZv0YNMe0|Calm Down|Rema|8
+0v8ft-Ahae0|ROCKSTAR|DaBaby ft. Roddy Ricch|2
+0lOgDwk02Fc|Until I Found You|Stephen Sanchez|8
+4SB5xbJoYvI|Glimpse of Us|Joji|8
+vdJ9Q_nt9PA|MILLION DOLLAR BABY|Tommy Richman|8
+616oUlwZvx8|golden hour|JVKE|8
+Pp16c3UM5i8|Dance the Night|Dua Lipa|1
+a0GBFPj7LKQ|We Don't Talk About Bruno|Encanto cast|8
+FrsoooMyFyQ|Beautiful Things|Benson Boone|12
+bEMUmH9gQUc|Slow It Down|Benson Boone|1
+7kAo5P-VjfY|End of Beginning|Djo|1
+qNnu9Y0cxEw|Sailor Song|Gigi Perez|8
+K6O3ghA6qtM|Too Sweet|Hozier|13
+5YuGRF5CGoU|Kill Bill|SZA|14
+GYzX2wab0Ck|Snooze|SZA|8
+ZX2goLXPsUk|Saturn|SZA|8
+-YB4EDuEETk|Lift Me Up|Rihanna|2
+hvYlW6PtKLQ|willow|Taylor Swift|2
+sl3_qDZhZ3k|august|Taylor Swift|2
+fMgkIZBhI5c|Lavender Haze|Taylor Swift|2
+DB9IxPpxo58|Bejeweled|Taylor Swift|2
+ljYwfOmMifQ|Mastermind|Taylor Swift|2
+-mHXPgp9S1c|All Too Well|Taylor Swift|2
+AP9WxOFdydE|I Can Do It With a Broken Heart|Taylor Swift|2
+s21CzweWg1A|Is It Over Now?|Taylor Swift|2
+_-OI6LFavzM|Love Again|Dua Lipa|1
+EI281YYqCkQ|Physical|Dua Lipa|2
+BdQu56Z8a7I|Break My Heart|Dua Lipa|2
+uTHGdcduNLU|Training Season|Dua Lipa|8
+zgyisRUAvkA|Therefore I Am|Billie Eilish|1
+OGsvO0inYy4|everything i wanted|Billie Eilish|2
+d4dDLyJs4zk|No Time To Die|Billie Eilish|6
+h59fB8NvJkQ|CHIHIRO|Billie Eilish|1
+-ZrEBhzBEtk|360|Charli xcx|8
+A_jP_Q9SOc0|Speed Drive|Charli xcx|15
+AtE8K2PrOqg|traitor|Olivia Rodrigo|1
+UXG1MJAXirM|happier|Olivia Rodrigo|1
+VlEloUKFcc4|bad idea right?|Olivia Rodrigo|1
+zDLG_FfNLH0|get him back!|Olivia Rodrigo|1
+cfLWgzklNrQ|obsessed|Olivia Rodrigo|1
+RPIu5v_lMtI|Can't Catch Me Now|Olivia Rodrigo|11
+ykF-2c0SlP4|Bed Chem|Sabrina Carpenter|4
+IP1CPhpLVRE|pov|Ariana Grande|1
+mj3nRNuvmaw|twilight zone|Ariana Grande|4
+UW8Wqlpq2Bg|Take My Breath|The Weeknd|1
+firmoBoMP3U|In Your Eyes|The Weeknd|2
+VeLhfKBxxHg|Sacrifice|The Weeknd|1
+c4b1XvH9bc4|Creepin'|Metro Boomin, The Weeknd & 21 Savage|7
+RvCzXHG7aoo|One Of The Girls|The Weeknd, JENNIE & Lily-Rose Depp|8
+kcV7moXs2VA|Moth To A Flame|Swedish House Mafia & The Weeknd|1
+pvEC7__4ttw|Anyone|Justin Bieber|4
+G7R5Eo93s2M|Holy|Justin Bieber|1
+X7d1ft-02HI|Intentions|Justin Bieber|2
+dlRC2I8qm9Q|Yummy|Justin Bieber|2
+vrKdg0wRCI4|Hold On|Justin Bieber|1
+v1i6u1fVXeM|Off My Face|Justin Bieber|7
+c1ChPoqcrws|Lonely|Justin Bieber & benny blanco|2
+SwFdb3TXGgQ|Eyes Closed|Ed Sheeran|4
+bK9uFDVTx_c|Visiting Hours|Ed Sheeran|4
+vMKK0X74JBk|Celestial|Ed Sheeran|4
+SpLvMmaeHJs|Overpass Graffiti|Ed Sheeran|4
+kReWou1mZ60|2step|Ed Sheeran|4
+V1rDiSRZbEI|Prisoner|Miley Cyrus|6
+1dEGC-dIFGE|Angels Like You|Miley Cyrus|16
+xsV_snBnFSc|Jaded|Miley Cyrus|4
+XxGhBCsGUHI|Oh My God|Adele|8
+UDbMGOpPbzQ|I Drink Wine|Adele|1
+Wfi38mO3_fo|Music For a Sushi Restaurant|Harry Styles|1
+ekxleMBpaj4|Permission to Dance|BTS|7
+FjML7Q7BUvM|Life Goes On|BTS|8
+ChUAfFgVQuQ|Seven|Jung Kook|1
+8YQoJ6cQ8zw|Standing Next to You|Jung Kook|11
+HpFG6spFNXc|3D|Jung Kook|7
+i7oKUqRL2IQ|Who|Jimin|1
+ReC-oxzQA6I|How You Like That|BLACKPINK|8
+pDSmNbMunu0|Ice Cream|BLACKPINK|1
+Mc__qSDPLTE|Pink Venom|BLACKPINK|4
+i2dApMfL4MM|Super Shy|NewJeans|7
+SKK0HO6862g|Hype Boy|NewJeans|7
+y4w52Ary294|OMG|NewJeans|7
+y-Sv4fxhtDs|Ditto|NewJeans|7
+MQ4aSGrYZos|ANTIFRAGILE|LE SSERAFIM|7
+Kxdx-HcS9N8|Magnetic|ILLIT|15
+PBMSlHNuo4E|toxic till the end|ROSÉ|8
+BUrfNdIgxH0|number one girl|ROSÉ|8
+PJnyu7EnZcQ|MONEY|LISA|1
+5PYPkwOWHIc|SOLO|JENNIE|8
+QfKhvdMe7to|My Universe|Coldplay & BTS|7
+nFu4vAjlQI4|Higher Power|Coldplay|17
+0RcRWiFGhhE|Enemy|Imagine Dragons|1
+3akWmil5GlE|Bones|Imagine Dragons|1
+FSnAuPj9EUA|Beautiful Mistakes|Maroon 5|1
+mKN3KP7opkI|WAP|Cardi B|1
+AZXa0O2b7pw|Before You Go|Lewis Capaldi|18
+c0-CTQtRNHQ|death bed|Powfu|2
+6iNb5xQfSw0|Cooped Up|Post Malone|4
+DVI0ynx_oXM|Chemical|Post Malone|4
+PHFPxBonehE|I Like You (A Happier Song)|Post Malone & Doja Cat|1
+h2GD9PMp4BY|Prada|cassö, RAYE & D-Block Europe|4
+7cNuTrXSex4|Made You Look|Meghan Trainor|8
+gSxdcAnn00I|Running Up That Hill|Kate Bush|1
+EonxNk-FTe4|Water|Tyla|15
+1cw3OD-nicI|It's ok I'm ok|Tate McRae|1
+V_PxM332Pto|Strangers|Kenya Grace|15
+eMsMMu2Qp6Q|Lil Boo Thang|Paul Russell|4
+k6b8EbOvxqM|Godzilla|Eminem & Juice WRLD|2
+tfbuvvQCIK0|The Door|Teddy Swims|3
+QvoaLLdUxd0|Good Graces|Sabrina Carpenter|7
+L00LeWLNu9Q|Nice to Meet You|Myles Smith|1
+Or5IEN00uL8|Something in the Orange|Zach Bryan|6
+gWdmUKZv73c|I Remember Everything|Zach Bryan & Kacey Musgraves|1
+tsRZKElBMVA|Space Song|Beach House|19
+Jg4suEEuou8|Dandelions|Ruth B.|8
+quGoUaUuYnc|Another Love|Tom Odell|3
+u0-tTbc_Kfs|Sweater Weather|The Neighbourhood|6
+v8YFIzD571E|I Wanna Be Yours|Arctic Monkeys|17
+k98MvBj6evg|505|Arctic Monkeys|17
+2zCUtaCfvrQ|Here With Me|d4vd|8
+lV8mUGkiezc|Silver Springs|Fleetwood Mac|19
+m3cApe2bL-k|Left and Right|Charlie Puth & Jung Kook|1
+JJNbCsdjL9c|Light Switch|Charlie Puth|1
+2fl2GxJM8TI|One of Your Girls|Troye Sivan|7
+Tg0pTruFo7M|Murder On The Dancefloor|Sophie Ellis-Bextor|1
+FnizPkAb1bU|Tattoo|Loreen|8
+jdTcVbrJRb4|Arcade|Duncan Laurence|3
+Jlw8Qcrqkeg|SNAP|Rosa Linn|8
+_ZorDVEuRps|Beggin'|Måneskin|1
+QyVmfrW0feg|Diamonds|Sam Smith|7
+2qFo0NUKTRo|Kings & Queens|Ava Max|2
+WeSFWJckGtk|Sweet but Psycho|Ava Max|8
+hpXhr0MKS7k|Like That|Future, Metro Boomin & Kendrick Lamar|4
+JJG8tDke08g|fukumean|Gunna|15
+`,
+"2010s pop":`
+G1vNG0HmtTY|Love On Top|Beyoncé|20
+sdttjmRwlTg|Drunk in Love|Beyoncé ft. JAŸ-Z|4
+RRC9ucTr0RA|We Found Love|Rihanna ft. Calvin Harris|2
+NkABGbJcR9U|Only Girl (In the World)|Rihanna|2
+h2yWeSnyK1M|Diamonds|Rihanna|2
+3n5mabxsdQY|What's My Name?|Rihanna ft. Drake|7
+Kv_4XD43-ZI|Work|Rihanna ft. Drake|2
+lj_rF0pcPZw|Needed Me|Rihanna|7
+QJdi8UFrjkY|Love On the Brain|Rihanna|20
+MI0amemj0lk|Born This Way|Lady Gaga|6
+ok2MHsXUmyI|Shallow|Lady Gaga & Bradley Cooper|2
+fV6MlYlQcDg|Telephone|Lady Gaga ft. Beyoncé|1
+EcZ4uLYRkcc|Firework|Katy Perry|2
+WyyN94g1iPQ|Teenage Dream|Katy Perry|2
+VNp-yn_a7KU|California Gurls|Katy Perry ft. Snoop Dogg|2
+qqYqcBc9rzY|Last Friday Night (T.G.I.F.)|Katy Perry|2
+mrwmKZQYpRg|Roar|Katy Perry|1
+NJ-HmvAZ3Co|Dark Horse|Katy Perry ft. Juicy J|1
+bgsrz04gd-c|Shake It Off|Taylor Swift|2
+4iP4rIzWbY4|Blank Space|Taylor Swift|2
+tMMiec_Vv0k|Style|Taylor Swift|2
+8W2wSQtUHQ4|Bad Blood|Taylor Swift|1
+gbLH2fx22XE|We Are Never Ever Getting Back Together|Taylor Swift|1
+VsWyxbQxOb0|I Knew You Were Trouble.|Taylor Swift|2
+FVRL1Bvzf0k|22|Taylor Swift|2
+yxV0wjrxl10|Look What You Made Me Do|Taylor Swift|2
+rLHleLq3Nvs|Delicate|Taylor Swift|2
+S6v19lLIn3o|Cruel Summer|Taylor Swift|11
+gaa5gKpFYEQ|Lover|Taylor Swift|2
+QgoU-2BXrfM|Wrecking Ball|Miley Cyrus|2
+XY_t_mvEOJM|We Can't Stop|Miley Cyrus|6
+zjNh2dBv5_s|Paradise|Coldplay|19
+UoWgwPWfr1c|A Sky Full of Stars|Coldplay|19
+cyQQIJmgpsk|Moves Like Jagger|Maroon 5 ft. Christina Aguilera|2
+s-IQseeGSyA|Sugar|Maroon 5|2
+VGKiz28UYRU|Girls Like You|Maroon 5 ft. Cardi B|20
+F6aN8hL_MXI|Payphone|Maroon 5 ft. Wiz Khalifa|6
+OA4dcR-Q__c|Animals|Maroon 5|8
+YY0-V2Yeiwc|Memories|Maroon 5|2
+KjzXIrx8skw|Counting Stars|OneRepublic|2
+YHy2rGymSDs|Love the Way You Lie|Eminem ft. Rihanna|6
+GDC2p7S6-jY|Not Afraid|Eminem|8
+rkbEdm129aI|The Monster|Eminem ft. Rihanna|4
+_Q_x5ElNM0U|Good Feeling|Flo Rida|2
+1hixrio_uq8|On the Floor|Jennifer Lopez ft. Pitbull|6
+Wg_rlzb3hYA|Can't Stop the Feeling!|Justin Timberlake|2
+EuYJtrctyfw|Mirrors|Justin Timberlake|2
+SRn4Fh47kok|Rolling in the Deep|Adele|1
+JXrrn87OlkM|Someone Like You|Adele|17
+vNEVVnagn4s|Set Fire to the Rain|Adele|20
+IhdC8GyGsIA|Hello|Adele|2
+8DgNQBKVDyM|Dynamite|Taio Cruz|1
+7MKliMVwqUY|Uptown Funk|Mark Ronson ft. Bruno Mars|2
+DIC1AzEgnnw|Just the Way You Are|Bruno Mars|8
+feBjWUrGGU8|Grenade|Bruno Mars|1
+qkm4-C476fw|The Lazy Song|Bruno Mars|6
+XswodyhBHTI|Locked Out of Heaven|Bruno Mars|1
+z4B8JIJusx4|When I Was Your Man|Bruno Mars|1
+Fi-DZACGtM0|Treasure|Bruno Mars|6
+37nMgFt37qc|24K Magic|Bruno Mars|8
+hNgjSnLfEsU|That's What I Like|Bruno Mars|2
+WJlyKXQKG4M|Shape of You|Ed Sheeran|17
+xmdSqRFr8tc|Thinking Out Loud|Ed Sheeran|2
+oUKMS4_V5s4|Perfect|Ed Sheeran|11
+DXAlsg7nS0Q|Castle on the Hill|Ed Sheeran|2
+jhLTLFOFJ3o|Photograph|Ed Sheeran|20
+iyYgJuZmDjk|Baby|Justin Bieber ft. Ludacris|1
+S_RfKsuGl7E|Sorry|Justin Bieber|2
+2E14b2CkwRI|Love Yourself|Justin Bieber|2
+k9obx_mG6cs|What Do You Mean?|Justin Bieber|6
+yBkLOoIOhLg|Boyfriend|Justin Bieber|6
+FfrKuxdRq6M|Beauty and a Beat|Justin Bieber ft. Nicki Minaj|6
+CVmHY3bA78U|What Makes You Beautiful|One Direction|2
+3OB0x9fPpeo|Story of My Life|One Direction|2
+5jmdj0xhv0c|Best Song Ever|One Direction|2
+yE6dhsQZNmc|Night Changes|One Direction|4
+M-s0Bbz4q5k|Drag Me Down|One Direction|4
+1GLPi3Ac7sI|Call Me Maybe|Carly Rae Jepsen|1
+ImaTNbChqz0|Royals|Lorde|1
+SrAWLW2zucQ|Team|Lorde|1
+YKaowBIgSog|Problem|Ariana Grande ft. Iggy Azalea|6
+L_SECkh_2ZI|Break Free|Ariana Grande ft. Zedd|1
+H3vTQqy-vok|Side to Side|Ariana Grande ft. Nicki Minaj|6
+NPZ7rcFagBc|Into You|Ariana Grande|1
+OkwI4aHGnGM|Dangerous Woman|Ariana Grande|6
+nQE5NBLSucY|thank u, next|Ariana Grande|6
+00UrlfCQD8Y|7 rings|Ariana Grande|6
+bpQT5y54twM|no tears left to cry|Ariana Grande|6
+YbraesgNgcQ|break up with your girlfriend, i'm bored|Ariana Grande|6
+gR6g5nYDLs8|Radioactive|Imagine Dragons|10
+oWcI3LqTidE|Demons|Imagine Dragons|6
+rzaFgupuzbU|Believer|Imagine Dragons|2
+iVg-t348WN0|Thunder|Imagine Dragons|1
+hFCk54DjZH0|Stressed Out|twenty one pilots|19
+QH4ozIW5enc|Ride|twenty one pilots|19
+lAoDvyW1lMo|Heathens|twenty one pilots|1
+pK5rRhqLJpo|Pumped Up Kicks|Foster the People|17
+FEVNzo810uE|Somebody That I Used to Know|Gotye ft. Kimbra|8
+O15jyppx3Qg|Ho Hey|The Lumineers|17
+L3JGEd-OHM0|Let Her Go|Passenger|2
+m3SCEHwaCqQ|Take Me to Church|Hozier|2
+TAyMK7Z618c|All of Me|John Legend|2
+ulCvbWza4vw|Stay with Me|Sam Smith|2
+MEpiHgG-38U|I'm Not the Only One|Sam Smith|8
+76vLNqL7-8w|Happy|Pharrell Williams|6
+7SkVdNK3qP4|Blurred Lines|Robin Thicke ft. T.I. & Pharrell Williams|2
+hCYuetj74nQ|Get Lucky|Daft Punk, Pharrell Williams & Nile Rodgers|2
+7DfLSnqsifI|Sexy and I Know It|LMFAO|2
+dc5JRevOzF8|Titanium|David Guetta ft. Sia|2
+lt_OgUHe1p4|Wake Me Up|Avicii|2
+7IhNiEk5xLE|Hey Brother|Avicii|3
+3B5p4Gqtu78|The Middle|Zedd, Maren Morris & Grey|20
+9oQyM00-360|Closer|The Chainsmokers ft. Halsey|20
+Sb3dbE_vqhc|Don't Let Me Down|The Chainsmokers ft. Daya|20
+kCGxzxwI2TY|Something Just Like This|The Chainsmokers & Coldplay|7
+OoT9UIWDFS0|Where Are Ü Now|Skrillex, Diplo & Justin Bieber|6
+4Cfy3k1JTG0|Cheap Thrills|Sia|8
+op3KWf0uxR0|Chandelier|Sia|1
+0Drt7CIaoUg|Havana|Camila Cabello ft. Young Thug|8
+QNCTzegcsdw|Señorita|Shawn Mendes & Camila Cabello|20
+wZ837DR_PY4|Stitches|Shawn Mendes|2
+xaFwPxmI2Xw|Treat You Better|Shawn Mendes|4
+pGVIHg2QYYo|There's Nothing Holdin' Me Back|Shawn Mendes|8
+ueWr3EtrkL8|Mercy|Shawn Mendes|4
+eqe8AN1laYc|Attention|Charlie Puth|8
+OW6nHp6mN4Y|We Don't Talk Anymore|Charlie Puth ft. Selena Gomez|6
+P38ZOQhetKA|See You Again|Wiz Khalifa ft. Charlie Puth|1
+hVW2G5CzrrI|Despacito|Luis Fonsi & Daddy Yankee|3
+aqmKQ3IKgCM|New Rules|Dua Lipa|1
+lTRjLgI7ptI|IDGAF|Dua Lipa|6
+FU_jInXvCfQ|bad guy|Billie Eilish|2
+0j_PfaDhzdU|when the party's over|Billie Eilish|6
+Gu0SHzcUQ0g|lovely|Billie Eilish & Khalid|6
+GrTiTSejCqs|ocean eyes|Billie Eilish|6
+ogKtXeHWNiY|Without Me|Halsey|20
+FOrx4KV_V68|Old Town Road|Lil Nas X|8
+R3Sb2D46S54|Truth Hurts|Lizzo|2
+qnXYQ-pnGfo|Good as Hell|Lizzo|2
+zciKDhD6e_Y|Someone You Loved|Lewis Capaldi|1
+xdSCQjDlj4o|Sunflower|Post Malone & Swae Lee|4
+9dEgvsfI5A8|Circles|Post Malone|4
+Cw4iSku9azA|rockstar|Post Malone ft. 21 Savage|4
+cDVtMXyzBSI|Congratulations|Post Malone ft. Quavo|4
+BksPOXDGuYc|Psycho|Post Malone ft. Ty Dolla $ign|4
+P17SRcm1Q7g|Can't Feel My Face|The Weeknd|6
+Fy8oAkXU8n4|The Hills|The Weeknd|6
+PHcbI5kCWIE|Starboy|The Weeknd ft. Daft Punk|6
+eO5E6Ug2yvc|I Feel It Coming|The Weeknd ft. Daft Punk|6
+O5s1ZBH3KVI|Earned It|The Weeknd|6
+CUX9lX7l82I|Die For You|The Weeknd|7
+3cPcjHTFUKc|One Dance|Drake ft. Wizkid & Kyla|2
+zO98td3jAIk|goosebumps|Travis Scott|1
+2DnxgPPiRZk|Super Bass|Nicki Minaj|6
+wZfX2YNaslk|Starships|Nicki Minaj|2
+CtKEIvmmaKk|Bang Bang|Jessie J, Ariana Grande & Nicki Minaj|2
+O5B2QnQEYwc|Domino|Jessie J|6
+6TtL05e-aFQ|I Like It|Cardi B, Bad Bunny & J Balvin|20
+T933EfOXfAA|Thrift Shop|Macklemore & Ryan Lewis ft. Wanz|6
+BCMmnvjdFFg|Can't Hold Us|Macklemore & Ryan Lewis ft. Ray Dalton|6
+8nNMunZbKLk|Cheerleader|Omi|21
+8csDpFM9VXA|Rude|MAGIC!|8
+eNYioaRQv1k|All About That Bass|Meghan Trainor|2
+ln932k0xOGk|Dear Future Husband|Meghan Trainor|20
+FjEAAN1_CuE|NO|Meghan Trainor|8
+14R0uaJjOXw|Fight Song|Rachel Platten|2
+mr-Bu9Gxp0A|Give Me Everything|Pitbull ft. Ne-Yo, Afrojack & Nayer|4
+SWlKOTBzTwQ|Timber|Pitbull & Kesha|4
+lfeqF6s0nwI|Fireball|Pitbull ft. John Ryan|4
+CRPLKn72b6M|Come & Get It|Selena Gomez|4
+SaqA86T65JI|Lose You to Love Me|Selena Gomez|6
+rirekNGAcAw|Love You Like a Love Song|Selena Gomez & The Scene|2
+aLVbtNXewkk|Cool for the Summer|Demi Lovato|6
+on2OEgFkF0k|Sorry Not Sorry|Demi Lovato|6
+-3WN1qnQ4pw|Heart Attack|Demi Lovato|6
+odZZ-L_5eRc|Give Your Heart a Break|Demi Lovato|6
+Wa0xnLMdQGY|Work from Home|Fifth Harmony ft. Ty Dolla $ign|8
+6AlAVC6NVKg|Black Magic|Little Mix|2
+rP8L_7pH0_w|Shout Out to My Ex|Little Mix|2
+08sZpVDaZxo|We Are Young|Fun. ft. Janelle Monáe|2
+p0wfzvwhOJY|Some Nights|Fun.|6
+FA-LhXEZw4s|Riptide|Vance Joy|1
+MXlL4zcgBcY|Summertime Sadness|Lana Del Rey|1
+OUAUP6dmA_E|Do I Wanna Know?|Arctic Monkeys|17
+YFdnABr3FhM|Budapest|George Ezra|2
+i3WPjxoDxhM|7 Years|Lukas Graham|2
+95X691E088k|Gangnam Style|PSY|6
+Qp03USVQnwo|Dance Monkey|Tones And I|2
+xVgsSBIiSvc|A Thousand Years|Christina Perri|1
+7HAk3vPPX5U|Jar of Hearts|Christina Perri|1
+CSmaRJ5O9nQ|Let It Go|Idina Menzel|8
+G4t3Q64aaKo|Burn|Ellie Goulding|18
+cLf2lZA3C74|Love Me Like You Do|Ellie Goulding|2
+rL60YUOWyf4|Lights|Ellie Goulding|1
+HWYZwuT1gpM|Rockabye|Clean Bandit ft. Sean Paul & Anne-Marie|18
+RBSpHnVHhKo|Symphony|Clean Bandit ft. Zara Larsson|20
+utytyD6TNz8|Say You Won't Let Go|James Arthur|2
+Vkfqnk20oPw|Talk|Khalid ft. Disclosure|1
+DqPPSWRhbUY|Makeba|Jain|1
+AIu8rhsn2yE|Sure Thing|Miguel|1
+hkLx6I-t3b8|Nothin' on You|B.o.B ft. Bruno Mars|8
+0WM9Amg7F5s|Party Rock Anthem|LMFAO ft. Lauren Bennett & GoonRock|1
+QOzBJI1QA1s|Best Thing I Never Had|Beyoncé|20
+_KQ5MtWYeHU|Man Down|Rihanna|20
+8bABeXeD7to|S&M|Rihanna|2
+zsTDTJPmIGo|Rude Boy|Rihanna|2
+IsTEWbHoElM|California King Bed|Rihanna|2
+_J75uNGoMZI|Where Have You Been|Rihanna|2
+QUAGnGV8FUE|Stay|Rihanna & Mikky Ekko|2
+g3caEdVscvo|FourFiveSeconds|Rihanna, Kanye West & Paul McCartney|2
+szu_Zlr2bVg|Bitch Better Have My Money|Rihanna|22
+LBHAa8U0lsA|Kiss It Better|Rihanna|8
+QxDTBBbo9oA|Wild Thoughts|DJ Khaled, Rihanna & Bryson Tiller|2
+wp8PW5MlckI|This Is What You Came For|Calvin Harris & Rihanna|2
+Y0NUzkwlgjk|Applause|Lady Gaga|6
+LlOiogPnVFQ|Alejandro|Lady Gaga|6
+V6xylrpvhmI|The Edge of Glory|Lady Gaga|2
+Y8K9qZGHOPo|Judas|Lady Gaga|1
+KT-1l0HSHKQ|Marry the Night|Lady Gaga|6
+2EX-HkcwrXQ|Million Reasons|Lady Gaga|6
+v8h9WHY7-PU|Always Remember Us This Way|Lady Gaga|1
+MGaj2tV60lw|I'll Never Love Again|Lady Gaga|23
+3uiCOlH3iRc|Bloody Mary|Lady Gaga|2
+9ylewvAVzjw|Part of Me|Katy Perry|2
+CdJyiv2B2_I|Wide Awake|Katy Perry|2
+nDPqXJzf5ng|The One That Got Away|Katy Perry|2
+apqB8Jv09iI|Unconditionally|Katy Perry|2
+NeasQOEP1JQ|Chained to the Rhythm|Katy Perry|2
+oCbHNzJ-ibA|Never Really Over|Katy Perry|2
+b-aDTvmXKwo|Mine|Taylor Swift|4
+4L5gNwHcY1A|Back to December|Taylor Swift|2
+PQKSO5LII1Y|Enchanted|Taylor Swift|1
+gTXMazZ9EKo|Sparks Fly|Taylor Swift|20
+A_eu2nqEkZU|Wildest Dreams|Taylor Swift|1
+BRzyc4jKTko|Out of the Woods|Taylor Swift|1
+CeTx4eOrn8A|...Ready for It?|Taylor Swift|2
+8GR0GLWa2mU|Getaway Car|Taylor Swift|2
+ZIh2ODdzWWU|You Need to Calm Down|Taylor Swift|2
+P-Cs-Zc5vMk|The Man|Taylor Swift|2
+BMvhfOD4QVs|Everything Has Changed|Taylor Swift & Ed Sheeran|2
+PLAkujGBn6c|Malibu|Miley Cyrus|2
+S_EeY0QlXFc|Nothing Breaks Like a Heart|Mark Ronson & Miley Cyrus|4
+S6Zz1FOOiow|Adore You|Miley Cyrus|6
+R2sxMVRgybI|Hymn for the Weekend|Coldplay|8
+xN7D0TQOM3g|Adventure of a Lifetime|Coldplay|17
+UhFJ2qtlYPs|Magic|Coldplay|19
+xTRRsU1vpO8|Everglow|Coldplay|7
+eumdRLvZFGI|One More Night|Maroon 5|8
+wO6P2gKnOyU|Don't Wanna Know|Maroon 5|23
+L_3rcn2w3vc|What Lovers Do|Maroon 5|23
+7WWWUwqKOWs|Skyfall|Adele|2
+sw3QeEaS8T0|Rumour Has It|Adele|2
+JjZmyNMCXhE|Turning Tables|Adele|20
+mj1ADaIGot4|When We Were Young|Adele|8
+qNFpchKPkOQ|Send My Love (To Your New Lover)|Adele|8
+NTeJlEOrgJA|Water Under the Bridge|Adele|8
+_0-PQPHhfeQ|Don't You Remember|Adele|20
+Kq8zlXS2bUg|Talking to the Moon|Bruno Mars|8
+DC3LY7K7WOI|Count On Me|Bruno Mars|8
+pHl5ZicBPxI|Marry You|Bruno Mars|1
+fsbSMpskbOs|It Will Rain|Bruno Mars|8
+DHkpXV04HME|Versace on the Floor|Bruno Mars|1
+CrkdhBiqlGQ|Finesse|Bruno Mars|23
+c92xTvpPjNM|Runaway Baby|Bruno Mars|8
+MYaYVMDCC8w|Lego House|Ed Sheeran|4
+24HsrmqSHds|Sing|Ed Sheeran|4
+OtupHeJayMM|Don't|Ed Sheeran|4
+5HEoUlpa7UI|Galway Girl|Ed Sheeran|3
+GtYxVAyo3PQ|Happier|Ed Sheeran|4
+KVm02z1GWpg|Give Me Love|Ed Sheeran|4
+V5tkLU_J4uA|I Don't Care|Ed Sheeran & Justin Bieber|4
+5_NRwxNx9sM|Beautiful People|Ed Sheeran & Khalid|10
+n6Uhwf0hPI4|Dive|Ed Sheeran|4
+FdNOFiM54V4|Supermarket Flowers|Ed Sheeran|4
+QFnSmNUJPnE|Never Say Never|Justin Bieber|4
+c2L1KyHbuZg|One Less Lonely Girl|Justin Bieber|8
+Sf3Fx5Onjtk|As Long As You Love Me|Justin Bieber|6
+OCfIP_A0DeE|Let Me Love You|DJ Snake & Justin Bieber|4
+PvAfqZvl0TQ|Friends|Justin Bieber|6
+vBH2J-wdiIQ|Cold Water|Major Lazer & Justin Bieber|2
+sytu_DNcwWM|One Thing|One Direction|4
+52sF2OsU1PY|Little Things|One Direction|4
+G1zav9yKZiM|Kiss You|One Direction|6
+pKcut-15-V8|Midnight Memories|One Direction|4
+7Q4MslN5zrs|You & I|One Direction|4
+EyBbXPF3Dww|Steal My Girl|One Direction|2
+ohr7mGtr-3M|Perfect|One Direction|4
+6QcFlyvNGEI|History|One Direction|2
+OrBJS41ga5c|Pillowtalk|ZAYN|2
+QKaOtDMvzqw|Dusk Till Dawn|ZAYN & Sia|8
+qmKEG2_47IQ|Sign of the Times|Harry Styles|2
+kQBusVVX5u4|Slow Hands|Niall Horan|2
+edZGrkEampg|This Town|Niall Horan|4
+3-boDsOGAvo|Strip That Down|Liam Payne|2
+iPO7YVhOCIo|Lights Up|Harry Styles|4
+1_BN-oswQnw|I Really Like You|Carly Rae Jepsen|22
+fkjZ7Cab-Cg|Good Time|Owl City & Carly Rae Jepsen|2
+QvUGtGi55sY|The Way|Ariana Grande|6
+C_qre1sKq3E|Love Me Harder|Ariana Grande & The Weeknd|6
+XiZMmtID7Hk|One Last Time|Ariana Grande|2
+-g-oWf9LrUw|Focus|Ariana Grande|6
+rn48c-bEWDU|God is a woman|Ariana Grande|6
+afGjT9xfGgM|breathin|Ariana Grande|6
+Hh0HUI2chYU|imagine|Ariana Grande|20
+W8iPorHQBw8|Honeymoon Avenue|Ariana Grande|20
+fHeW0eppcnA|Bad Liar|Imagine Dragons|23
+w_-T74i5Y6g|Lay Me Down|Sam Smith|20
+cu2aIrxhTQI|Too Good at Goodbyes|Sam Smith|2
+jiKYprQaL4U|Money on My Mind|Sam Smith|2
+AvVQ58Ig3EE|Writing's on the Wall|Sam Smith|2
+o83MrUeMhZE|Dancing with a Stranger|Sam Smith & Normani|23
+VlW-k0FcTrg|Promises|Calvin Harris & Sam Smith|7
+GtKNPuNiHeA|Without You|David Guetta & Usher|4
+Z3z6UMt1cpI|Turn Me On|David Guetta & Nicki Minaj|4
+z9ftHPm2MxU|Play Hard|David Guetta|4
+P9Hm_CrreRM|She Wolf (Falling to Pieces)|David Guetta & Sia|1
+_UJSZeARH6Q|The Nights|Avicii|24
+sZWsmGUTscU|In the Name of Love|Martin Garrix & Bebe Rexha|6
+yGjcCSv1x40|Scared to Be Lonely|Martin Garrix & Dua Lipa|6
+hUYwABzfkSQ|How Deep Is Your Love|Calvin Harris & Disciples|2
+TJePE5eHedI|One Kiss|Calvin Harris & Dua Lipa|1
+I06nOkGMCZQ|Feels|Calvin Harris|25
+0GdIMGbTH2U|Faded|Alan Walker|1
+NnuGYBUvP9Y|Friends|Marshmello & Anne-Marie|7
+KdWZD_X4-wE|Wolves|Marshmello & Selena Gomez|6
+_UbZf73S7d0|Elastic Heart|Sia|2
+M2geR-WK_PE|Unstoppable|Sia|1
+eD1ztYk0MHY|Alive|Sia|7
+Nb_D7rOofzU|Big Girls Cry|Sia|7
+oq_gjFIW6OM|In My Blood|Shawn Mendes|4
+9-0nfRuL7hM|If I Can't Have You|Shawn Mendes|4
+dWVuq9DpoLk|Lost in Japan|Shawn Mendes|20
+pmcy9q9skHc|One Call Away|Charlie Puth|2
+3JT9IltqQtg|Marvin Gaye|Charlie Puth & Meghan Trainor|2
+KJseAsBPq8Y|Dangerously|Charlie Puth|7
+Uqzi1QoXQhs|Be the One|Dua Lipa|2
+YsAAYMKDgCI|Blow Your Mind (Mwah)|Dua Lipa|4
+CCI7dfISIkM|Electricity|Silk City & Dua Lipa|6
+_izl041nmiI|bury a friend|Billie Eilish|6
+Z-sPyRfjSKM|idontwannabeyouanymore|Billie Eilish|20
+gy0pRXPb1Qg|all the good girls go to hell|Billie Eilish|1
+uwBENk0bGDs|i love you|Billie Eilish|8
+lknnDbdeMaU|Panini|Lil Nas X|4
+KT7BkDawb7k|Boys|Lizzo|2
+bc4FxMVRFYY|Bruises|Lewis Capaldi|2
+udIp7nKRKKQ|Better Now|Post Malone|4
+XFaR8jdVsFw|I Fall Apart|Post Malone|4
+Y9BUXoD5khg|Wow.|Post Malone|4
+mysqiTldyc4|Goodbyes|Post Malone|4
+j1WxrFalotI|Call Out My Name|The Weeknd|6
+aB2nJVip0X0|Heartless|The Weeknd|2
+h_ysD3pTVEg|God's Plan|Drake|26
+3M_UrzfQ0_U|Take Care|Drake & Rihanna|4
+_97mNaIeafs|Headlines|Drake|1
+UlnyUe7lsfg|Too Good|Drake & Rihanna|2
+f0JfL5FYyIY|The Night Is Still Young|Nicki Minaj|22
+VyW3-eqaJJ8|Price Tag|Jessie J & B.o.B|23
+4sb8t8UZ57M|Flashlight|Jessie J|20
+XKDsS-MJrSU|Good Old Days|Macklemore & Kesha|2
+542CxQODnkU|Like I'm Gonna Lose You|Meghan Trainor & John Legend|23
+ced38Dbcg_A|Hotel Room Service|Pitbull|4
+41SdYK7apH4|Feel This Moment|Pitbull & Christina Aguilera|4
+onpgpTXh0oU|International Love|Pitbull & Chris Brown|4
+Apj_szxo2rA|Don't Stop the Party|Pitbull|4
+EHiVNHns4r4|Time of Our Lives|Pitbull & Ne-Yo|4
+sBByK41QEMY|Hands to Myself|Selena Gomez|6
+psbSUbPRpZQ|Good for You|Selena Gomez|6
+9z9jemD3WrI|Same Old Love|Selena Gomez|4
+Il9yhSVcxZA|Bad Liar|Selena Gomez|4
+NEKGQM9Guv0|Back to You|Selena Gomez|6
+7oBCQYTM6IU|The Heart Wants What It Wants|Selena Gomez|6
+Q-MKOUZKMCk|It Ain't Me|Kygo & Selena Gomez|6
+ody4uVCb2G8|Who Says|Selena Gomez & The Scene|6
+Vwtc64nQiDI|Naturally|Selena Gomez & The Scene|6
+5o7epEL9s-8|Skyscraper|Demi Lovato|4
+_Dp2JhpwBJs|Neon Lights|Demi Lovato|6
+xsnGhrrspSM|Confident|Demi Lovato|6
+Sd4PivgYlcI|Stone Cold|Demi Lovato|20
+Vg3jhBfK1o4|Tell Me You Love Me|Demi Lovato|6
+K9LRMEdmY-Q|Really Don't Care|Demi Lovato|6
+YWVOWq4BKhY|Echame La Culpa|Luis Fonsi & Demi Lovato|6
+QUp03CmPvAM|Touch|Little Mix|4
+V-1Zyt182Wo|Wings|Little Mix|4
+dDWG7Heivl8|DNA|Little Mix|2
+WPm_GKC5cy8|Secret Love Song|Little Mix & Jason Derulo|20
+5-BMHQcgYDY|Power|Little Mix|2
+37G_zfikx7s|Woman Like Me|Little Mix|4
+8WvrHbBMdjs|Salute|Little Mix|4
+UssEv4d9jJk|Move|Little Mix|2
+ODYWm4b3GUo|Hair|Little Mix|4
+QmVSYF9iogY|Brooklyn Baby|Lana Del Rey|6
+1GtoJnSml78|R U Mine?|Arctic Monkeys|17
+yXKv_jbOgRM|Why'd You Only Call Me When You're High?|Arctic Monkeys|17
+W66fixw7RYk|Love Me Again|John Newman|8
+46mMJ7C9u4k|Jealous|Labrinth|8
+MHRB0OTsgQQ|Jealous|Nick Jonas|2
+sJ4MROPgGqg|Chains|Nick Jonas|6
+baDrRvq5LxI|Sucker|Jonas Brothers|23
+JPCNMAtOu3w|Say Something|A Great Big World & Christina Aguilera|2
+WNwPwVE2bgk|Impossible|James Arthur|2
+hA8sSOnTvKQ|Solo|Clean Bandit & Demi Lovato|6
+gf4VPJs0tnE|2002|Anne-Marie|7
+QS-Yr9UxRFQ|Young Dumb & Broke|Khalid|23
+zDo0H8Fm7d0|Meant to Be|Bebe Rexha & Florida Georgia Line|27
+YD-P9eoq4Tk|I'm a Mess|Bebe Rexha|23
+W2vjLfYCSm4|Starry Eyed|Ellie Goulding|2
+QmqTtBYbJ5E|Airplanes|B.o.B & Hayley Williams|3
+srfBIZqX8DI|Billionaire|Travie McCoy & Bruno Mars|1
+QMg38l2fews|Want to Want Me|Jason Derulo|2
+AL_mHQZy7Ks|Savage Love|Jawsh 685 & Jason Derulo|18
+Fbhf0nHTiys|Wild Ones|Flo Rida & Sia|7
+YgrLsiNAePc|OMG|Usher & will.i.am|1
+dHzYcpKOqxY|Yeah 3x|Chris Brown|7
+4LLUBDJL4r0|Turn Up the Music|Chris Brown|7
+XX4nnjhwlDQ|Under the Influence|Chris Brown|20
+GFO997fS3M0|No Guidance|Chris Brown & Drake|7
+y9x7qt9QNno|TiK ToK|Kesha|1
+f4huThvJgI4|Till the World Ends|Britney Spears|6
+stVzpd5zjPI|Hold It Against Me|Britney Spears|6
+NW_nyrL1y00|I Wanna Go|Britney Spears|6
+t4Ha9d6ewQE|Hall of Fame|The Script & will.i.am|2
+Tl3XnEZC0EI|For the First Time|The Script|23
+DKsnxkn8iUU|The Time (Dirty Bit)|Black Eyed Peas|2
+lKOWrmF1tLo|Just Can't Get Enough|Black Eyed Peas|2
+r5Mr9hixgMQ|Raise Your Glass|P!nk|4
+vtEznjUna7w|Try|P!nk|4
+5TjmW_hCs9k|Blow Me (One Last Kiss)|P!nk|4
+14HkDAuSw7o|Just Give Me a Reason|P!nk & Nate Ruess|8
+1UTKUOw3ZCk|What About Us|P!nk|4
+IJ-1FPuXsOM|Just Like Fire|P!nk|4
+nstc6M-h3Ck|A Million Dreams|P!nk|4
+DPFyVEcVzic|Stronger (What Doesn't Kill You)|Kelly Clarkson|2
+hARHiG7Oyek|Mr. Know It All|Kelly Clarkson|4
+4pilJ6mN600|Piece by Piece|Kelly Clarkson|2
+3fFPFAKn97Y|Heartbeat Song|Kelly Clarkson|2
+6xbXwWm5K0s|What the Hell|Avril Lavigne|19
+rdrI23II6EI|Gold on the Ceiling|The Black Keys|19
+-sxG0D31g7U|Feel It Still|Portugal. The Man|19
+JoBWBFD8djo|Pompeii|Bastille|2
+R6-8iyr2WIw|Radioactive|Kings of Leon|19
+0RU_AqKff3E|Stolen Dance|Milky Chance|6
+Aop6DgI_lZc|The Sound|The 1975|2
+pGMAkLlt248|About You|The 1975|8
+FkT3s3rXgnE|Kids|MGMT|17
+rbfVwO_CWFI|King of Anything|Sara Bareilles|17
+vM4I0vvidjA|Home|Michael Bublé|17
+7YVDoTM6kc4|Everything|Michael Bublé|17
+0qsxrZyZ7XE|It's a Beautiful Day|Michael Bublé|2
+338tU80JzeU|Feeling Good|Michael Bublé|3
+toYpp41iAls|Lucky|Jason Mraz & Colbie Caillat|7
+0BSGELYTuHA|I Won't Give Up|Jason Mraz|2
+MlGK8otBK_E|Need You Now|Lady Antebellum|2
+yRXUlHbGXvY|Suit & Tie|Justin Timberlake|4
+JUaFAhI03ds|Not a Bad Thing|Justin Timberlake|4
+abGCgh3WyWU|Waka Waka (This Time for Africa)|Shakira|2
+xbIWm3hICAE|Loca|Shakira|28
+9ZpGBLenfDs|Can't Remember to Forget You|Shakira & Rihanna|2
+7dHsN6VEbgE|Chantaje|Shakira & Maluma|20
+wJxn7SIOwFw|Try Everything|Shakira|29
+AWo49DzNIOA|Girl on Fire|Alicia Keys|1
+ME310wGJ4Ws|Forget You|CeeLo Green|2
+_VCQRbZi45k|Eenie Meenie|Sean Kingston & Justin Bieber|8
+qKLPRM2h4BA|Mr. Saxobeat|Alexandra Stan|30
+T9ieTa_YwTs|Papaoutai|Stromae|1
+bQOwN16T4Wc|Young, Wild & Free|Snoop Dogg & Wiz Khalifa & Bruno Mars|7
+vuI-DY3rxCA|Scars to Your Beautiful|Alessia Cara|20
+wPsumF1VbxI|Issues|Julia Michaels|23
+AElGLNt3X6I|Swimming Pools (Drank)|Kendrick Lamar|4
+EYNGYrqQ_Gw|Money Trees|Kendrick Lamar|4
+SIhGkN02LAE|Best Part|Daniel Caesar & H.E.R.|8
+30fZVSBPMN8|ROXANNE|Arizona Zervas|2
+U5TItDbM42A|Boy With Luv|BTS & Halsey|7
+IgAo9_XeNQI|DNA|BTS|7
+e-Xk6-YaeQ4|FAKE LOVE|BTS|7
+LAvCmZNuBBU|Blood Sweat & Tears|BTS|3
+r4LpfMx5kI8|Spring Day|BTS|7
+aCUMf0EZbJM|IDOL|BTS|7
+8uDlaGgLvOA|MIC Drop|BTS|7
+SwyUhEjutkk|Kill This Love|BLACKPINK|8
+hwgg1-1fTf0|What is Love?|TWICE|8
+`,
+"Y2K & 2000s":`
+oHjQYLhvxuM|...Baby One More Time|Britney Spears|11
+0xJ1pvzQ-As|Oops!... I Did It Again|Britney Spears|17
+NuvxOtM6iv8|Toxic|Britney Spears|1
+cLpZwvl4kww|Womanizer|Britney Spears|17
+kUC-FV_DJKM|Circus|Britney Spears|6
+D_fP5tAsg-s|Bye Bye Bye|*NSYNC|2
+t1NGFOPxOyU|It's Gonna Be Me|*NSYNC|2
+NEfduW-vjVU|I Want It That Way|Backstreet Boys|11
+tX5OgOj9VFg|Genie in a Bottle|Christina Aguilera|1
+2NdCPJkagps|Beautiful|Christina Aguilera|6
+-RwFOzjG6o0|Crazy in Love|Beyoncé ft. JAŸ-Z|1
+za5a8n_GU5o|Irreplaceable|Beyoncé|20
+Pj7KDeGkhH0|Halo|Beyoncé|20
+pAHRdGmxFiE|Single Ladies (Put a Ring on It)|Beyoncé|2
+e3pWWSNkwEs|If I Were a Boy|Beyoncé|20
+RTeGp-IXesI|Umbrella|Rihanna ft. JAŸ-Z|2
+tncNMtmmvfk|Pon de Replay|Rihanna|2
+HUlQkTWSEC4|SOS|Rihanna|2
+_852uI4VDRE|Don't Stop the Music|Rihanna|2
+AogQq1nkPVU|Disturbia|Rihanna|2
+HjR4u3T473E|Take a Bow|Rihanna|2
+OYmK2oI-ZPs|Hips Don't Lie|Shakira ft. Wyclef Jean|28
+8R_qI8itjNo|Whenever, Wherever|Shakira|18
+YWsh1f6xTFg|She Wolf|Shakira|28
+izxZ5uwI0Ok|Poker Face|Lady Gaga|1
+a4EecfTfRy8|Just Dance|Lady Gaga ft. Colby O'Donis|1
+YxF1apQfUxU|Bad Romance|Lady Gaga|2
+z9scyni-4oM|Paparazzi|Lady Gaga|1
+nVEWfcOhjB8|LoveGame|Lady Gaga|6
+2bPql_0pebQ|I Kissed a Girl|Katy Perry|2
+8VjUo37TizM|Hot N Cold|Katy Perry|6
+XnQbyr5vkFc|Love Story|Taylor Swift|1
+x-L4u4VeaOw|You Belong with Me|Taylor Swift|2
+Y2fwclcLmuU|Party in the U.S.A.|Miley Cyrus|6
+Dm1ZtgBe1lg|The Climb|Miley Cyrus|2
+WQgfX2Od0C8|See You Again|Miley Cyrus|6
+MUC-CqivaSs|Since U Been Gone|Kelly Clarkson|2
+P7dMCCubUEs|Because of You|Kelly Clarkson|2
+c7HBqC7ZmO0|My Life Would Suck Without You|Kelly Clarkson|2
+PJCWNWoALZo|Complicated|Avril Lavigne|1
+LuAP8R3LYeQ|Sk8er Boi|Avril Lavigne|6
+SoFOrJ_3BRE|Girlfriend|Avril Lavigne|6
+1z0SYD0NTJ0|I'm with You|Avril Lavigne|1
+CArwQ2G18xE|A Thousand Miles|Vanessa Carlton|1
+tV5udYE8Bkk|Unwritten|Natasha Bedingfield|6
+4Fp3_zzIZig|Bubbly|Colbie Caillat|1
+nKR0Vo3BFV8|Mr. Brightside|The Killers|3
+wcP5Z8Sw4nM|Viva la Vida|Coldplay|17
+r6ri_bVHAkA|Yellow|Coldplay|19
+BbaxinDH_C0|Clocks|Coldplay|19
+q6oRM2srLzo|Fix You|Coldplay|2
+Sec1Ki59bhE|This Love|Maroon 5|8
+zJmVq8-p1CE|She Will Be Loved|Maroon 5|1
+2LNcOM7H6DM|Apologize|OneRepublic|1
+1xnF8LGesGg|How to Save a Life|The Fray|17
+IG9gRiHxiLQ|Boulevard of Broken Dreams|Green Day|19
+1a0_zGVPMs4|Hey There Delilah|Plain White T's|1
+GnJeGGL2gic|Bad Day|Daniel Powter|31
+mXHhQA1YRZI|You're Beautiful|James Blunt|1
+ZyjPskd1Dmw|I'm Yours|Jason Mraz|7
+fjOrDT2ICrs|Drops of Jupiter|Train|19
+F1Q5F2IExzE|Hey, Soul Sister|Train|19
+1UJ__iUsWkU|How You Remind Me|Nickelback|19
+O7xFdFjW0nQ|In the End|LINKIN PARK|17
+P-MVmxrEjU4|Numb|LINKIN PARK|19
+xloshnjK0G8|Bring Me to Life|Evanescence|11
+D7dX3nYLKqI|Stacy's Mom|Fountains Of Wayne|1
+oReErpM6kQ0|Ms. Jackson|Outkast|21
+jhWeHMUKKFo|Yeah!|USHER ft. Lil Jon & Ludacris|1
+GN-bMQQtTKE|Burn|USHER|1
+x7eEwa0SzPA|Lose Yourself|Eminem|20
+gAHrz_sw3ns|Without Me|Eminem|4
+kXItUMJRAOE|The Real Slim Shady|Eminem|1
+askGnCvgSfs|Mockingbird|Eminem|4
+MerHmZa844A|In da Club|50 Cent|1
+Yda82H9UG24|Candy Shop|50 Cent ft. Olivia|21
+zZYwuvLGzvg|Dilemma|Nelly ft. Kelly Rowland|6
+VcaOg14k0e8|Heartless|Kanye West|4
+52WbRVGAUBI|Empire State of Mind|JAY-Z ft. Alicia Keys|21
+LhDVZVNiQlM|Low|Flo Rida ft. T-Pain|6
+kkAAPKQXP_4|Smack That|Akon ft. Eminem|4
+D2txpf6znac|Don't Matter|Akon|6
+j-LPhxAGMA0|Whatever You Like|T.I.|6
+f3-BI_-8ALM|Because of You|Ne-Yo|21
+NLr4PfYMEWw|Miss Independent|Ne-Yo|2
+Ye5SM-v5U1E|With You|Chris Brown|7
+4AzW9_fF0I0|Forever|Chris Brown|6
+2NA7u63nUbU|No One|Alicia Keys|18
+Fn0bzsj6zkA|Fallin'|Alicia Keys|1
+YhV-SF8jeHc|If I Ain't Got You|Alicia Keys|1
+xMt1vHky0m4|We Belong Together|Mariah Carey|8
+1JibWWJFHT0|Promiscuous|Nelly Furtado ft. Timbaland|8
+B_J2dB1_ftI|Say It Right|Nelly Furtado|8
+-5X8-Dv90n0|I'm Like a Bird|Nelly Furtado|1
+zg9EU3bCyl0|SexyBack|Justin Timberlake ft. Timbaland|32
+afN2TilugTk|Cry Me a River|Justin Timberlake|4
+-TTGZMDVuwY|Rock Your Body|Justin Timberlake|4
+vCj0pmYcctA|My Love|Justin Timberlake ft. T.I.|4
+GzoTgLGX7IM|I Gotta Feeling|Black Eyed Peas|6
+rPmcA5BtO6s|Boom Boom Pow|Black Eyed Peas|6
+3AW-ruxjtOc|Where Is the Love?|Black Eyed Peas|2
+mRZs7U9NO68|My Humps|Black Eyed Peas|6
+s082npiHRh0|Pump It|Black Eyed Peas|2
+mLJlUoPhjA8|Don't Cha|The Pussycat Dolls & Busta Rhymes|33
+tglS7XX0hYU|Buttons|The Pussycat Dolls|2
+7L8yDrnuIog|It Wasn't Me|Shaggy ft. Ricardo Ducent|6
+hBtYb56EcGk|Replay|Iyaz|21
+1lbWOZRtj2A|Fireflies|Owl City|6
+1NENLN0j1RY|Down|Jay Sean|6
+dlGgu4PzDZc|Get the Party Started|P!nk|1
+Iyy16BtOurU|So What|P!nk|6
+x7VXJl7w304|Who Knew|P!nk|17
+w42pSGRICag|Rehab|Amy Winehouse|1
+YEj-kAKCJ_Y|Chasing Pavements|Adele|1
+oQCzy5Te1nI|Suddenly I See|KT Tunstall|1
+qNXZHEXUs3A|Year 3000|Jonas Brothers|4
+ioVkelN0D5E|Beautiful Soul|Jesse McCartney|2
+4gSWftZycfw|Kiss Me|Sixpence None the Richer|2
+OL9lbs77kaY|Sway|Michael Bublé|8
+qJ1Xsiv82pQ|Live Your Life|T.I. ft. Rihanna|7
+KoJacQfAB3k|No Air|Jordin Sparks & Chris Brown|1
+spC958S1dic|Lucky|Britney Spears|1
+zb07TdOXWjo|Everytime|Britney Spears|1
+H44N-YuZwZk|If U Seek Amy|Britney Spears|6
+oOpCnsE0t9Q|Sometimes|Britney Spears|6
+fFMLJRv3TaI|(You Drive Me) Crazy|Britney Spears|21
+uvW6AVVEUBQ|My Prerogative|Britney Spears|6
+YUUiGQ3RcJg|Overprotected|Britney Spears|21
+HwyUps8EzBk|Tearin' Up My Heart|*NSYNC|1
+yjezWew2hUc|Pop|*NSYNC|23
+Xk3i7k6wiyc|Everybody (Backstreet's Back)|Backstreet Boys|23
+AFFRm6AnRp8|Larger Than Life|Backstreet Boys|23
+cH0f4OsaxTc|Shape of My Heart|Backstreet Boys|5
+kSR8FsZXMjk|As Long as You Love Me|Backstreet Boys|23
+i-rkLbRPu5s|Quit Playing Games|Backstreet Boys|34
+i8QlyDMAnA0|Incomplete|Backstreet Boys|6
+DaEsL_KJ4R4|What a Girl Wants|Christina Aguilera|6
+Gtp96mFyfDs|Hurt|Christina Aguilera|20
+7neUHk0Dw4w|Ain't No Other Man|Christina Aguilera|21
+J_wmKAqHn1g|Lady Marmalade|Christina Aguilera, Lil' Kim, Mýa & P!nk|1
+8hZmmoI4K2Q|Sweet Dreams|Beyoncé|1
+xICJOONBhig|Beautiful Liar|Beyoncé & Shakira|28
+Q8az8u1abtg|Bootylicious|Destiny's Child|1
+GbMA7Xh3mi4|Cater 2 U|Destiny's Child|4
+kw6xQl0snVo|Emotion|Destiny's Child|21
+HBxFW8wJFwE|Unfaithful|Rihanna|2
+WI70ZzzsCAI|Shut Up and Drive|Rihanna|2
+alc_uH2-3D0|Rehab|Rihanna|4
+w8PPg8pIrTQ|Russian Roulette|Rihanna|1
+OLx-b3o412k|Hard|Rihanna|4
+jtcCmtxAqh4|Underneath Your Clothes|Shakira|28
+azzvBgdVCVM|La Tortura|Shakira|28
+3rsIpndIBBY|Objection (Tango)|Shakira|28
+Fte0OsajsLo|Waking Up in Vegas|Katy Perry|2
+vrGe_CiFRbM|Teardrops on My Guitar|Taylor Swift|2
+IPM35VqNRZw|Our Song|Taylor Swift|1
+E5l9PXfAaRY|Fifteen|Taylor Swift|4
+GtwpmBrSbs8|White Horse|Taylor Swift|2
+0_Pv1GUkTUY|Fearless|Taylor Swift|2
+PHnLO0kYBhw|Tim McGraw|Taylor Swift|2
+dlT8UfzRpXg|Picture to Burn|Taylor Swift|1
+lvUdodJYA0g|Forever & Always|Taylor Swift|2
+817JW0XB_Yg|7 Things|Miley Cyrus|6
+WhwaqrbDs2M|When I Look at You|Miley Cyrus|20
+P2Pj_ZGyTdU|Fly on the Wall|Miley Cyrus|4
+4er5jI8rxSQ|Breakaway|Kelly Clarkson|4
+ino8gFTozro|Behind These Hazel Eyes|Kelly Clarkson|2
+fF85MAE_Cug|Miss Independent|Kelly Clarkson|2
+0CkFqsgoOms|I Do Not Hook Up|Kelly Clarkson|4
+2as5Y2gdhxY|Already Gone|Kelly Clarkson|4
+6k91CoKGQtg|Never Again|Kelly Clarkson|4
+rSLxXTKmIs0|My Happy Ending|Avril Lavigne|17
+ueV-svT3mm4|When You're Gone|Avril Lavigne|8
+AFPBxEgIo2Y|Don't Tell Me|Avril Lavigne|6
+L6y3JmjTqAw|Keep Holding On|Avril Lavigne|19
+PCJN_tpKBNM|Losing Grip|Avril Lavigne|5
+ClPWjZalrGs|Just Like a Pill|P!nk|4
+r5O8PbLks_U|Family Portrait|P!nk|7
+nK3za74BG4A|Stupid Girls|P!nk|4
+MG6p0vGy7p8|Sober|P!nk|4
+05kQ1wGMQ9E|Please Don't Leave Me|P!nk|4
+OICMIxSzAkE|Trouble|P!nk|4
+jEDsb0qkSOI|Realize|Colbie Caillat|23
+C2a1-iu5Tr8|The Scientist|Coldplay|7
+2td_2DKFRwA|Speed of Sound|Coldplay|17
+HP_bv0k06ag|In My Place|Coldplay|19
+z3QjuCS0ktg|Trouble|Coldplay|19
+BLUZhjAkNZ4|Sunday Morning|Maroon 5|1
+b1BeVGtLfxU|Won't Go Home Without You|Maroon 5|23
+DVM7OeS-YwQ|Wake Up Call|Maroon 5|23
+LfxnPhN9_Ac|Calling All Angels|Train|19
+PCWe2TO0kfo|Confessions Part II|Usher|6
+S1moqWhQdEM|Caught Up|Usher|1
+pWmhhdskmVE|Just Lose It|Eminem|4
+FN9ReoqcGwg|Like Toy Soldiers|Eminem|4
+898YIv8BBn4|When I'm Gone|Eminem|4
+Js0-vlxhcVE|Crack a Bottle|Eminem|4
+Mg-uhN4dvS0|21 Questions|50 Cent & Nate Dogg|6
+wNYiYbNCW3Q|Ride Wit Me|Nelly|6
+hPkx40MW4S8|Just a Dream|Nelly|6
+eZWJeIZ7P04|Over and Over|Nelly & Tim McGraw|6
+p0LsVWK4Ikk|American Boy|Estelle & Kanye West|21
+ti_THPSpOBk|Run This Town|Jay-Z, Rihanna & Kanye West|21
+snRQ5pTebgQ|Drop It Like It's Hot|Snoop Dogg & Pharrell|2
+aO6YFZmoPdg|Sexy Love|Ne-Yo|2
+KdyJCgwUXv0|Run It!|Chris Brown|7
+TIYyX7A3dBU|Obsessed|Mariah Carey|8
+Hjv6he9Jv-g|Give It to Me|Timbaland, Nelly Furtado & Justin Timberlake|4
+kilkTl0SJhg|Carry Out|Timbaland & Justin Timberlake|4
+FmHpog9vsNs|What Goes Around... Comes Around|Justin Timberlake|4
+ctQ-6kgnjlM|Señorita|Justin Timberlake|4
+zogawVcoLfE|Like I Love You|Justin Timberlake|4
+I5uUc8U-0KQ|LoveStoned|Justin Timberlake|4
+FVbhonEh63A|Shut Up|Black Eyed Peas|6
+lKWcV43msk8|Let's Get It Started|Black Eyed Peas|6
+exJMnPnPKVo|Don't Lie|Black Eyed Peas|2
+C3BWjH9M7VQ|Don't Phunk with My Heart|Black Eyed Peas|2
+nysafrrNmYc|Meet Me Halfway|Black Eyed Peas|6
+w61Dl1FhzCU|Imma Be|Black Eyed Peas|6
+hgjagJU6TME|Hey Mama|Black Eyed Peas|2
+JRVnrm1W-Ys|Clumsy|Fergie|6
+FF4xrh-cds8|Stickwitu|The Pussycat Dolls|23
+unJ9j3r0LN8|Angel|Shaggy|7
+I8ufngzPbgo|Take You There|Sean Kingston|6
+Rx6lisJZrho|Do You Remember|Jay Sean|4
+cBx4lzDsl28|Back to Black|Amy Winehouse|1
+b7Xv6GzNQF8|Hometown Glory|Adele|1
+zPJxMt8R4zw|Make You Feel My Love|Adele|8
+ubVUwZBAoLc|The Fear|Lily Allen|19
+ICfV40BUdHQ|Black Horse and the Cherry Tree|KT Tunstall|1
+O6LxJfPcRoY|Lovebug|Jonas Brothers|1
+kQTjK422lU4|When You Look Me in the Eyes|Jonas Brothers|4
+d98rUE-RWFI|This Is Me|Demi Lovato & Joe Jonas|4
+kok0PFWplpQ|What Dreams Are Made Of|Hilary Duff|2
+5ayWK7ybMt8|Pieces of Me|Ashlee Simpson|6
+nF69fLfcoOM|Too Little Too Late|JoJo|2
+VK8f9bu6ybo|Milkshake|Kelis|8
+G8Ef22PNeNQ|Foolish|Ashanti|6
+43lNdV6xZH4|Waiting for Tonight|Jennifer Lopez|6
+FkNaLcIV5rA|Let's Get Loud|Jennifer Lopez|2
+m1H9nRVWTko|The Boy Is Mine|Brandy & Monica|21
+hWA2yF_6aJU|Can't Get You Out of My Head|Kylie Minogue|8
+UHYuNR-TYSM|4 Minutes|Madonna & Justin Timberlake|4
+Ebs3Imz6r5M|Sorry|Madonna|2
+84D_P0E4Yr4|Whenever You Call|Mariah Carey|4
+BrNNlZUTKtc|Thank You|Dido|21
+87HL2fuz1fg|Run|Leona Lewis|2
+5QlzRhwN67U|What Hurts the Most|Rascal Flatts|6
+NE5OF3G6kbM|Blue (Da Ba Dee)|Eiffel 65|21
+3n9hSf9Lnbg|Dragostea Din Tei|O-Zone|21
+s-QD_xbXmHM|Superstar|Jamelia|21
+VflZe7HAl9M|Whole Again|Atomic Kitten|21
+StKLbMZwShc|The Tide Is High|Atomic Kitten|21
+fuzvuoyEDSI|Push the Button|Sugababes|21
+8pc19Dk00Oo|Reach|S Club 7|6
+8ZAlSha7ALo|Never Had a Dream Come True|S Club 7|23
+3K2SgzgGY1k|Flying Without Wings|Westlife|7
+8LbvUrJOnv0|Uptown Girl|Westlife|21
+Ck3sGbpLndc|You Raise Me Up|Westlife|21
+_qmVfwiWOWs|My Love|Westlife|23
+jBMVzMAW864|Swear It Again|Westlife|23
+BuAcm7on-I8|World of Our Own|Westlife|7
+QA3LREnz1sQ|If I Let You Go|Westlife|23
+xvudCN6B2FE|All Rise|Blue|21
+7-QzKti79wQ|One Love|Blue|21
+Ypd8oHbZhFc|Angels|Robbie Williams|18
+weaHUYKooRI|Feel|Robbie Williams|33
+7SemjIT94Do|Patience|Take That|21
+la-fvhGoqK4|Shine|Take That|2
+CXmJZOCRS8Y|All the Things She Said|t.A.T.u.|1
+FfiYus5Rkcg|Smooth|Santana & Rob Thomas|19
+7Oiu0Sg-EkI|Unwell|Matchbox Twenty|19
+TfmCKFGzf7o|Bent|Matchbox Twenty|19
+_3aWeFA62jI|If You're Gone|Matchbox Twenty|23
+SjoRPCrhMuM|Breathe (2 AM)|Anna Nalick|6
+7QmPfJiyBqw|Put Your Records On|Corinne Bailey Rae|1
+Hrk4RhPf8wM|Don't Know Why|Norah Jones|35
+UZnCCzYNRU4|Your Body Is a Wonderland|John Mayer|23
+da5uDRcE7Wo|Daughters|John Mayer|21
+69ObRxVhpik|Stop This Train|John Mayer|7
+9dX1SdKMBUc|Upside Down|Jack Johnson|4
+wGJCB8nd5Bw|Chasing Cars|Snow Patrol|1
+t0bYMLoQOFw|Somewhere Only We Know|Keane|3
+f5a9cj-nD5I|Lips of an Angel|Hinder|1
+9yTUE706Cc4|Home|Daughtry|23
+BandBB1YY3o|It's Not Over|Daughtry|19
+ZyuZTDrCYsg|What About Now|Daughtry|6
+IqMiDJ839qg|Over You|Daughtry|6
+FDg_IThF1bs|The Reason|Hoobastank|19
+qTphCTAUhUg|Photograph|Nickelback|19
+OnoIpAjNz3Q|Rockstar|Nickelback|19
+XptHYzsttJs|Far Away|Nickelback|1
+EnyJkdlHSGc|Someday|Nickelback|19
+sOQ1hZr3pIE|Here Without You|3 Doors Down|1
+nev0qOsIQ8k|Kryptonite|3 Doors Down|11
+9w40joJjdck|When I'm Gone|3 Doors Down|23
+EyWsI4rUA34|Hero|Enrique Iglesias|1
+pRregxUT1LQ|Escape|Enrique Iglesias|6
+Lga9NMAfE74|Bailamos|Enrique Iglesias|1
+X_MI5kCzkSo|Mambo No. 5|Lou Bega|19
+rOp9v9IhP8s|Livin' la Vida Loca|Ricky Martin|1
+Rwcr3T25qvs|She Bangs|Ricky Martin|21
+KwVi2G8AjP8|Maria Maria|Santana|2
+qqakNqO9heI|All Star|Smash Mouth|1
+xjJQqfc9LkQ|Absolutely (Story of a Girl)|Nine Days|1
+5JDZidJWIRs|No Scrubs|TLC|1
+C0iuJ4w9liY|There You'll Be|Faith Hill|23
+bLRSo2u0k5c|Before He Cheats|Carrie Underwood|1
+1soSDfVXYBU|Jesus, Take the Wheel|Carrie Underwood|21
+QGjG8vDLbnA|You and Me|Lifehouse|23
+A_exKLDTTu4|Collide|Howie Day|23
+6oFMydVo5Jc|Everything You Want|Vertical Horizon|23
+eY7Lkj-aiA8|Teenage Dirtbag|Wheatus|17
+UAMVeawQjew|Girl All the Bad Guys Want|Bowling for Soup|2
+Eby9kjH3wXE|I Write Sins Not Tragedies|Panic! at the Disco|19
+k8PonWceMQo|Hollaback Girl|Gwen Stefani|2
+AczunxqzIEA|Rich Girl|Gwen Stefani & Eve|2
+7mWLuK60yHg|Let Me Blow Ya Mind|Eve & Gwen Stefani|6
+tZEpvG-iZj0|Underneath It All|No Doubt|6
+jBblwQokE4c|Tattoo|Jordin Sparks|6
+zWi2Hnre6BQ|One Step at a Time|Jordin Sparks|6
+`,
+"90s hits":`
+VzQ2fJj0O6M|Wannabe|Spice Girls|23
+50-UPVmMtgk|Say You'll Be There|Spice Girls|21
+2ugpTTuUazI|Stop|Spice Girls|21
+xIjLFYz2Zc4|Barbie Girl|Aqua|1
+03LjnorBNxU|Rhythm Is a Dancer|Snap!|1
+ZQm_JwszPXU|Be My Lover|La Bouche|6
+Jj1AaspNWc4|If I Could Turn Back Time|Cher|1
+-t_AVX9yERA|Strong Enough|Cher|2
+KnbT6vX6LdA|Torn|Natalie Imbruglia|17
+d-5_11kVigs|Truly Madly Deeply|Savage Garden|23
+1-74YKtkyWQ|Iris|Goo Goo Dolls|1
+5maEgkUoDGM|Slide|Goo Goo Dolls|19
+fYsFoN3FGvQ|Name|Goo Goo Dolls|19
+I4RwbQ9zUEU|Wonderwall|Oasis|19
+hwDqwdWQzD4|Don't Look Back in Anger|Oasis|19
+kwKw7K0uPD8|Champagne Supernova|Oasis|19
+fDdjANWdDts|Stand by Me|Oasis|19
+MFzbC_x-4vg|Bitter Sweet Symphony|The Verve|1
+ZFg3XnyILPk|Creep|Radiohead|19
+Vg6eWaqiWCg|High and Dry|Radiohead|19
+RnDle1BpDvk|Fake Plastic Trees|Radiohead|19
+q4VySZUWKOU|Zombie|The Cranberries|1
+TGEoNbY4Mbg|Linger|The Cranberries|23
+gAXuUX8jgxg|Ode to My Family|The Cranberries|23
+W45eWV_BgXc|Ironic|Alanis Morissette|1
+N2zME_-6LaY|You Oughta Know|Alanis Morissette|1
+GO0yTOx82sM|Don't Speak|No Doubt|1
+JUUvJK-9zfA|I Want to Break Free|Queen|3
+ZMi842RMVB4|Smells Like Teen Spirit|Nirvana|1
+VbxxoXtab2Y|Scar Tissue|Red Hot Chili Peppers|23
+v1E0bVAIixI|Basket Case|Green Day|19
+GtiEv0QQ7_4|Good Riddance (Time of Your Life)|Green Day|2
+JXO8My1EC0w|When I Come Around|Green Day|19
+U_sGRlm746s|Losing My Religion|R.E.M.|1
+VIzpqhlcD_M|Semi-Charmed Life|Third Eye Blind|19
+4lS4ocJwLKk|Closing Time|Semisonic|1
+pPcWLiInr3U|You Get What You Give|New Radicals|1
+1-6GpbVP3A0|Two Princes|Spin Doctors|19
+P_zCAnk-TRI|What's Up?|4 Non Blondes|1
+P22bntnu9oY|Runaway Train|Soul Asylum|23
+AwBaTsNlGRY|Nothing Compares 2 U|Sinéad O'Connor|21
+DyqFmm_00iE|Plush|Stone Temple Pilots|19
+46Rs3x8oN-U|Interstate Love Song|Stone Temple Pilots|19
+_v5BuuTGzGA|No Rain|Blind Melon|1
+vbyLnlQPGRg|Buddy Holly|Weezer|19
+cq21c73K1L4|Song 2|Blur|19
+ww5X9lmp1_k|Girls & Boys|Blur|19
+vXHcHnTWa_w|3AM|Matchbox Twenty|19
+2pKG_uUe5vo|Push|Matchbox Twenty|19
+0FWdrtIbd_M|Real World|Matchbox Twenty|19
+CrVIsBHq474|If It Makes You Happy|Sheryl Crow|2
+hfTpNV58G5E|You Were Meant for Me|Jewel|36
+6BXivcr9uvE|I Will Always Love You|Whitney Houston|1
+Ev5CUysjEgo|I Have Nothing|Whitney Houston|20
+0q9nS5wQ2LA|I'm Every Woman|Whitney Houston|1
+aVDi0Zp3n70|Run to You|Whitney Houston|7
+7OFZ-FC8HfY|Queen of the Night|Whitney Houston|7
+AmPKP85idng|My Heart Will Go On|Celine Dion|11
+bv6RHMO7FEQ|Because You Loved Me|Celine Dion|8
+gwGLVY1H3Cw|The Power of Love|Celine Dion|7
+BxBjEIncjtM|It's All Coming Back to Me Now|Celine Dion|1
+lHufESqfZXQ|All by Myself|Celine Dion|1
+B45QA1uWoAg|I'm Alive|Celine Dion|1
+wWURWadJhWI|Hero|Mariah Carey|20
+RQYTBqoJb8I|Vision of Love|Mariah Carey|1
+OXdEuM3p1Pg|Emotions|Mariah Carey|20
+7Ts1wZDDP7o|Without You|Mariah Carey|20
+VHDCxLVyzxo|My All|Mariah Carey|20
+PEm5akzR4k8|One Sweet Day|Mariah Carey & Boyz II Men|20
+N1DOTcDbZOI|On Bended Knee|Boyz II Men|7
+S1CmhBg1MFw|Un-Break My Heart|Toni Braxton|18
+dj74K0pjopk|Killing Me Softly|Fugees|1
+yP9VuKrcNsk|Ex-Factor|Lauryn Hill|37
+qaxkpihAGsE|I Believe I Can Fly|R. Kelly|1
+mIRmaR3VYuQ|Gangsta's Paradise|Coolio|1
+lEW7ILi3BO4|California Love|2Pac & Dr. Dre|38
+YU6UjfFsMgg|Dear Mama|2Pac|39
+jBJB7eC1Tf0|U Can't Touch This|MC Hammer|1
+nC2_eGQwTc0|Baby Got Back|Sir Mix-a-Lot|6
+-kajtUjB-QA|Jump|Kris Kross|6
+oeZoCxWGOc4|Push It|Salt-N-Pepa|1
+urO0Z5_Z5bk|Let's Talk About Sex|Salt-N-Pepa|6
+MV0WIBhycdA|Man! I Feel Like a Woman!|Shania Twain|1
+4wXKaFmct8A|You're Still the One|Shania Twain|8
+LCg8vFCu8Ds|That Don't Impress Me Much|Shania Twain|1
+1t7VrG2dozA|From This Moment On|Shania Twain|8
+8aWu3kxjUvI|Black or White|Michael Jackson|3
+za8tMANFyXI|You Are Not Alone|Michael Jackson|1
+H6VNw9m6lG4|Heal the World|Michael Jackson|8
+LWnt_Kpc80Y|Earth Song|Michael Jackson|17
+H5KByefD0rA|Vogue|Madonna|1
+n0bPvUnf1NM|Frozen|Madonna|21
+CRZ99YeXDik|Take a Bow|Madonna|7
+OxXJFw0gaac|Macarena|Los del Rio|1
+pLc0yw7a_Rk|I Don't Want to Miss a Thing|Aerosmith|1
+XG-nA7z3X08|Amazing|Aerosmith|7
+svzLPvd6b9k|More Than Words|Extreme|1
+v7Ck84d0dMk|To Be with You|Mr. Big|17
+xxR3DA3lkZg|Always|Bon Jovi|23
+_LUNGh2sWbA|Bed of Roses|Bon Jovi|11
+NeeL62m_s1Y|Tears in Heaven|Eric Clapton|6
+67qj-klCV_4|Change the World|Eric Clapton|23
+lhInFhgmz3g|I'm Too Sexy|Right Said Fred|1
+BhTWkQul_i8|Cotton Eye Joe|Rednex|21
+EVGLDmzTYWo|Achy Breaky Heart|Billy Ray Cyrus|1
+gkHLptkpQxQ|Friends in Low Places|Garth Brooks|10
+o8TL10kyhl8|When You Say Nothing at All|Ronan Keating|18
+waMBnwIm4hQ|Boombastic|Shaggy|6
+eAynZekf3bM|Here Comes the Hotstepper|Ini Kamoze|6
+ZmVkt7T1NFM|What a Wonderful World|Louis Armstrong|1
+SIt_PTa_cY8|Enter Sandman|Metallica|17
+ybLEcsGOgjs|Nothing Else Matters|Metallica|17
+i6hI3isKwBg|The Unforgiven|Metallica|17
+0OYJAiJthD0|Killing in the Name|Rage Against the Machine|17
+cwf9FHEeewE|What's My Age Again?|blink-182|11
+sBDnPtZ7nHU|Dreaming of You|Selena|1
+rY97_dnXB7U|Como La Flor|Selena|40
 `,
 "Egyptian & Arabic":`
-CoS7MK5j2K0|3 Daqat|Abu ft. Yousra
-pjZ_sotGtNE|El Hob Gany|TUL8TE
-jjh6dxc_BqI|Garee2a Awy|TUL8TE
-mrjjSpsz6xI|Sebeeny|TUL8TE
-kmU1s5xPrGI|Ashan Habeeby|TUL8TE
-aYzT-Ek029E|Seneen|TUL8TE
-Z8cRPqi7mPI|Heseeny|TUL8TE
-QQbjTt706Wo|Nano|TUL8TE & Saint Levant
-3bag4rgpb0k|MASKARA|Saint Levant & Mohammed Assaf
-4ZRtgsugspQ|BAHIBEK|Haifa Wehbe & Saint Levant
-B58BtlgOvSc|MITSUBISHI|Saint Levant & Haifa Wehbe
-7ZtK7H8QmYg|MASLA7JIYA|Saint Levant
-NcQlQl50QAU|Very Few Friends|Saint Levant
-RTpWXwNPmVA|Tamally Maak|Amr Diab
-ZsQdHu6vkPc|Amarain|Amr Diab
-sznpTrPCv44|Leily Nahary|Amr Diab
-0NcU15eDdi0|Wayah|Amr Diab
-hIdv4cNGSFo|Baba|Amr Diab
-X8SM1mBcmiE|We Malo|Amr Diab
-9I_z97TeyDk|Maak Alby|Amr Diab
-jBMh8T1OBIg|Youm Talat|Amr Diab
-WloT8zGF-M4|El Kelma El Helwa|Amr Diab
-hqIMm8Jggaw|Ray'a|Amr Diab
-YKjM8rDnW6c|Ana Mosh Anany|Amr Diab
-Ic7hjQ1pN98|Getlak|Amr Diab
-6XPIz1WhsNo|Osad Einy|Amr Diab
-pBa8OEtk_KU|180 Daraga|Tamer Hosny
-aS9m66pxbmA|Naseny Leh|Tamer Hosny
-JeHVwnG1JfI|Nour Einy|Tamer Hosny
-8ELVoh0X5AQ|Omry Ebtada|Tamer Hosny
-bdxruftfY-w|Kol Haga Benna|Tamer Hosny
-uOCD3tPV8BE|Hormone El Saada|Tamer Hosny
-0C40AxoRuZQ|Mawdou Rogou'na|Tamer Hosny
-r61cxYlyd1g|Eja El Leil|Al Shami
-z5xYRc44GEA|Wein|Al Shami
-r9t1yDuB9rI|Taa|Al Shami
-nLAUhGskFMI|Ana Baadak|Al Shami
-gSqOUsoEq60|Sametek Sama|Al Shami
-P6bML7j5Lm4|Sabran|Al Shami
-ebvUn7oNLvc|Khodni|Al Shami
-xcf8siAOvIs|Ya Leil W Yal Ein|Al Shami
-W8fYt-cQuVU|Baby|Al Shami
-yZWWCMacN7w|El Sekka Shemal|Cairokee
-cUCm1Ir_gZM|El Bakht|Wegz
-wsWPeNskQiQ|Bent El Geran|Hassan Shakosh & Omar Kamal
-9WxymkUMB78|Oud El Batal|Hassan Shakosh & Omar Kamal
-yWy4MCxO7o4|Dari Ya Alby|Hamza Namira
-GbA_NBzGyQ0|Fady Shewaya|Hamza Namira
-kivb26q3PwI|Ya Rouh|Hamza Namira
-rtctY_fTje4|Wasa3 Wasa3|Ahmed Saad
-ZWICfwnal-s|Aleky Eyoun|Ahmed Saad
-vAoz6nTDStE|El Youm El Helw Dah|Ahmed Saad
-0kMtvslLF58|Ya Layaly|Ahmed Saad ft. Ruby
-Sqc_XeQhEPE|Ya 3araf|Ahmed Saad
-PhnJ1s8bP1E|Boshret Kheir|Hussain Al Jassmi
-HmAXDeVJOSg|Bel Bont El 3areed|Hussain Al Jassmi
-4chs9azpfCE|Ahebak|Hussain Al Jassmi
-XnX65WARK08|Setta El Sobh|Hussain Al Jassmi
-5ZjQfqlxYuI|Mafia|Mohamed Ramadan
-snV6zsyNCss|Bum Bum|Mohamed Ramadan
-24m_7ZApDTA|Ensay|Saad Lamjarred & Mohamed Ramadan
-4DhUCzi5ZUc|Lm3allem|Saad Lamjarred
-fbAZh8n1m4Q|Ghazali|Saad Lamjarred
-lFa1-nTRpMs|Ghaltana|Saad Lamjarred
-tIY65e5cNhY|Adda El Kalam|Saad Lamjarred
-p6sVRAXUvEQ|Guli Mata|Saad Lamjarred & Shreya Ghoshal
-zVS7mM4Okvg|Min Awel Dekika|Elissa & Saad Lamjarred
-qQ3mpV35PEM|Inta Eyh|Nancy Ajram
-jr4b9p-g0ow|Ma Tegi Hena|Nancy Ajram
-7khgtQaKexE|Ya Tabtab|Nancy Ajram
-nw6vsddZpqY|Akhasmak Ah|Nancy Ajram
-jtN4gUCf2TM|Tegy Nenbeset|Nancy Ajram
-VfoSIrl0jiI|Aala Shanak|Nancy Ajram
-50uIhRMi-lE|Sidi Ya Sidi|Nancy Ajram
-1Kbx1GMXMG8|Ya Albo|Nancy Ajram
-LvT7KnF7BfM|Meen Dah Elly Nseik|Nancy Ajram
-3D6ILxBqPGA|3am Bet3alla2 Feek|Nancy Ajram
-snzoqgNMIWA|Ana Yalli Bahebak|Nancy Ajram
-sKku54Mk0bI|El Donia Helwa|Nancy Ajram
-rUy10Bp0b0o|Shakhbat Shakhabit|Nancy Ajram
-rz4DYsYSSrY|El Watar El Hassas|Sherine
-OkN9g-wATQ0|Sabry Aalil|Sherine
-6R6_gEBiUAo|Ala Bali|Sherine
-eXe2bX6lcRA|Masha'er|Sherine
-0UfnPbvJVUE|Keda Ya Alby|Sherine
-WgStaNzCM2g|Khayen|Sherine
-GSYdzfRt4o0|Kollaha Ghayrana|Sherine
-qT2t1k01GOc|Mashrebtesh Men Nilha|Sherine
-9NOVd7yrrx4|Haga Mestakhabeya|Mohamed Hamaki
-1OFCEkZn-DM|Ma Balash|Mohamed Hamaki
-29faWkUE0zE|Ya Sattar|Mohamed Hamaki
-8OP12fr-WnU|Ahla Haga Fiki|Mohamed Hamaki
-SMepjKRxqSM|Agmal Youm|Mohamed Hamaki
-bht2uH8MBT4|Zahra|Mahmoud El Esseily ft. Razane
-sHDTPZubOjc|Ta3ala Adalla3ak|Bahaa Sultan
-76M5tKEYXpU|Beraha Ya Sheikha|Bahaa Sultan
-C1doXvKL0ac|Hadal Ahbek|Issam Alnajjar
-Ts0iMaY723Q|Ghazali|Elyanna
-b7YbiNQ9hSo|Ganeni|Elyanna
-o9BBxhdN24Y|Halet Hob|Elissa
-Dx2llJRrOKc|Aaks Elli Shayfenha|Elissa
-gfPwXDenuZ4|Batmayel Aala El Beat|Elissa
-j_FnbJSCIxQ|Khod Balak Alaya|Elissa
-znV8NToPhOI|El Wawa|Haifa Wehbe
-E9PNdhDCJhs|Fi Kteer Helween|Ragheb Alama
-HhNVI7uYHsg|Alby Eshekha|Ragheb Alama
-tn_UUd_aGog|Tetraga Feya|Ehab Tawfik
-gYvtBjJiDDc|Didi|Khaled
-s5lwMyF4yw0|Aicha|Khaled
-TsMhyxjr8Fw|Abdel Kader|Khaled
-cNtDVuALO0E|Nassam Alayna El Hawa|Fairuz
-VV7elDtTC-E|Kifak Inta|Fairuz
-516WDEl-eJQ|Ya Msaharny|Umm Kulthum
-PjphBvJd0O8|Sawah|Abdel Halim Hafez
-hAk8i3cK4Nk|Ahwak|Abdel Halim Hafez
-_0CjSVOt2lM|Yama|DYSTINCT
-QQY-81rnZm4|La|DYSTINCT
-WhcVvuE86eg|Fi Eshk El Banat|Mohamed Mounir
-1gnQ41SIq40|Aly Sotak|Mohamed Mounir
-JEQeQMvORvU|Yemken Kheir|Ramy Sabry
-KYFChlCm1xY|Shou Helou|Ziad Bourji
-tL31tgJZzdQ|Law Ala Alby|Fadel Shaker
-zG74CSDMzlM|Ya Ghayeb|Fadel Shaker
-yKzNiArZdPQ|El Ghazala Ray2a|Karim Mahmoud Abdel Aziz
+CoS7MK5j2K0|3 Daqat|Abu ft. Yousra|41
+pjZ_sotGtNE|El Hob Gany|TUL8TE|42
+jjh6dxc_BqI|Garee2a Awy|TUL8TE|43
+mrjjSpsz6xI|Sebeeny|TUL8TE|43
+kmU1s5xPrGI|Ashan Habeeby|TUL8TE|43
+aYzT-Ek029E|Seneen|TUL8TE|44
+Z8cRPqi7mPI|Heseeny|TUL8TE|44
+QQbjTt706Wo|Nano|TUL8TE & Saint Levant|43
+3bag4rgpb0k|MASKARA|Saint Levant & Mohammed Assaf|43
+4ZRtgsugspQ|BAHIBEK|Haifa Wehbe & Saint Levant|43
+B58BtlgOvSc|MITSUBISHI|Saint Levant & Haifa Wehbe|43
+7ZtK7H8QmYg|MASLA7JIYA|Saint Levant|30
+NcQlQl50QAU|Very Few Friends|Saint Levant|15
+RTpWXwNPmVA|Tamally Maak|Amr Diab|45
+ZsQdHu6vkPc|Amarain|Amr Diab|46
+sznpTrPCv44|Leily Nahary|Amr Diab|47
+0NcU15eDdi0|Wayah|Amr Diab|48
+hIdv4cNGSFo|Baba|Amr Diab|49
+X8SM1mBcmiE|We Malo|Amr Diab|50
+9I_z97TeyDk|Maak Alby|Amr Diab|50
+jBMh8T1OBIg|Youm Talat|Amr Diab|51
+WloT8zGF-M4|El Kelma El Helwa|Amr Diab|49
+hqIMm8Jggaw|Ray'a|Amr Diab|50
+YKjM8rDnW6c|Ana Mosh Anany|Amr Diab|41
+Ic7hjQ1pN98|Getlak|Amr Diab|43
+6XPIz1WhsNo|Osad Einy|Amr Diab|52
+pBa8OEtk_KU|180 Daraga|Tamer Hosny|53
+aS9m66pxbmA|Naseny Leh|Tamer Hosny|41
+JeHVwnG1JfI|Nour Einy|Tamer Hosny|54
+8ELVoh0X5AQ|Omry Ebtada|Tamer Hosny|41
+bdxruftfY-w|Kol Haga Benna|Tamer Hosny|41
+uOCD3tPV8BE|Hormone El Saada|Tamer Hosny|43
+0C40AxoRuZQ|Mawdou Rogou'na|Tamer Hosny|43
+r61cxYlyd1g|Eja El Leil|Al Shami|43
+z5xYRc44GEA|Wein|Al Shami|43
+r9t1yDuB9rI|Taa|Al Shami|43
+nLAUhGskFMI|Ana Baadak|Al Shami|43
+gSqOUsoEq60|Sametek Sama|Al Shami|43
+P6bML7j5Lm4|Sabran|Al Shami|43
+ebvUn7oNLvc|Khodni|Al Shami|43
+xcf8siAOvIs|Ya Leil W Yal Ein|Al Shami|43
+W8fYt-cQuVU|Baby|Al Shami|43
+yZWWCMacN7w|El Sekka Shemal|Cairokee|41
+cUCm1Ir_gZM|El Bakht|Wegz|41
+wsWPeNskQiQ|Bent El Geran|Hassan Shakosh & Omar Kamal|41
+9WxymkUMB78|Oud El Batal|Hassan Shakosh & Omar Kamal|41
+yWy4MCxO7o4|Dari Ya Alby|Hamza Namira|41
+GbA_NBzGyQ0|Fady Shewaya|Hamza Namira|41
+kivb26q3PwI|Ya Rouh|Hamza Namira|42
+rtctY_fTje4|Wasa3 Wasa3|Ahmed Saad|41
+ZWICfwnal-s|Aleky Eyoun|Ahmed Saad|41
+vAoz6nTDStE|El Youm El Helw Dah|Ahmed Saad|43
+0kMtvslLF58|Ya Layaly|Ahmed Saad ft. Ruby|43
+Sqc_XeQhEPE|Ya 3araf|Ahmed Saad|41
+PhnJ1s8bP1E|Boshret Kheir|Hussain Al Jassmi|41
+HmAXDeVJOSg|Bel Bont El 3areed|Hussain Al Jassmi|41
+4chs9azpfCE|Ahebak|Hussain Al Jassmi|41
+XnX65WARK08|Setta El Sobh|Hussain Al Jassmi|52
+5ZjQfqlxYuI|Mafia|Mohamed Ramadan|41
+snV6zsyNCss|Bum Bum|Mohamed Ramadan|41
+24m_7ZApDTA|Ensay|Saad Lamjarred & Mohamed Ramadan|41
+4DhUCzi5ZUc|Lm3allem|Saad Lamjarred|41
+fbAZh8n1m4Q|Ghazali|Saad Lamjarred|41
+lFa1-nTRpMs|Ghaltana|Saad Lamjarred|41
+tIY65e5cNhY|Adda El Kalam|Saad Lamjarred|43
+p6sVRAXUvEQ|Guli Mata|Saad Lamjarred & Shreya Ghoshal|43
+zVS7mM4Okvg|Min Awel Dekika|Elissa & Saad Lamjarred|43
+qQ3mpV35PEM|Inta Eyh|Nancy Ajram|50
+jr4b9p-g0ow|Ma Tegi Hena|Nancy Ajram|41
+7khgtQaKexE|Ya Tabtab|Nancy Ajram|51
+nw6vsddZpqY|Akhasmak Ah|Nancy Ajram|51
+jtN4gUCf2TM|Tegy Nenbeset|Nancy Ajram|43
+VfoSIrl0jiI|Aala Shanak|Nancy Ajram|43
+50uIhRMi-lE|Sidi Ya Sidi|Nancy Ajram|42
+1Kbx1GMXMG8|Ya Albo|Nancy Ajram|42
+LvT7KnF7BfM|Meen Dah Elly Nseik|Nancy Ajram|43
+3D6ILxBqPGA|3am Bet3alla2 Feek|Nancy Ajram|41
+snzoqgNMIWA|Ana Yalli Bahebak|Nancy Ajram|51
+sKku54Mk0bI|El Donia Helwa|Nancy Ajram|55
+rUy10Bp0b0o|Shakhbat Shakhabit|Nancy Ajram|56
+rz4DYsYSSrY|El Watar El Hassas|Sherine|43
+OkN9g-wATQ0|Sabry Aalil|Sherine|57
+6R6_gEBiUAo|Ala Bali|Sherine|52
+eXe2bX6lcRA|Masha'er|Sherine|52
+0UfnPbvJVUE|Keda Ya Alby|Sherine|58
+WgStaNzCM2g|Khayen|Sherine|43
+GSYdzfRt4o0|Kollaha Ghayrana|Sherine|46
+qT2t1k01GOc|Mashrebtesh Men Nilha|Sherine|55
+9NOVd7yrrx4|Haga Mestakhabeya|Mohamed Hamaki|41
+1OFCEkZn-DM|Ma Balash|Mohamed Hamaki|41
+29faWkUE0zE|Ya Sattar|Mohamed Hamaki|41
+8OP12fr-WnU|Ahla Haga Fiki|Mohamed Hamaki|51
+SMepjKRxqSM|Agmal Youm|Mohamed Hamaki|59
+bht2uH8MBT4|Zahra|Mahmoud El Esseily ft. Razane|41
+sHDTPZubOjc|Ta3ala Adalla3ak|Bahaa Sultan|55
+76M5tKEYXpU|Beraha Ya Sheikha|Bahaa Sultan|41
+C1doXvKL0ac|Hadal Ahbek|Issam Alnajjar|41
+Ts0iMaY723Q|Ghazali|Elyanna|43
+b7YbiNQ9hSo|Ganeni|Elyanna|43
+o9BBxhdN24Y|Halet Hob|Elissa|41
+Dx2llJRrOKc|Aaks Elli Shayfenha|Elissa|41
+gfPwXDenuZ4|Batmayel Aala El Beat|Elissa|43
+j_FnbJSCIxQ|Khod Balak Alaya|Elissa|51
+znV8NToPhOI|El Wawa|Haifa Wehbe|51
+E9PNdhDCJhs|Fi Kteer Helween|Ragheb Alama|43
+HhNVI7uYHsg|Alby Eshekha|Ragheb Alama|55
+tn_UUd_aGog|Tetraga Feya|Ehab Tawfik|43
+gYvtBjJiDDc|Didi|Khaled|60
+s5lwMyF4yw0|Aicha|Khaled|3
+TsMhyxjr8Fw|Abdel Kader|Khaled|51
+cNtDVuALO0E|Nassam Alayna El Hawa|Fairuz|54
+VV7elDtTC-E|Kifak Inta|Fairuz|43
+516WDEl-eJQ|Ya Msaharny|Umm Kulthum|51
+PjphBvJd0O8|Sawah|Abdel Halim Hafez|51
+hAk8i3cK4Nk|Ahwak|Abdel Halim Hafez|48
+_0CjSVOt2lM|Yama|DYSTINCT|30
+QQY-81rnZm4|La|DYSTINCT|43
+WhcVvuE86eg|Fi Eshk El Banat|Mohamed Mounir|55
+1gnQ41SIq40|Aly Sotak|Mohamed Mounir|56
+JEQeQMvORvU|Yemken Kheir|Ramy Sabry|43
+KYFChlCm1xY|Shou Helou|Ziad Bourji|41
+tL31tgJZzdQ|Law Ala Alby|Fadel Shaker|51
+zG74CSDMzlM|Ya Ghayeb|Fadel Shaker|51
+yKzNiArZdPQ|El Ghazala Ray2a|Karim Mahmoud Abdel Aziz|54
+4R7jb5zD0lc|Omry El Baa'i|Fadel Shaker|43
+PGBWXpF2a7w|Nam El Leil|Fadel Shaker|43
+oYknvnNvrB0|El Hob W Bass|Fadel Shaker|43
+eYspZgq8iqM|Rouh El Bahr|Fadel Shaker|43
+hPh-f8itW1k|Eyam El Jayi|Fadel Shaker|43
+7_udD7xaTwQ|Bagheeb Bmazagy|Fadel Shaker|43
+FbhW1vBOnJg|Elly Enta Shayfo|Fadel Shaker|43
+Iz86QufpkqM|Weftara'na|Fadel Shaker|43
+02rje_vMnEc|Kashf El Hisab|Elissa|43
+ZsnKxOJeOBE|Ma Tla'inash|Elissa|43
+JQcscBL2rhI|Kello Wahem|Elissa|43
+kiuSTsxGSL8|Kermalak|Elissa|59
+2ZADbV0PvC4|Ta'ebt Mennak|Elissa|59
+vuvoLSIOR88|As'ad Wahda|Elissa|59
+5X1lh7s7-qA|Wal Wal|Siilawy|43
+843WxTG_XXg|Hanoun|Siilawy|43
+xpfBYY7PQGc|Nassaba|Siilawy|43
+nn5Tp1kdj5k|Rahat Wen|Siilawy|43
+jfbjsgHgO28|Elfy|Siilawy|43
+t0nUSOmZxjw|Ghadara|Akhras & Nordo|43
+CQS-w9L4toA|Shoft Kalam|Marwan Pablo, Lege-Cy & Hatem|43
+DaElIllc8aA|Bastafizzak|Nancy Ajram|43
+6asy_mz46WM|Men Nazra|Nancy Ajram|43
+BRA8ZXT3jeg|Meshkeltak Alwahidi|Nancy Ajram|43
+zyoLuHNItBM|Albi Ya Mehtas|Nancy Ajram|43
+HilNiEU0in8|Ya Ghali|Nancy Ajram|43
+kPwLx09-Xp4|Ya Banat|Nancy Ajram|59
+mEVu8RmiPVI|Ya Salam|Nancy Ajram|59
+gXYBag8L5DU|Atabtab|Nancy Ajram|59
+zfRgAdPknlE|Moegaba|Nancy Ajram|59
+8ihbpK6ZEbs|Lawn Oyounak|Nancy Ajram|59
+oTOnJh1s0rA|Weli|Rahma Riad|43
+RcMKtSOLSCE|Waed Menni|Rahma Riad|59
+0t4RhG36wfk|As'ad Lel Qamar|Rahma Riad|59
+f4ZszfJDTcc|Ma Fi Leil|Nassif Zeytoun & Rahma Riad|43
+b_MqObekaP8|Hob Jnoun|Nassif Zeytoun|43
+la5Rmh0dIeY|Habibi W Bass|Nassif Zeytoun|43
+7o9q6CIJ6WU|Bel Ahlam|Nassif Zeytoun|43
+LLUCCqs806w|Caramella|Nassif Zeytoun|43
+02NBPx1Kk04|Bi Rabbek|Nassif Zeytoun|41
+NKwWy3h2w4Q|Faqadt Nafsy|Assala|43
+xNHPBvmhDkA|Ensan|Assala|43
+dczAPmwB9Zc|Shou Baddak|Assala|43
+rfxYJLp8UM8|Fouq|Assala|43
+T-MzAt15uvE|Ayeshni Thawani|Assala|43
+ugVAdduK8t4|60 De'eea|Assala|59
+zaakUMNNP9c|Sabb Farhety|Assala & Ahmed Saad|43
+B-zuLP0xbFg|Amana Matemshesh|Ramy Gamal|43
+s_2gRd2Yc-k|Beykalemony|Ramy Gamal|43
+qs9ijhgZt8s|Khatem|Zaid Khaled & Ahmed Diaa|43
+yD22d5b7s1I|Mesh Maghroura|Ruby|43
+6XzlZUj7zHU|Alby Plastic|Ruby|59
+kHfUzHVyjHo|Kelma|Ramy Sabry|43
+JKOvYNOyhww|Keefo|Al Shami|43
+wUzIMS71r0U|Befdiki|Al Shami|43
+Gb4PIdPPzGw|Aayesh La Oyounak|Al Shami & Leen Hayek|43
+rIBHMv8DjZg|Hawa|Amjad Jomaa|43
+WtWYzlnG_uM|Ana Lamma Bheb|Amjad Jomaa|41
+h493SLj98nA|3al 3ein|Bessan Ismail|43
+7rOQj2AjIMY|Metl El Amira|Bessan Ismail|43
+Y8wA29Dlrlk|Aloum|Bessan Ismail|43
+qJp8NrUPOD4|Najma|Bessan Ismail|43
+YlVXl_Ure34|Enty El Noor|Bessan Ismail & Fouad Jned|43
+XgSGa9fuL2E|Khatiya|Bessan Ismail & Fouad Jned|43
+j5-ZFGal0os|3lash|Fouad Jned, Bessan Ismail & Amjad Jomaa|43
+Z1U1Xvn4C_Q|Sare2li Omri|Wael Kfoury|43
+2SZdX5IYtEY|Chou Meshta2li|Wael Kfoury|43
+cBjplOjPb_U|La Akher Da'a|Wael Kfoury|43
+sOrce-CkRq8|Halef 3al Hob|Wael Kfoury|43
+opdkBhrh__0|El Bint El Awiye|Wael Kfoury|41
+JCxHs3G7-KY|Ahlan Bil Jamal|Ramy Ayach|43
+KaJMpD92_mk|Khalini Zekra|Wael Jassar|51
+oq8d1_lAYeM|Zorouf Me'andany|Wael Jassar|43
+1hVkgfMBX48|Hagi Ala Nafsi|Tamer Ashour|43
+RDrnmBECRBU|Haygely Mawgou'|Tamer Ashour|43
+T9xX7OWK_xg|Teslam|Tamer Ashour|59
+LjVsA5Xwa2Q|Ya Layaly|Sherine|43
+aiI5-tzVk8w|Kteer Bne'shaa|Sherine|51
+mX-1tooLQeg|Kaddabeen|Sherine|59
+PnSHN77OoHA|Ah Ya Leil|Sherine|59
+PEgoDrmNGLo|Etnaset|Muslim|43
+D0YwPkjn62k|Shokran Men Hena Le Bokra|Amr Diab|41
+bm_3fn3HK-o|Sahi El Leil|George Wassouf|43
+h_0Gs0uyKzw|Helef El Amar|George Wassouf|61
+_Lfa3lOVW0Q|El Hawa Sultan|George Wassouf|61
+tyAzBAEBJ6w|Kol Sana Wenta Tayeb|Tamer Hosny|51
+EceFz99AOOY|Weselt Laha|Haifa Wehbe|43
+jV8bJW8m-0I|Touta|Haifa Wehbe|59
+E-thBPKn4xg|Enta Tani|Haifa Wehbe|59
+vtF1teVUZn8|Ya Lili|Balti ft. Hamouda|41
+cQgebTjpfWk|Habibty Eftahi Shebakek|Hassan Shakosh & Yasmin Raeis|41
+Qnf75qfM1VA|Matkhafesh Yamma|Ali Loka|41
+VU7-qUnyEyo|Ekhwaty|El Sawareekh|41
+9eU_f3EGArI|Shakle Habetek|Hamada Nashawaty|41
+JDhpkN8Nqx8|Nefsi A'oulhalak|Myriam Fares|41
+x-SB5lBv7QE|Ana Wel Shoug|Myriam Fares|59
+LpZTPr3K5s8|Décapotable|Zouhair Bahaoui|41
+jKm4ub2yNJk|Tsunami|Ahmed Chawki|41
+IMv629Gj5WY|Ykhalik Lili|Saad Lamjarred|41
+4Fi03ThQ7zk|LET GO|Saad Lamjarred|41
+MvW1ydugXk8|Oulili Emta|Saad Lamjarred|59
+I3g4Jp1Wk8A|Enti Baghya Wahed|Saad Lamjarred|61
+yvSU5v4Aw8A|Momken|Saif Nabeel & Balqees|41
+RCULjRsa9Lc|Alf Rooh|Balqees|43
+Ma5GvzgFrcM|Hala Hala|Abu Ward|43
+twHyoxbB2wM|Trekouni La 7ali|Wael Said|43
+mlckeWncvIs|Yemken|Adam|43
+o7rSwYAqs3g|Erjaali|Adam|43
+QX2sQOqVdMg|Bas Bhebbak|Adam|43
+Ny8M4AlS2ng|El Fatena|Majid Al Mohandis|43
+gh_VvOLjwRs|Elly Medawebny|Ehab Tawfik|59
+ymgNzbiX_ZM|Addak|Ehab Tawfik|59
+UdXdbh08grU|Salamat Ya Hawa|Yasmin Niazy|59
+Q_a7Q9uvJBk|Hala Beek Ya Medalla'|Ahmed Saad|59
+8efymtHxZcQ|Ana La Habibi|Fairuz|61
+W9mgCRnVgqI|Batwannes Beek|Warda|61
+hWcVABh7gDA|Lola El Malama|Warda|61
+0WnO8hsCBaE|Ayyam|Warda|43
+uB-Qo1SmVxE|Ana Mesh Mebayenaloh|Sherine|61
+FMRgt-FZCzw|Hob Eih|Umm Kulthum|61
+HsE4p473Q08|Awel Marra Teheb|Abdel Halim Hafez|61
+pjJ_LGNajrc|Qareat El Fengan|Abdel Halim Hafez|61
+1b-h0yWqs3I|Ghannili Shway Shway|Umm Kulthum|61
+qRPg-jLNCHU|Amal Hayati|Umm Kulthum|61
+j_ecBw4HvR0|Seret El Hob|Umm Kulthum|61
+UTiArbm6W1U|Fat El Me'ad|Umm Kulthum|61
+4ztp6xRYpU4|Oyoun El Alb|Nagat El Saghira|51
+Wa7ZgoYRBq0|Ama Barawa|Nagat El Saghira|61
+p7UNs2OkcnE|Zidini Eshqan|Kadim Al Sahir|61
+Hl7dEtrjz58|Salamtak Beyad Allah|Kadim Al Sahir|61
+30YsZqaWtfY|Ya Awazel Falfelo|Farid El Atrache|61
+XeW59SqOZTA|El Donia Rabie|Soad Hosny|62
+z06UEbuuvyc|Alby Asha'ha|Ragheb Alama|61
+`,
+"Rock & pop punk":`
+TAiJcwiZJSM|American Idiot|Green Day|17
+zi9kJtCO-ho|Holiday|Green Day|17
+hEUg173zDQI|Wake Me Up When September Ends|Green Day|17
+rZJwmocTO-4|21 Guns|Green Day|19
+8FX97Y4L9mI|Know Your Enemy|Green Day|17
+zm7bPm40DNk|Crawling|Linkin Park|17
+vK7qgwEdRls|Faint|Linkin Park|19
+5YioHdijdPU|Breaking the Habit|Linkin Park|17
+g-doTFDkQP8|One Step Closer|Linkin Park|19
+Jd4xs4k_GUM|What I've Done|Linkin Park|17
+uweqHpeLlOc|Somewhere I Belong|Linkin Park|19
+42wY2l7usbY|Shadow of the Day|Linkin Park|17
+g74qaBn95W8|Bleed It Out|Linkin Park|17
+jemoogmames|New Divide|Linkin Park|17
+993G9qF3zZQ|Leave Out All the Rest|Linkin Park|19
+gTTIkncvJJ4|Heavy|Linkin Park|19
+qxUIeerlcTo|Papercut|Linkin Park|17
+uNSP-palwww|Given Up|Linkin Park|17
+cEKpQAq5Hk4|My Immortal|Evanescence|23
+HsgRUb9Dzjk|Everybody's Fool|Evanescence|23
+Ukc_tm4Fa8s|Misery Business|Paramore|17
+9SnArdKsGP8|Decode|Paramore|17
+4gCDwayFLMc|Still into You|Paramore|19
+ppAIlS88uLg|Ain't It Fun|Paramore|17
+hSo_mlnXxNo|The Only Exception|Paramore|19
+wVyUhLjQvFo|That's What You Get|Paramore|19
+b8dG10SVx5o|crushcrushcrush|Paramore|19
+il2_UaX6h9Q|Ignorance|Paramore|19
+wIb3M-vLbPg|Helena|My Chemical Romance|19
+H0hdgMMM_Mo|Teenagers|My Chemical Romance|19
+0gZh03O1osI|I'm Not Okay (I Promise)|My Chemical Romance|19
+ajcPAIQzLvw|Famous Last Words|My Chemical Romance|19
+PmRmjJ4NCRc|Nine in the Afternoon|Panic! at the Disco|19
+ndH6XSGclE8|House of Memories|Panic! at the Disco|19
+RuU2KqhFvbY|Death of a Bachelor|Panic! at the Disco|23
+t72R3UcNRhY|Lifestyles of the Rich and Famous|Good Charlotte|19
+t21ribnKrwA|The Anthem|Good Charlotte|19
+H_AcM-0WX1U|Girls & Boys|Good Charlotte|19
+_IFjam3qu-I|Welcome to My Life|Simple Plan|19
+tfQ6Q68tD00|Perfect|Simple Plan|23
+sAmz7AlyvdY|Untitled|Simple Plan|23
+vWQo0otxfvQ|Dear Maria, Count Me In|All Time Low|17
+rmQZxgds6GU|Californication|Red Hot Chili Peppers|17
+QbXECxnDalw|Otherside|Red Hot Chili Peppers|17
+ewy_T6sBOws|By the Way|Red Hot Chili Peppers|17
+LsC_79E7cUc|Snow (Hey Oh)|Red Hot Chili Peppers|4
+G-uzu-21WFA|Everlong|Foo Fighters|17
+XGAf0Pco1nc|The Pretender|Foo Fighters|17
+OniAmI0aoCk|My Hero|Foo Fighters|19
+yj8LatZ6EA4|Seven Nation Army|The White Stripes|9
+C53YuqmS0IQ|Sex on Fire|Kings of Leon|8
+JyL8OEUjqTU|Use Somebody|Kings of Leon|17
+oduq29klQhI|Take Me Out|Franz Ferdinand|17
+lZaGnlvH7LU|Last Nite|The Strokes|19
+Ktc68ANjEQw|Reptilia|The Strokes|17
+MZD_MoJftwI|I Bet You Look Good on the Dancefloor|Arctic Monkeys|2
+X9etROsBRJE|Fluorescent Adolescent|Arctic Monkeys|17
+PeOgrmDdmOc|Supermassive Black Hole|Muse|19
+fCFE84WG0m4|Knights of Cydonia|Muse|19
+8MY6nBHCGkY|Animal I Have Become|Three Days Grace|17
+iWeAlb2zAyU|I Hate Everything About You|Three Days Grace|17
+OC8EjHL5UBs|Never Too Late|Three Days Grace|17
+aACUzL8XiOM|Monster|Skillet|19
+Ga2ePPLWIsQ|Headstrong|Trapt|19
+CC2m-1ksl3M|Chop Suey!|System of a Down|17
+O4xewb7BZZw|Toxicity|System of a Down|17
+XfAAmjld0sY|Aerials|System of a Down|17
+iRh8bR8u3Dc|Down with the Sickness|Disturbed|17
+Uicqi1lLU7k|The Sound of Silence|Disturbed|17
+7KuiPps4taY|Stricken|Disturbed|19
+2_pGdxYO36M|Freak on a Leash|Korn|17
+B0lyg3DPeqI|Behind Blue Eyes|Limp Bizkit|21
+wNelP4rbAKQ|My Own Worst Enemy|Lit|19
+4l8-5Xtsk2U|It's Been Awhile|Staind|19
+vh4cSsIzvB8|Wherever You Will Go|The Calling|8
+W62bcOapCZY|With Arms Wide Open|Creed|23
+31RARaJ3dHw|One Last Breath|Creed|7
+AMROse6wYc8|Higher|Creed|23
+eywQItc27C4|Drive|Incubus|19
+3Ee-zXteWqA|Wish You Were Here|Incubus|19
+9AZpLtHPyJw|Are You Gonna Be My Girl|Jet|17
+VHYBF6JuNnw|Look What You've Done|Jet|7
+_f7mEbDGqrk|Inside Out|Eve 6|19
+4eH5a1oriRc|Second Chance|Shinedown|19
+LM0qvBu6PqU|Psychosocial|Slipknot|1
+k5UNxyVUCKA|Duality|Slipknot|19
+Bvi4ySkUmik|Snuff|Slipknot|17
+MmsRaJNzNKE|Before I Forget|Slipknot|19
+RNOk2CO1NJ4|Can You Feel My Heart|Bring Me the Horizon|17
+ywR1tiFxmD0|Master of Puppets|Metallica|17
+GrVkg4GE600|One|Metallica|17
+gnNe8fBXpls|Crazy Train|Ozzy Osbourne|19
+lJJm7JZE9Bs|Paranoid|Black Sabbath|17
+9wtlkKa5AdY|Iron Man|Black Sabbath|17
+T7Ufke9-PLE|my ex's best friend|Machine Gun Kelly & blackbear|1
+`,
+"70s & 80s":`
+z0JdwWvPX3U|Billie Jean|Michael Jackson|17
+Mazh66SYsRk|Beat It|Michael Jackson|17
+_VkhRtcSlY0|Thriller|Michael Jackson|17
+ONc8KBnOwa4|Bad|Michael Jackson|17
+gmv58y1xKS0|Smooth Criminal|Michael Jackson|17
+du7s9okft7s|Man in the Mirror|Michael Jackson|1
+KwGJVPNain0|The Way You Make Me Feel|Michael Jackson|7
+GXHquFwJmo0|Don't Stop 'Til You Get Enough|Michael Jackson|1
+VN-2Ck0hA0s|Rock with You|Michael Jackson|2
+tFAzc1Ez9bQ|Human Nature|Michael Jackson|17
+AmcY3P2siSU|Dirty Diana|Michael Jackson|1
+yHZkQ4kEX1E|ABC|The Jackson 5|1
+hUgoIVt00HU|Like a Prayer|Madonna|21
+MwX-z5hWmjY|Like a Virgin|Madonna|1
+Dm64sW1Q31Y|Material Girl|Madonna|1
+XMTagRGlNVw|Papa Don't Preach|Madonna|1
+iJPwkBqJRyQ|La Isla Bonita|Madonna|1
+3gITWBet_2Q|Holiday|Madonna|1
+a4YamlO8YUo|Borderline|Madonna|16
+2FMYFa-F_mg|Girls Just Want to Have Fun|Cyndi Lauper|18
+qAyogmKmFes|Time After Time|Cyndi Lauper|1
+1WDSUKbzYzY|True Colors|Cyndi Lauper|1
+3HumYo7H6k8|Take On Me|a-ha|1
+w7JU07uH7N4|Africa|Toto|1
+hBYqyp7rHLw|Rosanna|Toto|1
+3BAz6Jm2BNs|Don't Stop Believin'|Journey|17
+Kz2BS8Nk3Ho|Faithfully|Journey|16
+3EJqWnuCcFw|Open Arms|Journey|19
+VBqT4DZx0yU|Any Way You Want It|Journey|19
+FHO6JqggbXE|Livin' on a Prayer|Bon Jovi|1
+fYw1J_EMRrI|You Give Love a Bad Name|Bon Jovi|7
+1x7n9ojyrOE|Wanted Dead or Alive|Bon Jovi|7
+GDrjxMvwwos|Sweet Child O' Mine|Guns N' Roses|3
+KFUW0p50P58|November Rain|Guns N' Roses|8
+goK6Nx5A9CE|Bohemian Rhapsody|Queen|3
+Wv2Pb1TIRmk|We Will Rock You|Queen|8
+ejDTD1Dmwks|We Are the Champions|Queen|8
+8i8y972VEGg|Somebody to Love|Queen|1
+xaCHej2l1U8|Under Pressure|Queen & David Bowie|4
+GH3NOJLFYgQ|Crazy Little Thing Called Love|Queen|1
+oSppTWQq-Ac|Dancing Queen|ABBA|1
+w7kZi0jfIzo|Mamma Mia|ABBA|2
+Hh2DWcJCJVM|Gimme! Gimme! Gimme! (A Man After Midnight)|ABBA|2
+qc_9K-lKRTQ|Super Trouper|ABBA|2
+qwXAUVjvf_Q|Take a Chance on Me|ABBA|2
+ajtxmVaX23g|The Winner Takes It All|ABBA|2
+nD2tZ7R0G00|Fernando|ABBA|2
+gilNMZS_QQY|Waterloo|ABBA|2
+4-9sLpecSZA|Lay All Your Love on Me|ABBA|7
+G4F3twgupLo|Voulez-Vous|ABBA|1
+bCMVHuwqu6k|SOS|ABBA|2
+cXxGk_hglgU|Money, Money, Money|ABBA|2
+2P_vcH6IEGs|Knowing Me, Knowing You|ABBA|2
+-UDtixpAM_Q|Chiquitita|ABBA|2
+2i2JFl3J_kQ|Thank You for the Music|ABBA|2
+OsjnGHzmmE4|Careless Whisper|George Michael|1
+JNctDfC6JgE|Faith|George Michael|1
+HbV6wIdnSNM|Father Figure|George Michael|2
+pnJRZU4oAi8|Total Eclipse of the Heart|Bonnie Tyler|1
+ScsqJffyHxE|Holding Out for a Hero|Bonnie Tyler|1
+jb2eiaL1ChU|It's a Heartache|Bonnie Tyler|7
+-8PTjTDwf9M|Eye of the Tiger|Survivor|17
+tq3O0FdDC0w|The Final Countdown|Europe|17
+sbYKD5eZl5w|Jump|Van Halen|19
+5bCwue1d9Js|Never Gonna Give You Up|Rick Astley|1
+mq2YkRoIVOM|Don't You (Forget About Me)|Simple Minds|1
+hpb6RDVpqHk|Everybody Wants to Rule the World|Tears for Fears|1
+B10oD2__9Bg|Head Over Heels|Tears for Fears|6
+fs5bM7c3hg4|Forever Young|Alphaville|19
+0SUXcLIsyiI|Enjoy the Silence|Depeche Mode|17
+tmT3C8Eq6Hs|Personal Jesus|Depeche Mode|19
+m1IuB25aLsY|Every Breath You Take|The Police|1
+4w9fJqqt_40|Another Day in Paradise|Phil Collins|1
+zXzOrEioBqA|Purple Rain|Prince|2
+42Pu5GjyXXM|How Will I Know|Whitney Houston|7
+58pTjCH2Abk|Greatest Love of All|Whitney Houston|1
+Z_vXoBhc-b4|Saving All My Love for You|Whitney Houston|1
+tiHFmVb5CYE|What's Love Got to Do with It|Tina Turner|1
+r7cxjLAZU-I|The Best|Tina Turner|21
+4skz0LHaxpk|Proud Mary|Tina Turner|1
+0gGgdLVk1YQ|Private Dancer|Tina Turner|9
+utNdv-Knsh0|Danger Zone|Kenny Loggins|6
+H5_unSPW61I|Flashdance... What a Feeling|Irene Cara|20
+cqj7ofZkiyY|Fame|Irene Cara|16
+R2rho2wdseQ|Maniac|Michael Sembello|1
+IpBjma7d8r0|Hungry Eyes|Eric Carmen|1
+rYpDh__aM4g|Listen to Your Heart|Roxette|11
+vfseyAAQ4aY|It Must Have Been Love|Roxette|1
+KbeoLNEyIUw|Walk Like an Egyptian|The Bangles|19
+6DXJ5-inas4|Eternal Flame|The Bangles|5
+U1ayECN1c9Y|Heaven Is a Place on Earth|Belinda Carlisle|1
+oobWGDF64cw|Karma Chameleon|Culture Club|1
+FF8I7fZvRhc|Do You Really Want to Hurt Me|Culture Club|1
+jNa0-klTYaQ|Hungry Like the Wolf|Duran Duran|1
+_QA7gJ6vZUY|I Want to Know What Love Is|Foreigner|17
+kshpT5aBXsk|Alone|Heart|1
+q2iGb0Nlq9o|What About Love|Heart|1
+l7MdVPM68HU|Barracuda|Heart|17
+3F-gRSfBpVk|Pour Some Sugar on Me|Def Leppard|63
+B4a2RsRoCT8|Here I Go Again|Whitesnake|19
+41wclfz5maI|Still Loving You|Scorpions|1
+AAPRtwEp82c|Wind of Change|Scorpions|1
+HYUItwcryiI|Rock You Like a Hurricane|Scorpions|1
+s-dMoiDQ_II|Back in Black|AC/DC|1
+cnDxLTmaomc|Highway to Hell|AC/DC|3
+9ySSw1CpSAI|You Shook Me All Night Long|AC/DC|21
+H2cBEfA5tiY|Thunderstruck|AC/DC|2
+RPfBbwmAR9o|Walk This Way|Aerosmith|1
+uyZv_jkW7uM|Born to Run|Bruce Springsteen|19
+PDd-cm2xrlk|Dancing in the Dark|Bruce Springsteen|1
+lwMiarkoP3s|Uptown Girl|Billy Joel|17
+DLbGBJTPUbI|We Didn't Start the Fire|Billy Joel|19
+I8wu3lLbB0k|Vienna|Billy Joel|19
+2oP2r9IFsXQ|She's Always a Woman|Billy Joel|19
+i_Ptt5iPaZE|Just the Way You Are|Billy Joel|19
+XtTdmCOEu5Q|Your Song|Elton John|9
+WKM_wi3lhH4|Tiny Dancer|Elton John|64
+EDB30lQI0EU|I'm Still Standing|Elton John|1
+dFcAlF1jYIo|Crocodile Rock|Elton John|1
+VDGQ-hu8Af4|Bennie and the Jets|Elton John|1
+HC13BwSn66c|Don't Go Breaking My Heart|Elton John & Kiki Dee|23
+7QpA5HKwxGY|Hotel California|Eagles|5
+DEHcZZuwSHs|Take It Easy|Eagles|2
+lttNyEKrSGo|Go Your Own Way|Fleetwood Mac|1
+0QT5bJtH1Kw|Landslide|Fleetwood Mac|19
+Wf7rUnxpjSU|Edge of Seventeen|Stevie Nicks|1
+CY5b9W-87Yo|How Deep Is Your Love|Bee Gees|23
+HwzIjdiNlhM|I Will Survive|Gloria Gaynor|1
+sF5bzTjMxOg|September|Earth, Wind & Fire|19
+7ZndgHtjcJw|Boogie Wonderland|Earth, Wind & Fire|19
+atvJe5Xa8sE|Le Freak|Chic|6
+myIZaZKiFTc|Hot Stuff|Donna Summer|1
+yS_v9N4qkv4|Last Dance|Donna Summer|6
+Qlm3AOzgoVI|Y.M.C.A.|Village People|9
+FrHdIU4KJL0|In the Navy|Village People|2
+6_R3oTW2nu0|It's Raining Men|The Weather Girls|1
+4LYoebm2tHc|We Are Family|Sister Sledge|1
+sZD-lqKcyFs|Funkytown|Lipps Inc.|1
+Z4FfRtfmMKM|Play That Funky Music|Wild Cherry|19
+rOSQmWvrZH8|Superstition|Stevie Wonder|1
+NMdSb3aVGkM|I Just Called to Say I Love You|Stevie Wonder|1
+kjSRoRQ1Tyo|Sir Duke|Stevie Wonder|7
+U4arj3jUfDU|For Once in My Life|Stevie Wonder|7
+tFqx4KI0xZ4|Let's Stay Together|Al Green|6
+xCdxxA1Ftrw|Lovely Day|Bill Withers|23
+juBHK0RRG2Y|Lean on Me|Bill Withers|1
+S-E18kJSmc0|Just the Two of Us|Grover Washington Jr. & Bill Withers|16
+SXV-qD0xnB4|Let's Get It On|Marvin Gaye|6
+4Rh1zw9qy-o|Endless Love|Diana Ross & Lionel Richie|8
+dLEa9c0-C3Y|Respect|Aretha Franklin|1
+zab6c3LURro|Brown Eyed Girl|Van Morrison|2
+sGCVp73RjxQ|American Pie|Don McLean|1
+HFb6VHlJP7s|Imagine|John Lennon|1
+SswjdoAAJb8|Let It Be|The Beatles|1
+GXHvnMZRGNQ|Yesterday|The Beatles|1
+Zz25pA3D32E|Twist and Shout|The Beatles|23
+m11dnWR7Kuc|Come Together|The Beatles|35
+wuBPU1_wUuw|Heroes|David Bowie|19
+Tp1x4naQ1kA|Space Oddity|David Bowie|17
+YC5orEtpCCI|Let's Dance|David Bowie|19
+CELuUILsKOc|Starman|David Bowie|19
+wDLpbQRvezk|Life on Mars?|David Bowie|19
+a5v0n3N2tVQ|Heart of Glass|Blondie|21
+GO7jxGpAZzw|One Way or Another|Blondie|2
+73K9riseV7Y|The Tide Is High|Blondie|1
+ZK_KZiHLzHU|Wuthering Heights|Kate Bush|1
+uMCO-2dFlBg|Jolene|Dolly Parton|1
+oFnhLll9Phc|Take Me Home, Country Roads|John Denver|65
+q1OVp3Pd5lY|Annie's Song|John Denver|7
+O29QKKwKLEU|The Gambler|Kenny Rogers|23
+306fj13ywKE|Islands in the Stream|Kenny Rogers & Dolly Parton|16
+xm-WIYglDPw|Summer Nights|John Travolta & Olivia Newton-John|21
+7Wgg46qiKYc|Hopelessly Devoted to You|Olivia Newton-John|6
+1VmXdKsI14M|Stairway to Heaven|Led Zeppelin|19
+7_nGVxsHRf0|Whole Lotta Love|Led Zeppelin|19
+tuTX3VOr5oo|Wish You Were Here|Pink Floyd|19
+kEreWbn4ozg|Another Brick in the Wall|Pink Floyd|1
+nZqyaiL4fNg|Comfortably Numb|Pink Floyd|17
+dP0D4KM4zLM|Paint It Black|The Rolling Stones|6
+GIeWUGsRXeo|Sweet Home Alabama|Lynyrd Skynyrd|23
+I_B-pwD-rLw|Simple Man|Lynyrd Skynyrd|1
+TVJ_qEPZF2g|Carry On Wayward Son|Kansas|17
+Uc0Sn_zXHFI|Dust in the Wind|Kansas|5
+cb5i43EneoY|More Than a Feeling|Boston|1
+-_PHy3XkHVQ|Bad Moon Rising|Creedence Clearwater Revival|6
+P9UUrX4lwPk|Have You Ever Seen the Rain|Creedence Clearwater Revival|1
+quRzVrV4kGE|Mrs. Robinson|Simon & Garfunkel|2
+nZzptTMHt38|The Sound of Silence|Simon & Garfunkel|5
+yOzw4vdtbxU|Bridge over Troubled Water|Simon & Garfunkel|23
+SNRJKoXTLus|Red Red Wine|UB40|6
+ATdP6mpY6Sw|Blue Monday|New Order|19
+qsfn1R6Nt24|Boys Don't Cry|The Cure|2
+Afck_c9wsQA|This Charming Man|The Smiths|19
+i8-WmTjOf_M|Maneater|Hall & Oates|19
+vhfdXSfadnw|Rich Girl|Hall & Oates|19
+HSEWLwk-2Uo|Private Eyes|Hall & Oates|19
+DQSBWFBQOSg|Ghostbusters|Ray Parker Jr.|17
+97Pr6o9lc8k|Somebody's Watching Me|Rockwell|1
+lNz5F6qnqwA|Down Under|Men at Work|17
+Hf2NtBBsTbM|You Spin Me Round (Like a Record)|Dead or Alive|2
+fpf7Pzb_kiE|Nothing's Gonna Stop Us Now|Starship|16
+L5SpK4yJBhM|Don't Worry, Be Happy|Bobby McFerrin|1
+1C5vXC3-1r8|I Wanna Be Sedated|Ramones|19
+ed-LipyZziw|Rasputin|Boney M.|1
+1s22kBCC6RA|Daddy Cool|Boney M.|7
+Pm4tharb2tY|Rivers of Babylon|Boney M.|21
+esORyiAlX5c|Kung Fu Fighting|Carl Douglas|17
+W-M5ITmalh4|Three Little Birds|Bob Marley|6
+eLe0w8MbgvI|Is This Love|Bob Marley|1
+7O943CUJwTM|No Woman, No Cry|Bob Marley|6
+TAK1oam_eGc|One Love|Bob Marley|6
+`,
+"Movies & Disney":`
+OrY8NdV6QVg|Surface Pressure|Encanto|4
+_EwA4pGtH8s|The Family Madrigal|Encanto|4
+KyaajF4ch28|For the First Time in Forever|Frozen|23
+K3GvmJa1iNA|Fixer Upper|Frozen|2
+-BUll_a6ASQ|A Whole New World|Aladdin|4
+geJb0EbZYQA|Speechless|Naomi Scott|20
+77LXpBgN2-M|One Jump Ahead|Aladdin|2
+EHio_NDYhoo|Part of Your World|The Little Mermaid|23
+X4r4oFXq_I8|Circle of Life|The Lion King|66
+NkPtZftSjFE|Hakuna Matata|The Lion King|3
+DSldYAMm6wU|I'll Make a Man Out of You|Mulan|67
+AjK5CueREuQ|You'll Be in My Heart|Phil Collins|23
+B-ePazEZaMA|Life Is a Highway|Rascal Flatts|1
+95-E1WSHCCw|Real Gone|Sheryl Crow|4
+PuQEKCT74A0|Supercalifragilisticexpialidocious|Mary Poppins|21
+UHX5zZjy0iw|Let's Go Fly a Kite|Mary Poppins|2
+Ofe4jXs5yG4|Once Upon a Dream|Sleeping Beauty|2
+O4nytf4Xzas|Breaking Free|High School Musical|2
+qwBrAw5l4_M|Start of Something New|High School Musical|2
+MzcMgHcPY-I|Defying Gravity|Wicked|1
+_yMeoLT0IcI|Popular|Wicked|1
+M-bxFNe9qEM|For Good|Wicked|1
+knMSP3FuO0w|No Good Deed|Wicked|1
+QBIvu5CKnF8|Rewrite the Stars|Zac Efron & Zendaya|23
+Qxugn6Or0oE|Never Enough|The Greatest Showman|8
+5B1iC8-j2D8|Do You Hear the People Sing?|Les Misérables|2
+c6Xxuah3PYs|Greased Lightnin'|Grease|21
+gqDls2Wz3d4|All That Jazz|Chicago|21
+huIqJNjmHnw|Do-Re-Mi|The Sound of Music|6
+H-XkEqiYLI8|My Favorite Things|The Sound of Music|6
+ltf5HUlp9co|Time Warp|The Rocky Horror Picture Show|1
+fTyu_hyhim8|Good Morning Baltimore|Hairspray|2
+wQprZKBHYVM|Safe & Sound|Taylor Swift|2
+-InSWKNPZuI|Can't Stop the Feeling!|Trolls|2
+`,
+"Latin hits":`
+_M57hm9zQIc|Danza Kuduro|Don Omar & Lucenzo|40
+n3sKy2pT8eU|Gasolina|Daddy Yankee|1
+CgIyR5VZYDs|Con Calma|Daddy Yankee & Snow|30
+OmwjowNsxos|Limbo|Daddy Yankee|40
+CBWAo4rM6Sg|Mi Gente|J Balvin & Willy William|6
+RkwU6PWCSl8|Ay Vamos|J Balvin|40
+NEC9VUe-oAk|Ginza|J Balvin|40
+-VwYvwdI9Zw|Vivir Mi Vida|Marc Anthony|1
+FtJBFjiTF9M|Obsesión|Aventura|3
+p9gk5wjP8DE|Eres Mía|Romeo Santos|3
+XNlVHDmfeyU|Darte un Beso|Prince Royce|40
+DapNRvfFiGM|Oye Cómo Va|Santana|3
+HPHtfFAUX8w|La Camisa Negra|Juanes|9
+uRjwvXZlS94|Hawái|Maluma|3
+UT3Fj42GY4Y|Shower|Becky G|1
+YjHhbLWMR1M|Tusa|Karol G & Nicki Minaj|40
+753dfvomgf4|PROVENZA|Karol G|40
+Mm98_7akE50|Bichota|Karol G|40
+BaSRUAEjO1c|Si Antes Te Hubiera Conocido|Karol G|68
+dXOsQf9SaT4|Tití Me Preguntó|Bad Bunny|1
+8JnGZtwvv6Q|DtMF|Bad Bunny|1
+5eT7aO_Ygko|BAILE INoLVIDABLE|Bad Bunny|1
+-aMKuwZiuWU|Callaíta|Bad Bunny|40
+g9eD8uyDUWA|Dákiti|Bad Bunny & Jhay Cortez|40
+YIcttxPCaZ0|Taki Taki|DJ Snake, Selena Gomez & Ozuna|40
+hVx6KqGZFic|Criminal|Natti Natasha & Ozuna|3
+6zAlXeRN3CE|Ella Baila Sola|Eslabon Armado & Peso Pluma|1
+3x6k4qS_D38|Ojos Así|Shakira|28
+FV8nes2mEUQ|Antología|Shakira|3
+Vg6d7EfnR78|Rabiosa|Shakira|28
+Se1R8mNRHwE|Don't Bother|Shakira|2
+wvPZm3sCQh8|DESPECHÁ|ROSALÍA|3
+UmfyX7v99Ug|La Bamba|Ritchie Valens|6
+p2y4GhHOHkk|Amor Prohibido|Selena|40
+8USbW3_qEMw|Si Una Vez|Selena|40
+qCwdCbIvWN4|La Mordidita|Ricky Martin|40
+8YbH9tlgwVM|Vente Pa' Ca|Ricky Martin & Maluma|40
+t6OGCC-k8oo|Duele el Corazón|Enrique Iglesias & Wisin|40
+dfcWLDc3ECI|El Perdón|Nicky Jam & Enrique Iglesias|40
+GflHsy-I9vc|Travesuras|Nicky Jam|40
+DOaK2dJp04Y|Hasta el Amanecer|Nicky Jam|40
+hLg9K4UCzOg|Calma|Pedro Capó|40
+smgLCk7MhKg|Robarte un Beso|Carlos Vives & Sebastián Yatra|40
+7sUWg0lWj7I|Pedro Navaja|Rubén Blades|40
+vNfNjG5Q6FU|Querida|Juan Gabriel|40
+nEmb3Q-ZiRE|Amor Eterno|Rocío Dúrcal|3
+i6CBH_jDkD8|El Rey|Vicente Fernández|3
+s-7us35E_QY|Acá Entre Nos|Vicente Fernández|40
+HpFrFLZM1Hc|Oye Mi Amor|Maná|3
+DCxsQxevke4|Noviembre Sin Ti|Reik|3
+sW4KoEYpK1I|Lambada|Kaoma|40
+`,
+"Country":`
+I-lJyoQunkI|Tennessee Whiskey|Chris Stapleton|1
+bvSJjXS8W9g|Whiskey Glasses|Morgan Wallen|6
+9KCoq60pnqk|You Proof|Morgan Wallen|6
+c3qYAVm8jGE|Thought You Should Know|Morgan Wallen|6
+vBLCXuDeQO8|10,000 Hours|Dan + Shay & Justin Bieber|4
+Ga370DlEIqc|Wagon Wheel|Darius Rucker|1
+UQ4pX6u1ECM|Chicken Fried|Zac Brown Band|33
+OTWnzW40xfM|Toes|Zac Brown Band|6
+uQTetXItSWM|Amazed|Lonestar|69
+vwXMl5EqK-U|Bless the Broken Road|Rascal Flatts|6
+JpzUksnCHOg|My Wish|Rascal Flatts|2
+b6AYAFH90b0|Chattahoochee|Alan Jackson|2
+_K606VcxCsI|Amarillo by Morning|George Strait|1
+vxtzhNR8Vt0|Check Yes or No|George Strait|4
+EJShVR2yFK4|Neon Moon|Brooks & Dunn|1
+LnueTAkE1y0|If Tomorrow Never Comes|Garth Brooks|21
+6YWKhYk5jOk|The Thunder Rolls|Garth Brooks|21
+rj-tnieGkB4|Cowboy Take Me Away|Dixie Chicks|6
+l2JBn9gyDTs|Strawberry Wine|Deana Carter|1
+IiC0kfGao9U|Blown Away|Carrie Underwood|70
+4giZbAA_7SM|Mama's Broken Heart|Miranda Lambert|6
+k_ILDCLO8uA|God's Country|Blake Shelton|1
+2H7Kz1suGZ4|Country Girl (Shake It for Me)|Luke Bryan|1
+YOfaiSlnm70|Girl Crush|Little Big Town|1
+m8guPsmfDM0|Fancy Like|Walker Hayes|1
+NU2xd9O_pyY|Heart Like a Truck|Lainey Wilson|6
+qp7hDvO4kwo|Worst Way|Riley Green|6
+jF-cR5FK96E|Save Me|Jelly Roll & Lainey Wilson|6
+R2bkyGKQ024|Son of a Sinner|Jelly Roll|6
+3i9P9KnnveU|I Am Not Okay|Jelly Roll|6
+ejIS-4TjEMM|Wind Up Missin' You|Tucker Wetmore|6
+rw7LVKWEo4o|Folsom Prison Blues|Johnny Cash|71
+6X0nToOJEyE|Ring of Fire|Johnny Cash|1
+xYRKL8Pzjxc|On the Road Again|Willie Nelson|19
+twFvEnrZ71Y|Always on My Mind|Willie Nelson|23
+XBdBaITHFCY|Family Tradition|Hank Williams Jr.|21
 `,
 "Classics & love songs":`
-OLnFSUjPAuk|Fly Me to the Moon (In Other Words)|Frank Sinatra ft. Count Basie
-KpTCoMaztNU|L-O-V-E|Nat King Cole
-f9cKrU8Xjd0|Isn't She Lovely|Stevie Wonder
-WBdGMtZ8vf8|Put Your Head on My Shoulder|Paul Anka
-qyHE5U9pLAs|At Last|Etta James
-4zeB7Cxl6tQ|I Wanna Dance with Somebody (Who Loves Me)|Whitney Houston
-hHJ8Bk7l08k|My Girl|The Temptations
-fEh8-KKcl48|Stand By Me|Ben E. King
-QKi54XUxUB8|Sweet Caroline|Neil Diamond
-otnkjlYjmMw|Be My Baby|The Ronettes
-JJ9ctQw87YY|Can't Help Falling in Love|Elvis Presley
-IYt_RNAQ5D4|Quando Quando Quando|Engelbert Humperdinck
-Yx1mU7xhI7s|Hey Jude|The Beatles
+OLnFSUjPAuk|Fly Me to the Moon (In Other Words)|Frank Sinatra ft. Count Basie|1
+KpTCoMaztNU|L-O-V-E|Nat King Cole|7
+f9cKrU8Xjd0|Isn't She Lovely|Stevie Wonder|7
+WBdGMtZ8vf8|Put Your Head on My Shoulder|Paul Anka|8
+qyHE5U9pLAs|At Last|Etta James|1
+4zeB7Cxl6tQ|I Wanna Dance with Somebody (Who Loves Me)|Whitney Houston|10
+hHJ8Bk7l08k|My Girl|The Temptations|1
+fEh8-KKcl48|Stand By Me|Ben E. King|18
+QKi54XUxUB8|Sweet Caroline|Neil Diamond|2
+otnkjlYjmMw|Be My Baby|The Ronettes|2
+JJ9ctQw87YY|Can't Help Falling in Love|Elvis Presley|1
+IYt_RNAQ5D4|Quando Quando Quando|Engelbert Humperdinck|23
+Yx1mU7xhI7s|Hey Jude|The Beatles|9
+Rx-vOb5Q_BU|My Way|Frank Sinatra|6
+ZfQlVsOYgew|The Way You Look Tonight|Frank Sinatra|6
+s8lPbGlWd8A|New York, New York|Frank Sinatra|1
+iBIFr2hqswQ|Strangers in the Night|Frank Sinatra|6
+hYsLfEUSUY8|That's Life|Frank Sinatra|1
+lnexTDersaA|I've Got You Under My Skin|Frank Sinatra|6
+2IzK0DVqbwQ|Unforgettable|Nat King Cole|7
+00dAk3I1OhY|Smile|Nat King Cole|7
+walh-AsqyTA|That's Amore|Dean Martin|21
+9Tg1JMla2EI|Jailhouse Rock|Elvis Presley|3
+YE-28ozyifU|Suspicious Minds|Elvis Presley|23
+cfbyPyRwbX8|Hound Dog|Elvis Presley|6
+a50C5XzcPsc|Love Me Tender|Elvis Presley|23
+I7e6lyNwaEI|All Shook Up|Elvis Presley|21
+wZIOfUfaNDI|Johnny B. Goode|Chuck Berry|72
+78z803Ht4uc|Tutti Frutti|Little Richard|9
+FcVI5d8wAWM|I'm a Believer|The Monkees|1
+NjNX2KH_s_Q|Mack the Knife|Bobby Darin|6
+ymZmd8Q69lc|California Dreamin'|The Mamas & the Papas|1
+03KEX8fBLL0|Hit the Road Jack|Ray Charles|6
+NmP-F3ToK4Q|Georgia on My Mind|Ray Charles|6
+fcKYWDiqeUU|(Sittin' On) The Dock of the Bay|Otis Redding|1
+kWaKJHMc7nI|Chapel of Love|The Dixie Cups|6
+Fx9U9BMk020|You Can't Hurry Love|The Supremes|23
+A2gdx_CWKxY|These Boots Are Made for Walkin'|Nancy Sinatra|1
+8y5YzpTHBok|Son of a Preacher Man|Dusty Springfield|1
+yb4ndMZeJbk|It's Not Unusual|Tom Jones|1
+qMgjT6ZIT9M|Delilah|Tom Jones|16
+kWTCtLNLAVU|Close to You|Carpenters|16
+LxKPsEefblc|Top of the World|Carpenters|1
+ZKsb3UJUc1w|We've Only Just Begun|Carpenters|23
+NGk-9WqmOQY|Yesterday Once More|Carpenters|1
+MWaZVzM3xQs|Wonderful Tonight|Eric Clapton|16
+Ko7R7Po6tsY|Layla|Eric Clapton|23
+ErcIZmfq3r0|Your Man|Josh Turner|1
+SUWzN-vec1w|Lady in Red|Chris de Burgh|6
+aAgaYXj58mY|Right Here Waiting|Richard Marx|1
+JWVW07MjCT8|Tonight I Celebrate My Love|Roberta Flack|23
+8VO4EVtNnkU|Hallelujah|Leonard Cohen|9
+X6eDd2_mVow|House of the Rising Sun|The Animals|23
+VWdxPuOxx98|500 Miles|Peter, Paul and Mary|8
+Xwo2HqaO5Xw|Knockin' on Heaven's Door|Bob Dylan|7
 `,
 };
 /* ---------- Needle Drop: game code ---------- */
 cfg.song=Object.assign({pick:'shuffle',who:'teams',cats:[],clip:30,rounds:10},cfg.song||{});if(![10,20,30,0].includes(cfg.song.clip))cfg.song.clip=30;
 const NDCATS=Object.keys(NDSONGS),NDALL=[];
-NDCATS.forEach(c=>{NDSONGS[c]=NDSONGS[c].trim().split('\n').map(l=>{const [id,t,a]=l.split('|'),s={id,t,a,c};NDALL.push(s);return s})});
-const ndPool=()=>{const s=cfg.song.cats.filter(c=>NDCATS.includes(c));return (s.length?s:NDCATS).flatMap(c=>NDSONGS[c])};
+NDCATS.forEach(c=>{NDSONGS[c]=NDSONGS[c].trim().split('\n').map(l=>{const [id,t,a,ch]=l.split('|'),s={id,t,a,c,ch};NDALL.push(s);return s})});
+const ndPool=()=>{if(cfg.song.pick==='dj')return NDALL;const s=cfg.song.cats.filter(c=>NDCATS.includes(c));return (s.length?s:NDCATS).flatMap(c=>NDSONGS[c])};
 const ndCats=sel=>{sel=sel.filter(c=>NDCATS.includes(c));return `<div class="sec"><p class="lab">Songs ${sel.length?`(${sel.length} picked)`:'(all mixed)'}</p><div class="chips"><button class="chip ${sel.length?'':'on'}" data-a="cat" data-v="__all">Mix of everything</button>${NDCATS.map(c=>`<button class="chip ${sel.includes(c)?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`};
 
 /* music: karaoke and instrumental videos in YouTube's own player. It stays visible and uncovered while it plays, as YouTube asks.
@@ -5637,13 +7052,23 @@ let ndTv=null,ndV={},ndLim=30,ndHold=false,ND=null,ndT=0;
 const ndSend=o=>{const f=ndTv&&ndTv.querySelector('iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({id:'nd',channel:'widget',...o}),NDYT)};
 const ndCmd=(func,...args)=>ndSend({event:'command',func,args});
 const ndOn=()=>ndV.st===1||ndV.st===3;
-const ndStop=()=>ndLim||1e9;
-function ndPlayer(vid){
+const ndStop=()=>ndLim?ndV.from+ndLim:1e9;
+/* karaoke videos open with a title card. The app can't hear YouTube's sound, so it learns from the Skip button:
+   it remembers where each song began, and once two skips on the same channel agree, uses that for the channel's other songs */
+let ndSkips={};try{ndSkips=JSON.parse(localStorage.getItem('ptp.ndskip'))||{}}catch(e){}
+if(typeof ndSkips!=='object'||Array.isArray(ndSkips))ndSkips={};
+const ndKeep=(id,v)=>{ndSkips[id]=v;try{localStorage.setItem('ptp.ndskip',JSON.stringify(ndSkips))}catch(e){}};
+function ndFrom(s){const own=ndSkips[s.id];if(typeof own==='number'&&own>=0&&own<60)return own;
+  const v=NDALL.filter(x=>x.ch&&x.ch===s.ch&&ndSkips[x.id]>0&&ndSkips[x.id]<60).map(x=>ndSkips[x.id]);
+  return v.length>1&&Math.max(...v)-Math.min(...v)<=5?Math.min(...v):0}
+function ndSkip(){const to=Math.min(Math.floor(ndV.t)+5,Math.max(0,(ndV.dur||1e9)-20));ndV.t=ndV.from=to;ndKeep(ND.s.id,Math.max(0,to-2));ndLim=cfg.song.clip;ndCmd('seekTo',to,true);ndCmd('playVideo');ndTick()}
+function ndZero(){ndV.t=ndV.from=0;ndKeep(ND.s.id,0);ndLim=cfg.song.clip;ndCmd('seekTo',0,true);ndCmd('playVideo');ndTick()}
+function ndPlayer(vid,from){
   if(!ndTv){ndTv=document.createElement('div');ndTv.id='ndtv';ndTv.innerHTML='<div class="nd-top"><span class="tag"></span></div><div class="nd-frame"></div>';document.body.insertBefore(ndTv,app)}
-  document.body.classList.add('ndon');ndV={vid,st:-1,t:0,dur:0,up:ndV.up&&!!ndTv.querySelector('iframe'),at:Date.now()};
-  if(ndV.up)return ndCmd('loadVideoById',vid,0);
+  document.body.classList.add('ndon');ndV={vid,from,st:-1,t:from,dur:0,up:ndV.up&&!!ndTv.querySelector('iframe'),at:Date.now()};
+  if(ndV.up)return ndCmd('loadVideoById',vid,from);
   const f=document.createElement('iframe');f.title='Karaoke video';f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=NDYT+'/embed/'+vid+'?enablejsapi=1&autoplay=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+  f.src=NDYT+'/embed/'+vid+'?enablejsapi=1&autoplay=1&playsinline=1&rel=0'+(from?'&start='+from:'')+'&origin='+encodeURIComponent(location.origin);
   ndTv.querySelector('.nd-frame').replaceChildren(f)}
 addEventListener('message',e=>{const f=ndTv&&ndTv.querySelector('iframe');if(!f||e.origin!==NDYT||e.source!==f.contentWindow)return;
   let d;try{d=JSON.parse(e.data)}catch(x){return}if(!d||typeof d!=='object')return;
@@ -5662,7 +7087,7 @@ function ndTick(){if(!ND||!document.body.classList.contains('ndon'))return;const
   if(on&&ndV.t>=ndStop()){ndCmd('pauseVideo');ndV.st=2}
   const b=$('#ndpp');if(!b||ND.bad)return;const done=ndV.ran&&!ndOn()&&ndV.t>=L-.6;
   b.disabled=!ndV.up;b.textContent=!ndV.up?'Loading…':ndOn()?'Pause':done?'Play again':'Play';
-  $('#ndmore').hidden=!(ndLim&&done);
+  $('#ndmore').hidden=!(ndLim&&done);$('#ndin').hidden=!ndV.ran||ndV.t>90;$('#ndz').hidden=!ndV.from;
   const m=$('#ndm'),h=ndV.up&&!ndV.ran&&!on&&Date.now()-ndV.at>3000?'Tap the play button on the video to start the music.':'';if(m.textContent!==h)m.textContent=h}
 
 /* scores: two teams, or everyone for themselves */
@@ -5681,32 +7106,36 @@ function ndNext(){
   if(ND.max&&ND.n>=ND.max)return ndEnd();
   const s=ND.up.shift();ndQueue();ndSong(s)}
 
-/* DJ mode: the person holding the phone picks */
+/* DJ mode: the person holding the phone picks a category, then a song. Search covers everything, or just the open category */
 function ndList(){
-  const pool=ndPool();ND.ph='list';
-  show(`<div class="nd"><div class="nd-head"><span class="tag">${ND.done.length} played</span></div><h2>Pick a song</h2><p class="mute">Only you should see this screen. The song starts as soon as you tap it.</p>${ndScore()}
-  <input id="ndq" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists" autocomplete="off" autocorrect="off" value="${esc(ND.q)}">
+  ND.ph='list';const c=NDCATS.includes(ND.cat)?ND.cat:'',by=(a,b)=>a.a.localeCompare(b.a)||a.t.localeCompare(b.t);
+  show(`<div class="nd"><div class="nd-head"><span class="tag">${ND.done.length} played</span></div><h2>${c?esc(c):'Pick a song'}</h2>${c?'<button class="ghost small nd-back" data-a="cats">‹ All categories</button>':'<p class="mute">Only you should see this screen. Pick a category, or search every song.</p>'}${ndScore()}
+  <input id="ndq" type="search" placeholder="Search ${c?'this category':'all '+NDALL.length+' songs'}" aria-label="Search songs or artists" autocomplete="off" autocorrect="off" value="${esc(ND.q)}">
   <div class="nd-list" id="ndl"></div><button class="ghost" data-a="end">Finish and see scores</button></div>`,'song');
-  const paint=()=>{const k=ndKey(ND.q),r=pool.filter(s=>!k||ndKey(s.t+s.a).includes(k));let c='';
-    $('#ndl').innerHTML=r.map(s=>`${s.c!==c?(c=s.c,`<p class="lab">${esc(c)}</p>`):''}<button class="nd-row ${ND.done.includes(s.id)?'done':''}" data-a="song" data-v="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.a)}${ND.done.includes(s.id)?' · played':''}</span></button>`).join('')||'<p class="mute">Nothing matches that. Try fewer letters.</p>'};
+  const row=s=>{const d=ND.done.includes(s.id);return `<button class="nd-row ${d?'done':''}" data-a="song" data-v="${s.id}"><b>${esc(s.t)}</b><span>${esc(s.a)}${d?' · played':''}</span></button>`};
+  const paint=()=>{const k=ndKey(ND.q),l=$('#ndl');
+    if(!c&&!k){l.innerHTML=`<div class="nd-cats">${NDCATS.map(x=>`<button data-a="open" data-v="${esc(x)}"><b>${esc(x)}</b><span>${NDSONGS[x].length} songs</span></button>`).join('')}</div>`;return}
+    const r=(c?NDSONGS[c]:NDALL).filter(s=>!k||ndKey(s.t+s.a).includes(k)).sort(by);
+    l.innerHTML=r.slice(0,c?1e4:80).map(row).join('')+(!c&&r.length>80?'<p class="mute">Keep typing to narrow it down.</p>':'')||'<p class="mute">Nothing matches that. Try fewer letters.</p>'};
   paint();$('#ndq').addEventListener('input',e=>{ND.q=e.target.value;paint()});
-  acts={...navActs,song:v=>{ND.q='';ndSong(NDALL.find(s=>s.id===v))},end:ndEnd}}
+  acts={...navActs,open:v=>{ND.cat=v;ND.q='';ndList()},cats:()=>{ND.cat='';ND.q='';ndList()},song:v=>{ND.q='';ndSong(NDALL.find(s=>s.id===v))},end:ndEnd}}
 
 const ndTag=()=>{ndTv.querySelector('.tag').textContent='Song '+ND.n+(!ND.dj&&ND.max?' of '+ND.max:'')};
 function ndSong(s){
   const tok=Math.random();ND.n++;ND.s=s;ND.ph='play';ND.won={song:[],artist:[]};ND.bad=false;ndLim=cfg.song.clip;
-  ndPlayer(s.id);ndTag();
+  ndPlayer(s.id,ndFrom(s));ndTag();
   ndHold=true;show(`<div class="nd nd-play"><p class="nd-host">Keep the screen to yourself. The video shows the title.</p><p class="disp nd-ask">What song is this?</p>
   <button id="ndpp" class="nd-pp" data-a="pp" disabled>Loading…</button><button id="ndmore" class="ghost small" data-a="more" hidden>Keep the song going</button>
+  <div class="nd-intro" id="ndin" hidden><button class="chip" data-a="intro">Skip 5 seconds of intro</button><button class="chip" id="ndz" data-a="zero">Back to 0:00</button></div>
   <p class="nd-msg" id="ndm" role="status"></p>
   <button data-a="rev">Show the answer</button><button class="ghost" data-a="skip">${ND.dj?'Pick a different song':'Skip this song'}</button></div>`,'song');
   ND.tok=tok;ndWatch();
-  acts={...navActs,pp:()=>{if(ndOn())return ndCmd('pauseVideo');if(ndV.t>=Math.min(ndStop(),ndV.dur||1e9)-.6){ndV.t=0;ndCmd('seekTo',0,true)}ndCmd('playVideo')},
-    more:()=>{ndLim=0;ndCmd('playVideo')},rev:ndReveal,skip:()=>{ND.n--;ndNext()},retry:()=>{ND.n--;ndV.up=false;ndSong(s)}}}
+  acts={...navActs,pp:()=>{if(ndOn())return ndCmd('pauseVideo');if(ndV.t>=Math.min(ndStop(),ndV.dur||1e9)-.6){ndV.t=ndV.from;ndCmd('seekTo',ndV.from,true)}ndCmd('playVideo')},
+    more:()=>{ndLim=0;ndCmd('playVideo')},intro:ndSkip,zero:ndZero,rev:ndReveal,skip:()=>{ND.n--;ndNext()},retry:()=>{ND.n--;ndV.up=false;ndSong(s)}}}
 /* videos get taken down now and then: shuffle moves on by itself, unless nothing is loading */
 function ndFail(){ND.bad=true;ND.fails++;const b=$('#ndpp'),m=$('#ndm');if(!b)return;
   if(!ND.dj&&ndV.up&&ND.fails<4&&navigator.onLine!==false){ND.n--;return ndNext()}
-  b.hidden=true;$('#ndmore').hidden=true;
+  b.hidden=true;$('#ndmore').hidden=$('#ndin').hidden=true;
   m.innerHTML=navigator.onLine===false?'You\'re offline. This game needs internet for the music. <button class="chip" data-a="retry">Try again</button>':ndV.up&&ND.dj?'That video isn\'t available any more. Pick a different song.':`The music isn't loading here. Open the game at <a href="${NEW_SITE}">${NEW_SITE.replace(/^https:\/\/|\/$/g,'')}</a> and check your signal. <button class="chip" data-a="retry">Try again</button>`}
 
 function ndReveal(){
@@ -5725,10 +7154,10 @@ function ndEnd(){
   if(r[0].score){ding();setTimeout(ding,300);setTimeout(ding,600)}
   acts={...navActs,again:ndStart}}
 XG.song={label:()=>cfg.song.pick==='dj'?'Open the song list':'Drop the needle',
-  page:(c,ps)=>`<div class="sec"><p class="lab">Who picks the songs?</p><div class="modes"><button class="mode ${c.pick==='shuffle'?'on':''}" data-a="xopt" data-v="pick|shuffle"><b>Shuffle</b><span>The app plays one surprise song after another. Whoever holds the phone hosts, since the video shows the title.</span></button><button class="mode ${c.pick==='dj'?'on':''}" data-a="xopt" data-v="pick|dj"><b>I'll pick</b><span>You choose each song from the list. Everyone else guesses.</span></button></div></div>`
-    +ndCats(c.cats)+`<div class="card"><p class="lab">Who gets the points?</p>${xChips('who',[['teams','Two teams'],['solo','Every player']],c.who)}${c.who==='solo'&&ps.length<2?'<p class="note">Select at least 2 players above, or it will use two teams.</p>':''}</div>`
+  page:(c,ps)=>`<div class="sec"><p class="lab">Who picks the songs?</p><div class="modes"><button class="mode ${c.pick==='shuffle'?'on':''}" data-a="xopt" data-v="pick|shuffle"><b>Shuffle</b><span>The app plays one surprise song after another. Whoever holds the phone hosts, since the video shows the title.</span></button><button class="mode ${c.pick==='dj'?'on':''}" data-a="xopt" data-v="pick|dj"><b>I'll pick</b><span>You choose a category, then a song. Everyone else guesses.</span></button></div></div>`
+    +(c.pick==='dj'?'':ndCats(c.cats))+`<div class="card"><p class="lab">Who gets the points?</p>${xChips('who',[['teams','Two teams'],['solo','Every player']],c.who)}${c.who==='solo'&&ps.length<2?'<p class="note">Select at least 2 players above, or it will use two teams.</p>':''}</div>`
     +(c.who==='solo'&&ps.length>1?'':xTeams())
-    +`<div class="card"><p class="lab">Seconds of music</p><div class="chips">${[10,20,30,0].map(v=>`<button class="chip ${v===c.clip?'on':''}" data-a="opt" data-v="clip|${v}">${v||'Whole song'}</button>`).join('')}</div><p class="note">Songs start from the beginning, with no singing. You can always keep the song going.</p></div>`
+    +`<div class="card"><p class="lab">Seconds of music</p><div class="chips">${[10,20,30,0].map(v=>`<button class="chip ${v===c.clip?'on':''}" data-a="opt" data-v="clip|${v}">${v||'Whole song'}</button>`).join('')}</div><p class="note">Songs start from the beginning, with no singing. If a video opens with a title card, tap Skip and the app starts there next time.</p></div>`
     +(c.pick==='dj'?'':`<div class="card"><p class="lab">Songs per game</p><div class="chips">${[10,20,30,0].map(v=>`<button class="chip ${v===c.rounds?'on':''}" data-a="opt" data-v="rounds|${v}">${v||'No limit'}</button>`).join('')}</div></div>`)
     +'<p class="note">Needs internet. The music is karaoke videos from YouTube. Turn your volume up.</p>',
   start:ndStart};
